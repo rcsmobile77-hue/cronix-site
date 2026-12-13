@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnóstico de exposição grátis: SPF, DMARC, SSL e mais | Cronix Security</title>
+<meta name="description" content="Diagnóstico de exposição gratuito: digite o domínio da sua empresa e veja em segundos a nota de SPF, DMARC, DKIM, certificado HTTPS, cabeçalhos de segurança, DNS e vazamentos públicos.">
+<link rel="canonical" href="https://www.cronixsecurity.com.br/diagnostico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cronix Security">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Diagnóstico de exposição grátis: SPF, DMARC, SSL e mais | Cronix Security">
+<meta property="og:description" content="Diagnóstico de exposição gratuito: digite o domínio da sua empresa e veja em segundos a nota de SPF, DMARC, DKIM, certificado HTTPS, cabeçalhos de segurança, DNS e vazamentos públicos.">
+<meta property="og:url" content="https://www.cronixsecurity.com.br/diagnostico">
+<meta property="og:image" content="https://www.cronixsecurity.com.br/img/og-cronix.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.cronixsecurity.com.br/img/og-cronix.png">
+<meta name="theme-color" content="#19002C">
+<link rel="icon" href="/img/logo-v-color.png">
+<link rel="preload" href="/fonts/avenir-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.cronixsecurity.com.br/"},{"@type":"ListItem","position":2,"name":"Diagnóstico de exposição","item":"https://www.cronixsecurity.com.br/diagnostico"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Diagnóstico de exposição Cronix","url":"https://www.cronixsecurity.com.br/diagnostico","applicationCategory":"SecurityApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"provider":{"@type":"Organization","@id":"https://www.cronixsecurity.com.br/#org","name":"Cronix Security","url":"https://www.cronixsecurity.com.br/","logo":"https://www.cronixsecurity.com.br/img/logo-v-color.png"},"description":"Diagnóstico de exposição gratuito: digite o domínio da sua empresa e veja em segundos a nota de SPF, DMARC, DKIM, certificado HTTPS, cabeçalhos de segurança, DNS e vazamentos públicos."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O diagnóstico é seguro? Vocês invadem alguma coisa?","acceptedAnswer":{"@type":"Answer","text":"Não. Fazemos só checagens passivas e públicas: consultamos o DNS do domínio, abrimos o site como qualquer navegador faria para ler o certificado e os cabeçalhos, e consultamos a base pública de vazamentos do Have I Been Pwned. Não há varredura de portas, tentativa de login nem qualquer teste invasivo."}},{"@type":"Question","name":"Por que o e-mail pesa tanto na nota?","acceptedAnswer":{"@type":"Answer","text":"Porque é por ele que começa a maioria dos golpes contra empresas. Sem SPF, DKIM e DMARC bem configurados, qualquer pessoa consegue mandar um e-mail que parece vir da sua empresa para clientes, fornecedores e para o seu próprio financeiro."}},{"@type":"Question","name":"A nota substitui um pentest?","acceptedAnswer":{"@type":"Answer","text":"Não. O diagnóstico mostra o que está visível do lado de fora, em segundos. Um pentest é feito por especialistas, com autorização, e procura de verdade as falhas exploráveis nos seus sistemas, na rede e nas aplicações."}},{"@type":"Question","name":"O que vocês fazem com os meus dados?","acceptedAnswer":{"@type":"Answer","text":"Usamos o seu contato só para enviar o relatório e, se você quiser, conversar sobre os resultados, conforme a LGPD. Não vendemos nem compartilhamos dados com terceiros."}},{"@type":"Question","name":"Posso analisar o domínio de outra empresa?","acceptedAnswer":{"@type":"Answer","text":"A ferramenta foi feita para você avaliar a sua própria empresa. Todas as informações consultadas já são públicas, mas use o diagnóstico com responsabilidade."}}]}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body><nav><div class="w">
+<a class="logo" href="/"><img src="/img/logo-h-dark.png" alt="Cronix Cyber Security" width="194" height="34"></a>
+<button class="mtog" type="button" aria-expanded="false" aria-label="Abrir menu">Menu</button>
+<div class="menu"><a href="/solucoes">Soluções</a><a href="/solucoes/pentest">Pentest</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Cryptalic</a><a href="/blog">Radar de Ameaças</a><a href="/diagnostico" aria-current="page" class="hl">Diagnóstico grátis</a><a href="#contato">Contato</a></div>
+<a class="btn o" href="#contato">Fale Conosco</a>
+</div></nav>
+<main>
+<header class="ph"><div class="w">
+<div>
+<div class="crumb" role="navigation" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Diagnóstico de exposição</span></div>
+<span class="tag">Grátis · resultado em segundos</span>
+<h1>Veja o que um atacante <em>enxerga da sua empresa.</em></h1>
+<p class="lead">Digite o domínio da sua empresa. Analisamos na hora se golpistas conseguem mandar e-mail com o seu nome, o certificado e os cabeçalhos de segurança do site, o DNS e os vazamentos públicos, e damos uma nota de A a F.</p>
+<form id="dgf" class="dgf" novalidate>
+<label for="dgd" class="sr">Domínio da sua empresa</label>
+<input id="dgd" name="dominio" placeholder="suaempresa.com.br" autocomplete="url" inputmode="url" autocapitalize="none" spellcheck="false" required>
+<button class="btn o" type="submit">Analisar agora</button>
+<p id="dgerr" role="alert"></p>
+</form>
+<p class="dgnote">Só checagens passivas e públicas, as mesmas que qualquer navegador faz. Sem varredura de portas e sem testes invasivos.</p>
+</div>
+<aside class="box"><h2>O que verificamos</h2><ul class="chk">
+<li>SPF, DKIM e DMARC: se golpistas conseguem enviar e-mail com o nome da sua empresa</li>
+<li>MTA-STS: se o seu e-mail trafega sempre criptografado</li>
+<li>Certificado HTTPS, validade e versão do TLS</li>
+<li>Cabeçalhos de segurança do site: HSTS, CSP e proteção contra clickjacking</li>
+<li>DNSSEC e CAA no DNS</li>
+<li>Vazamentos públicos do domínio</li>
+</ul></aside>
+</div></header>
+
+<section class="dgr" id="resultado" hidden aria-live="polite"><div class="w">
+<div class="dgtop">
+<div class="nota" id="dgnota"><b id="dgletra">-</b><span id="dgpts"></span></div>
+<div><span class="tag">Resultado de <span id="dgdom"></span></span><h2 id="dgh"></h2><p class="lead" id="dgp"></p>
+<div class="dgcnt"><span class="s-critico"><b id="dgc1">0</b> críticos</span><span class="s-atencao"><b id="dgc2">0</b> atenção</span><span class="s-ok"><b id="dgc3">0</b> em ordem</span></div></div>
+</div>
+<div class="dgcols">
+<div id="dgitens" class="dgitens"></div>
+<aside class="dgside">
+<form id="dgl" class="dglock" novalidate>
+<h3>Libere o relatório completo</h3>
+<p>Veja o que foi encontrado em cada item, como corrigir passo a passo e baixe o relatório em PDF para levar ao seu time.</p>
+<label>Nome completo*<input id="ln" required autocomplete="name"></label>
+<label>E-mail corporativo*<input id="le" type="email" required autocomplete="email"></label>
+<label>Telefone ou WhatsApp*<input id="lt" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000"></label>
+<label>Empresa*<input id="lc" required autocomplete="organization"></label>
+<label>Cargo<input id="lr" autocomplete="organization-title"></label>
+<label class="ck"><input type="checkbox" id="ll" required> Autorizo a Cronix Security a me enviar o relatório, entrar em contato e tratar meus dados conforme a LGPD.*</label>
+<input id="lw" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<p id="lerr" role="alert"></p>
+<button class="btn o" type="submit">Liberar relatório completo</button>
+</form>
+<div id="dgok" class="box dgok" hidden>
+<h2>Relatório liberado</h2>
+<p>Os detalhes e as correções estão ao lado. Guarde o PDF e compartilhe com o seu time de TI.</p>
+<a class="btn o" id="dgpdf" download>Baixar relatório em PDF</a>
+<a class="btn g" href="#contato">Revisar com um especialista</a>
+</div>
+</aside>
+</div>
+</div></section>
+
+<section class="alt"><div class="w">
+<div class="rv"><span class="tag">Como funciona</span><h2 style="margin-top:16px">Três passos, sem instalar nada</h2></div>
+<ol class="steps rv"><li><b>Digite o domínio</b><span>O endereço do site ou do e-mail da sua empresa, como suaempresa.com.br.</span></li><li><b>Veja a nota na hora</b><span>Em poucos segundos mostramos a nota de A a F e quais itens estão críticos.</span></li><li><b>Receba o relatório</b><span>Com o detalhe de cada achado, como corrigir e um PDF para levar ao seu time.</span></li><li><b>Corrija com quem entende</b><span>Se quiser, um especialista da Cronix revisa o resultado com você, sem custo.</span></li></ol>
+</div></section>
+
+<section><div class="w two-col">
+<div class="rv"><span class="tag">Perguntas frequentes</span><h2 style="margin-top:16px">Dúvidas sobre o diagnóstico</h2><p class="lead">Quer ir além do que é visível por fora? Conheça o nosso <a href="/solucoes/pentest" style="color:#FFB26B">pentest</a> e o <a href="/solucoes/soc-24x7-mdr" style="color:#FFB26B">SOC 24/7</a>.</p></div>
+<div class="faq rv"><details open><summary>O diagnóstico é seguro? Vocês invadem alguma coisa?</summary><p>Não. Fazemos só checagens passivas e públicas: consultamos o DNS do domínio, abrimos o site como qualquer navegador faria para ler o certificado e os cabeçalhos, e consultamos a base pública de vazamentos do Have I Been Pwned. Não há varredura de portas, tentativa de login nem qualquer teste invasivo.</p></details><details><summary>Por que o e-mail pesa tanto na nota?</summary><p>Porque é por ele que começa a maioria dos golpes contra empresas. Sem SPF, DKIM e DMARC bem configurados, qualquer pessoa consegue mandar um e-mail que parece vir da sua empresa para clientes, fornecedores e para o seu próprio financeiro.</p></details><details><summary>A nota substitui um pentest?</summary><p>Não. O diagnóstico mostra o que está visível do lado de fora, em segundos. Um pentest é feito por especialistas, com autorização, e procura de verdade as falhas exploráveis nos seus sistemas, na rede e nas aplicações.</p></details><details><summary>O que vocês fazem com os meus dados?</summary><p>Usamos o seu contato só para enviar o relatório e, se você quiser, conversar sobre os resultados, conforme a LGPD. Não vendemos nem compartilhamos dados com terceiros.</p></details><details><summary>Posso analisar o domínio de outra empresa?</summary><p>A ferramenta foi feita para você avaliar a sua própria empresa. Todas as informações consultadas já são públicas, mas use o diagnóstico com responsabilidade.</p></details></div>
+</div></section>
+</main>
+<section class="ct" id="contato"><div class="w"><div class="cols">
+<div class="rv"><span class="tag">Fale Conosco</span><h2 style="margin-top:16px">Prefere conversar direto com um especialista?</h2>
+<p class="lead">Preencha o formulário e o nosso time comercial entra em contato para entender o seu ambiente e montar uma proposta sob medida. Sem compromisso.</p>
+<ul><li>Diagnóstico gratuito da sua maturidade em segurança</li><li>Proposta personalizada para o seu ambiente</li><li>Demonstração das soluções e do Cryptalic</li><li>Plano de ação com ganhos rápidos</li></ul></div>
+<form id="f" class="rv" novalidate>
+<h3 style="font-size:24px">Fale Conosco</h3>
+<div class="two"><label>Nome completo*<input id="fn" required autocomplete="name"></label><label>E-mail corporativo*<input id="fe" type="email" required autocomplete="email"></label></div>
+<div class="two"><label>Telefone ou WhatsApp*<input id="ft" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000"></label><label>Empresa*<input id="fc" required autocomplete="organization"></label></div>
+<div class="two"><label>Cargo<input id="fr" autocomplete="organization-title"></label><label>Nº de colaboradores<select id="fs"><option value="">Selecione</option><option>Até 50</option><option>51 a 200</option><option>201 a 1.000</option><option>1.001 a 5.000</option><option>Mais de 5.000</option></select></label></div>
+<label>Soluções de interesse<select id="fi"><option value="">Selecione</option><option>SOC 24/7 e MDR</option><option>Endpoint e XDR gerenciado</option><option>Pentest e Red Team</option><option>Gestão de vulnerabilidades</option><option>Firewall de nova geração</option><option>SASE e acesso Zero Trust</option><option>Segurança em nuvem (CNAPP)</option><option>Segurança de IA e agentes</option><option>Identidade e antifraude</option><option>Recuperação de ransomware</option><option>E-mail e conscientização</option><option>GRC, LGPD e ISO 27001</option></select></label>
+<label>Como prefere o contato?<select id="fp"><option>Ligação</option><option>WhatsApp</option><option>E-mail</option><option>Reunião online</option></select></label>
+<label>Mensagem<textarea id="fm" placeholder="Conte um pouco sobre o seu ambiente ou necessidade"></textarea></label>
+<label class="ck"><input type="checkbox" id="fl" required> Autorizo a Cronix Security a entrar em contato e tratar meus dados conforme a LGPD.*</label>
+<input id="fw" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<p id="err" role="alert"></p>
+<button class="btn o" type="submit">Quero ser contatado</button>
+<div id="ok" role="status"></div>
+</form>
+</div></div></section>
+<script src="/js/diagnostico.js" defer></script>
+<footer><div class="w">
+<div><a href="/"><img class="flogo" src="/img/logo-v-color.png" alt="Cronix Cyber Security" width="560" height="364" loading="lazy"></a></div>
+<div><h4>Soluções</h4><a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a><a href="/solucoes/endpoint-xdr-gerenciado">Endpoint e XDR gerenciado</a><a href="/solucoes/pentest">Pentest e Red Team</a><a href="/solucoes/gestao-de-vulnerabilidades">Gestão de vulnerabilidades</a><a href="/solucoes/firewall-nova-geracao">Firewall de nova geração</a><a href="/solucoes/sase-zero-trust">SASE e acesso Zero Trust</a></div>
+<div><h4>&nbsp;</h4><a href="/solucoes/seguranca-em-nuvem-cnapp">Segurança em nuvem (CNAPP)</a><a href="/solucoes/seguranca-de-ia">Segurança de IA e agentes</a><a href="/solucoes/identidade-e-antifraude">Identidade e antifraude</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Recuperação de ransomware</a><a href="/solucoes/seguranca-de-email-e-conscientizacao">E-mail e conscientização</a><a href="/solucoes/grc-lgpd-iso-27001">GRC, LGPD e ISO 27001</a></div>
+<div><h4>Radar de Ameaças</h4><a href="/blog/alerta-falhas-exploradas-firewalls-iis-fortimanager-dezembro-2026">Alerta da semana</a><a href="/blog/ransomware-o-que-fazer-nas-primeiras-horas">Ransomware</a><a href="/blog/o-que-e-pentest">Pentest</a><a href="/blog/lgpd-seguranca-da-informacao">LGPD</a><a href="/blog/o-que-e-soc-mdr">SOC 24/7</a><a href="/blog">Todos os artigos</a></div>
+<div><h4>Escritórios</h4><p><b>Américas · EUA</b><br>66 W Flagler St, 9th Floor, Suite 900, Miami, FL 33130</p><p><b>Europa · Portugal</b><br>Avenida da Liberdade 706, 1 Esq., Braga</p></div>
+<div class="bt"><span>© 2026 Cronix Security. Todos os direitos reservados.</span><span>Monitoramento e resposta 24×7 · Managed Security Services</span></div>
+</div></footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>
