@@ -9,7 +9,7 @@ export default async function handler(req, res) {
   if (d.website) return res.status(200).json({ ok: true }); // robô preencheu o campo invisível
   if (!d.nome || !d.email || !d.telefone || !d.empresa || !d.lgpd) return res.status(400).json({ ok: false, erro: 'campos obrigatórios' });
 
-  const campos = ['nome', 'email', 'telefone', 'empresa', 'cargo', 'colaboradores', 'interesse', 'preferencia', 'mensagem'];
+  const campos = ['nome', 'email', 'telefone', 'empresa', 'cargo', 'colaboradores', 'interesse', 'preferencia', 'mensagem', 'origem'];
   console.log('Novo lead', JSON.stringify(Object.fromEntries(campos.map((k) => [k, String(d[k] ?? '').slice(0, 2000)]))));
 
   const [pd, mail] = await Promise.allSettled([pipedrive(d, campos), email(d, campos)]);

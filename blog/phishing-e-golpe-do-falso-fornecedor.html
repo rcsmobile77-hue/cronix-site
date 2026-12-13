@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phishing e golpe do falso fornecedor (BEC): como identificar e se proteger | Cronix Security</title>
+<meta name="description" content="Como identificar phishing e a fraude do falso fornecedor (BEC), sinais de alerta, o que fazer se clicar e as medidas técnicas e de treinamento que funcionam.">
+<link rel="canonical" href="https://www.cronixsecurity.com.br/blog/phishing-e-golpe-do-falso-fornecedor">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cronix Security">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Phishing e golpe do falso fornecedor (BEC): como identificar e se proteger | Cronix Security">
+<meta property="og:description" content="Como identificar phishing e a fraude do falso fornecedor (BEC), sinais de alerta, o que fazer se clicar e as medidas técnicas e de treinamento que funcionam.">
+<meta property="og:url" content="https://www.cronixsecurity.com.br/blog/phishing-e-golpe-do-falso-fornecedor">
+<meta property="og:image" content="https://www.cronixsecurity.com.br/img/og-cronix.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.cronixsecurity.com.br/img/og-cronix.png">
+<meta name="theme-color" content="#19002C">
+<link rel="icon" href="/img/logo-v-color.png">
+<link rel="preload" href="/fonts/avenir-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Phishing e golpe do falso fornecedor (BEC): como identificar e se proteger","description":"Como identificar phishing e a fraude do falso fornecedor (BEC), sinais de alerta, o que fazer se clicar e as medidas técnicas e de treinamento que funcionam.","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"pt-BR","mainEntityOfPage":"https://www.cronixsecurity.com.br/blog/phishing-e-golpe-do-falso-fornecedor","image":"https://www.cronixsecurity.com.br/img/og-cronix.png","author":{"@type":"Organization","name":"Equipe Cronix Security","url":"https://www.cronixsecurity.com.br/"},"publisher":{"@type":"Organization","@id":"https://www.cronixsecurity.com.br/#org","name":"Cronix Security","url":"https://www.cronixsecurity.com.br/","logo":"https://www.cronixsecurity.com.br/img/logo-v-color.png"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.cronixsecurity.com.br/"},{"@type":"ListItem","position":2,"name":"Radar de Ameaças","item":"https://www.cronixsecurity.com.br/blog"},{"@type":"ListItem","position":3,"name":"Phishing e BEC","item":"https://www.cronixsecurity.com.br/blog/phishing-e-golpe-do-falso-fornecedor"}]}</script>
+<meta property="article:published_time" content="2026-12-13">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body><nav><div class="w">
+<a class="logo" href="/"><img src="/img/logo-h-dark.png" alt="Cronix Cyber Security" width="194" height="34"></a>
+<button class="mtog" type="button" aria-expanded="false" aria-label="Abrir menu">Menu</button>
+<div class="menu"><a href="/solucoes">Soluções</a><a href="/solucoes/pentest">Pentest</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Cryptalic</a><a href="/blog" aria-current="page">Radar de Ameaças</a><a href="/#porque">Por que a Cronix</a><a href="#contato">Contato</a></div>
+<a class="btn o" href="#contato">Fale Conosco</a>
+</div></nav>
+<main>
+<header class="ph" style="padding-bottom:40px"><div class="w" style="grid-template-columns:minmax(0,860px)">
+<div><div class="crumb" role="navigation" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/blog">Radar de Ameaças</a><span aria-hidden="true">/</span><span aria-current="page">Phishing e BEC</span></div><span class="tag">Radar de Ameaças · Fator humano</span>
+<h1 style="font-size:clamp(34px,4.6vw,54px)">Phishing e golpe do falso fornecedor (BEC): como identificar e se proteger</h1>
+<p class="lead">Sinais de alerta, o que fazer se alguém clicar e as camadas de proteção que reduzem o risco.</p>
+<div class="meta"><span>Por <b>Equipe Cronix Security</b></span><span>13 de dezembro de 2026</span><span>6 min de leitura</span></div></div>
+</div></header>
+<section style="padding-top:24px"><div class="w art">
+<article class="prose">
+<p>O phishing continua sendo uma das formas mais comuns de começar um ataque: um e-mail, SMS ou mensagem que leva a pessoa a clicar, digitar a senha ou abrir um arquivo. Com a IA generativa, as mensagens ficaram mais convincentes, sem erros de português e personalizadas. E uma variação silenciosa causa prejuízos enormes: a fraude do falso fornecedor, ou BEC.</p>
+
+<h2 id="tipos">Os tipos mais comuns</h2>
+<ul>
+<li><strong>Phishing em massa:</strong> falsos avisos de banco, entrega, cobrança ou compartilhamento de arquivo.</li>
+<li><strong>Spear phishing:</strong> mensagem direcionada a uma pessoa, com dados reais da empresa.</li>
+<li><strong>BEC (Business Email Compromise):</strong> o criminoso se passa por executivo ou fornecedor e pede uma transferência urgente ou a troca de dados bancários.</li>
+<li><strong>Smishing e vishing:</strong> o mesmo golpe por SMS, WhatsApp ou ligação, às vezes com voz clonada.</li>
+<li><strong>Roubo de MFA:</strong> páginas falsas que capturam senha e código, ou excesso de notificações até a vítima aprovar.</li>
+</ul>
+
+<h2 id="bec">Por que o BEC é tão perigoso</h2>
+<p>No BEC muitas vezes não há link nem anexo malicioso, só texto. O e-mail pode vir de uma conta real de fornecedor que foi invadida, dentro de uma conversa verdadeira. O pedido costuma ser simples: “mudamos de banco, pague a próxima fatura nesta conta”. Filtros tradicionais têm dificuldade de pegar, e o dinheiro some rápido.</p>
+
+<h2 id="sinais">Sinais de alerta</h2>
+<ol>
+<li>Urgência ou sigilo fora do comum (“preciso disso hoje, não comente com ninguém”).</li>
+<li>Pedido de troca de dados bancários, de pagamento fora do fluxo ou de compra de cartões-presente.</li>
+<li>Remetente com domínio parecido, mas diferente (letras trocadas, domínio extra).</li>
+<li>Link que, ao passar o mouse, aponta para um endereço estranho.</li>
+<li>Pedido de senha, código de MFA ou aprovação de acesso que você não iniciou.</li>
+<li>Anexos inesperados, especialmente compactados ou que pedem para habilitar macros.</li>
+</ol>
+
+<h2 id="clicou">Cliquei. E agora?</h2>
+<ul>
+<li>Não tenha vergonha: avise imediatamente a TI ou a segurança. Minutos fazem diferença.</li>
+<li>Se digitou a senha, troque-a e encerre as sessões ativas.</li>
+<li>Se abriu um anexo, desconecte o computador da rede e aguarde orientação.</li>
+<li>Se fez um pagamento, acione o banco na hora para tentar o bloqueio.</li>
+</ul>
+
+<h2 id="proteger">Como a empresa se protege</h2>
+<p><strong>Tecnologia:</strong> proteção avançada de e-mail com análise de links e anexos, detecção de impersonação, autenticação de domínio (SPF, DKIM e DMARC), MFA resistente a phishing e remoção de mensagens maliciosas já entregues.</p>
+<p><strong>Processo:</strong> qualquer troca de dados bancários deve ser confirmada por telefone, num número já cadastrado e não no que veio no e-mail. Pagamentos acima de um valor exigem dupla aprovação.</p>
+<p><strong>Pessoas:</strong> simulações de phishing realistas e treinamentos curtos e frequentes funcionam melhor que uma palestra anual. O objetivo é criar o hábito de desconfiar e de reportar.</p>
+<div class="call"><b>Resultado que se mede</b>Com campanhas simuladas e treinamento contínuo, é possível acompanhar a taxa de clique cair mês a mês. <a href="/solucoes/seguranca-de-email-e-conscientizacao">Veja como a Cronix protege o e-mail e treina as pessoas</a>.</div>
+</article>
+<aside class="side">
+<div class="box"><h2>Fale com um especialista</h2><p>Diagnóstico gratuito da sua maturidade em segurança, sem compromisso.</p><a class="btn o" href="#contato">Quero o diagnóstico</a></div>
+<div class="box toc"><h2 style="font-size:15px;color:var(--or)">Neste artigo</h2><a href="#tipos">Os tipos mais comuns</a><a href="#bec">Por que o BEC é tão perigoso</a><a href="#sinais">Sinais de alerta</a><a href="#clicou">Cliquei. E agora?</a><a href="#proteger">Como a empresa se protege</a></div>
+</aside>
+</div></section>
+<section class="alt"><div class="w">
+<div class="rv"><span class="tag">Soluções relacionadas</span><h2 style="margin-top:16px">Como a Cronix ajuda</h2></div>
+<div class="links rv"><a class="lk" href="/solucoes/seguranca-de-email-e-conscientizacao"><small>Fator humano</small><strong>E-mail e conscientização</strong><span>A maior parte dos ataques começa num e-mail.</span><div class="vs"><i>Proofpoint</i><i>Beephish</i></div><em>Ver solução →</em></a><a class="lk" href="/solucoes/identidade-e-antifraude"><small>Identidade</small><strong>Identidade e antifraude</strong><span>Autenticação forte e contínua para proteger credenciais, acessos privilegiados e a jornada digital dos seus clientes.</span><div class="vs"><i>VU Security</i></div><em>Ver solução →</em></a></div>
+<div class="rv" style="margin-top:56px"><h3>Mais do Radar de Ameaças</h3><div class="posts"><a class="post" href="/blog/ransomware-o-que-fazer-nas-primeiras-horas"><div class="cv c-or"><b>Ransomware</b></div><div class="bd"><small><b>Ransomware</b> · 7 min de leitura</small><strong>Ataque de ransomware: o que fazer nas primeiras horas</strong><span>Isolar, preservar, avaliar e comunicar: o roteiro das primeiras horas de um ataque de ransomware, e o que evitar.</span><em>Ler artigo →</em></div></a><a class="post" href="/blog/o-que-e-pentest"><div class="cv c-pu"><b>Pentest</b></div><div class="bd"><small><b>Segurança ofensiva</b> · 7 min de leitura</small><strong>Pentest: o que é, tipos de teste e como contratar</strong><span>O que é teste de intrusão, quais são os tipos, como funciona cada etapa e o que exigir no relatório final.</span><em>Ler artigo →</em></div></a><a class="post" href="/blog/lgpd-seguranca-da-informacao"><div class="cv c-li"><b>LGPD</b></div><div class="bd"><small><b>Compliance</b> · 6 min de leitura</small><strong>LGPD e segurança da informação: o que a lei exige da sua empresa</strong><span>Artigo 46, comunicação de incidentes em três dias úteis, sanções e um checklist prático para começar.</span><em>Ler artigo →</em></div></a></div></div>
+</div></section>
+</main>
+<section class="ct" id="contato"><div class="w"><div class="cols">
+<div class="rv"><span class="tag">Fale Conosco</span><h2 style="margin-top:16px">Conte o seu desafio. Um especialista comercial responde em até 24h.</h2>
+<p class="lead">Preencha o formulário e o nosso time comercial entra em contato para entender o seu ambiente e montar uma proposta sob medida. Sem compromisso.</p>
+<ul><li>Diagnóstico gratuito da sua maturidade em segurança</li><li>Proposta personalizada para o seu ambiente</li><li>Demonstração das soluções e do Cryptalic</li><li>Plano de ação com ganhos rápidos</li></ul></div>
+<form id="f" class="rv" novalidate>
+<h3 style="font-size:24px">Fale Conosco</h3>
+<div class="two"><label>Nome completo*<input id="fn" required autocomplete="name"></label><label>E-mail corporativo*<input id="fe" type="email" required autocomplete="email"></label></div>
+<div class="two"><label>Telefone ou WhatsApp*<input id="ft" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000"></label><label>Empresa*<input id="fc" required autocomplete="organization"></label></div>
+<div class="two"><label>Cargo<input id="fr" autocomplete="organization-title"></label><label>Nº de colaboradores<select id="fs"><option value="">Selecione</option><option>Até 50</option><option>51 a 200</option><option>201 a 1.000</option><option>1.001 a 5.000</option><option>Mais de 5.000</option></select></label></div>
+<label>Soluções de interesse<select id="fi"><option value="">Selecione</option><option>SOC 24/7 e MDR</option><option>Endpoint e XDR gerenciado</option><option>Pentest e Red Team</option><option>Gestão de vulnerabilidades</option><option>Firewall de nova geração</option><option>SASE e acesso Zero Trust</option><option>Segurança em nuvem (CNAPP)</option><option>Segurança de IA e agentes</option><option>Identidade e antifraude</option><option>Recuperação de ransomware</option><option selected>E-mail e conscientização</option><option>GRC, LGPD e ISO 27001</option></select></label>
+<label>Como prefere o contato?<select id="fp"><option>Ligação</option><option>WhatsApp</option><option>E-mail</option><option>Reunião online</option></select></label>
+<label>Mensagem<textarea id="fm" placeholder="Conte um pouco sobre o seu ambiente ou necessidade"></textarea></label>
+<label class="ck"><input type="checkbox" id="fl" required> Autorizo a Cronix Security a entrar em contato e tratar meus dados conforme a LGPD.*</label>
+<input id="fw" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<p id="err" role="alert"></p>
+<button class="btn o" type="submit">Quero ser contatado</button>
+<div id="ok" role="status"></div>
+</form>
+</div></div></section>
+<footer><div class="w">
+<div><a href="/"><img class="flogo" src="/img/logo-v-color.png" alt="Cronix Cyber Security" width="560" height="364" loading="lazy"></a></div>
+<div><h4>Soluções</h4><a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a><a href="/solucoes/endpoint-xdr-gerenciado">Endpoint e XDR gerenciado</a><a href="/solucoes/pentest">Pentest e Red Team</a><a href="/solucoes/gestao-de-vulnerabilidades">Gestão de vulnerabilidades</a><a href="/solucoes/firewall-nova-geracao">Firewall de nova geração</a><a href="/solucoes/sase-zero-trust">SASE e acesso Zero Trust</a></div>
+<div><h4>&nbsp;</h4><a href="/solucoes/seguranca-em-nuvem-cnapp">Segurança em nuvem (CNAPP)</a><a href="/solucoes/seguranca-de-ia">Segurança de IA e agentes</a><a href="/solucoes/identidade-e-antifraude">Identidade e antifraude</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Recuperação de ransomware</a><a href="/solucoes/seguranca-de-email-e-conscientizacao">E-mail e conscientização</a><a href="/solucoes/grc-lgpd-iso-27001">GRC, LGPD e ISO 27001</a></div>
+<div><h4>Radar de Ameaças</h4><a href="/blog/ransomware-o-que-fazer-nas-primeiras-horas">Ransomware</a><a href="/blog/o-que-e-pentest">Pentest</a><a href="/blog/lgpd-seguranca-da-informacao">LGPD</a><a href="/blog/o-que-e-soc-mdr">SOC 24/7</a><a href="/blog/phishing-e-golpe-do-falso-fornecedor">Phishing e BEC</a><a href="/blog">Todos os artigos</a></div>
+<div><h4>Escritórios</h4><p><b>Américas · EUA</b><br>66 W Flagler St, 9th Floor, Suite 900, Miami, FL 33130</p><p><b>Europa · Portugal</b><br>Avenida da Liberdade 706, 1 Esq., Braga</p></div>
+<div class="bt"><span>© 2026 Cronix Security. Todos os direitos reservados.</span><span>Monitoramento e resposta 24×7 · Managed Security Services</span></div>
+</div></footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>
