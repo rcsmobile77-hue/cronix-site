@@ -1,1 +1,1 @@
-{ "name": "cronix-site", "private": true, "type": "module" }
+{ "name": "cronix-site", "private": true, "type": "module", "dependencies": { "pdfkit": "^0.21.0" } }

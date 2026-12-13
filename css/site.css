@@ -174,3 +174,52 @@ footer .bt{grid-column:1/-1;border-top:1px solid #E6E0EF;padding-top:20px;displa
 @media(max-width:480px){footer .w{grid-template-columns:1fr}}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* diagnóstico de exposição */
+[hidden]{display:none!important}
+.menu a.hl{color:#FFB26B}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+form.dgf{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding:8px;border-radius:999px;background:var(--bg2);max-width:600px}
+.dgf input{flex:1 1 220px;border:0;background:transparent;border-radius:999px;font-size:18px;padding:0 18px}
+.dgf input:focus-visible{outline:2px solid var(--or);outline-offset:0}
+.dgf .btn{flex:none}
+.dgf.busy .btn{opacity:.7;pointer-events:none}
+#dgerr,#lerr{flex-basis:100%;margin:0;padding:0 18px 6px;color:#FFB08A;font-size:14px}#dgerr:empty,#lerr:empty{display:none}
+#lerr{padding:0}
+.dgnote{color:var(--mut);font-size:14px;margin-top:14px;max-width:60ch}
+@media(max-width:520px){form.dgf{border-radius:20px}.dgf .btn{width:100%;justify-content:center}}
+.dgr{background:var(--bg2);padding-top:clamp(48px,6vw,80px)}
+.dgtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.nota{width:clamp(120px,16vw,168px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--c,#6B7280);box-shadow:0 0 0 10px rgba(255,255,255,.06)}
+.nota b{font:900 clamp(60px,8vw,84px)/.9 var(--d);color:#fff}
+.nota span{font-weight:800;font-size:15px;color:rgba(255,255,255,.9)}
+.dgtop h2{font-size:clamp(28px,3.6vw,42px);margin-top:12px}
+.dgcnt{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.dgcnt span{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.06);font-size:14px;color:var(--mut)}
+.dgcnt b{color:#fff;font-weight:900;margin-right:2px}
+.s-critico{--s:#FF5A6E}.s-atencao{--s:#FFB020}.s-ok{--s:#3BE08A}.s-info{--s:#9CA3AF}
+.dgcnt span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--s);margin-right:8px}
+@media(max-width:620px){.dgtop{grid-template-columns:1fr}}
+.dgcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px;margin-top:48px;align-items:start}
+@media(max-width:980px){.dgcols{grid-template-columns:1fr}}
+.dgitens h3{font-size:15px;color:var(--or);margin:28px 0 10px}.dgitens h3:first-child{margin-top:0}
+.dgi{background:var(--bg);border:1px solid var(--ln);border-left:4px solid var(--s);border-radius:16px;padding:16px 18px;margin-bottom:10px}
+.dgi header{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.dgi strong{font:800 16.5px/1.3 var(--d)}
+.dgi em{font-style:normal;flex:none;font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--s);border:1px solid var(--s);border-radius:999px;padding:3px 10px}
+.dgi p{color:var(--mut);font-size:15px;margin-top:8px}
+.dgi .fix{color:#fff}.dgi .fix b{color:#FFB26B}
+.dgi .ev{font:13px var(--m);color:var(--pul);word-break:break-all}
+.dgi .lk2{display:block;margin-top:10px;height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,.03));width:80%}
+.dgi .lk2+.lk2{width:55%;margin-top:8px}
+.dgside{position:sticky;top:96px;display:grid;gap:14px}
+@media(max-width:980px){.dgside{position:static}}
+form.dglock{gap:12px}
+.dglock h3{font-size:22px;font-weight:900}
+.dglock p{color:var(--mut);font-size:15px}
+.dgok h2{font-size:22px;color:#fff;font-weight:900;margin-bottom:8px}
+.dgok p{color:var(--mut);font-size:15px;margin-bottom:16px}
+.dgok .btn{width:100%;justify-content:center;margin-top:8px}
+.dgload{display:flex;align-items:center;gap:14px;color:var(--mut);font-size:16px;margin-top:22px}
+.dgload::before{content:"";width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:var(--or);animation:gira 1s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}

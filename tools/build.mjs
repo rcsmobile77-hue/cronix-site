@@ -52,7 +52,7 @@ ${extra}
 const nav = (cur) => `<nav><div class="w">
 <a class="logo" href="/"><img src="/img/logo-h-dark.png" alt="Cronix Cyber Security" width="194" height="34"></a>
 <button class="mtog" type="button" aria-expanded="false" aria-label="Abrir menu">Menu</button>
-<div class="menu"><a href="/solucoes"${cur === 'sol' ? ' aria-current="page"' : ''}>Soluções</a><a href="/solucoes/pentest">Pentest</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Cryptalic</a><a href="/blog"${cur === 'blog' ? ' aria-current="page"' : ''}>Radar de Ameaças</a><a href="/#porque">Por que a Cronix</a><a href="#contato">Contato</a></div>
+<div class="menu"><a href="/solucoes"${cur === 'sol' ? ' aria-current="page"' : ''}>Soluções</a><a href="/solucoes/pentest">Pentest</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Cryptalic</a><a href="/blog"${cur === 'blog' ? ' aria-current="page"' : ''}>Radar de Ameaças</a><a href="/diagnostico"${cur === 'diag' ? ' aria-current="page"' : ''} class="hl">Diagnóstico grátis</a><a href="#contato">Contato</a></div>
 <a class="btn o" href="#contato">Fale Conosco</a>
 </div></nav>`;
 
@@ -164,7 +164,7 @@ ${form(s.t)}
 <header class="ph"><div class="w" style="grid-template-columns:1fr">
 <div>${crumb(items)}<span class="tag">Soluções por categoria</span><h1>Uma defesa inteira, <em>organizada por camada.</em></h1>
 <p class="lead">Operamos as melhores tecnologias do mercado e escolhemos a certa para o seu ambiente. Escolha a solução para ver como funciona, o que está incluído e as perguntas mais comuns.</p>
-<div class="cta"><a class="btn o" href="#contato">Diagnóstico gratuito</a><a class="btn g" href="/blog">Radar de Ameaças</a></div></div>
+<div class="cta"><a class="btn o" href="/diagnostico">Diagnóstico gratuito</a><a class="btn g" href="/blog">Radar de Ameaças</a></div></div>
 </div></header>
 <section style="padding-top:0"><div class="w">
 ${Object.keys(CATS).map((c) => `<div class="cgroup rv"><h2>${c}</h2><p>${CATS[c]}</p><div class="links">${SOL.filter((s) => s.cat === c).map(solCard).join('')}</div></div>`).join('\n')}
@@ -232,8 +232,99 @@ ${form('', 'Quer saber como está a segurança da sua empresa? Fazemos um diagn�
   out('blog/index.html', html);
 }
 
+/* diagnóstico de exposição */
+{
+  const path = '/diagnostico';
+  const items = [['Início', '/'], ['Diagnóstico de exposição', path]];
+  const desc = 'Diagnóstico de exposição gratuito: digite o domínio da sua empresa e veja em segundos a nota de SPF, DMARC, DKIM, certificado HTTPS, cabeçalhos de segurança, DNS e vazamentos públicos.';
+  const faq = [
+    ['O diagnóstico é seguro? Vocês invadem alguma coisa?', 'Não. Fazemos só checagens passivas e públicas: consultamos o DNS do domínio, abrimos o site como qualquer navegador faria para ler o certificado e os cabeçalhos, e consultamos a base pública de vazamentos do Have I Been Pwned. Não há varredura de portas, tentativa de login nem qualquer teste invasivo.'],
+    ['Por que o e-mail pesa tanto na nota?', 'Porque é por ele que começa a maioria dos golpes contra empresas. Sem SPF, DKIM e DMARC bem configurados, qualquer pessoa consegue mandar um e-mail que parece vir da sua empresa para clientes, fornecedores e para o seu próprio financeiro.'],
+    ['A nota substitui um pentest?', 'Não. O diagnóstico mostra o que está visível do lado de fora, em segundos. Um pentest é feito por especialistas, com autorização, e procura de verdade as falhas exploráveis nos seus sistemas, na rede e nas aplicações.'],
+    ['O que vocês fazem com os meus dados?', 'Usamos o seu contato só para enviar o relatório e, se você quiser, conversar sobre os resultados, conforme a LGPD. Não vendemos nem compartilhamos dados com terceiros.'],
+    ['Posso analisar o domínio de outra empresa?', 'A ferramenta foi feita para você avaliar a sua própria empresa. Todas as informações consultadas já são públicas, mas use o diagnóstico com responsabilidade.'],
+  ];
+  const extra = [
+    ld(crumbLD(items)),
+    ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Diagnóstico de exposição Cronix', url: SITE + path, applicationCategory: 'SecurityApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' }, provider: ORG, description: desc }),
+    ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }),
+  ].join('\n');
+  const html = head({ title: 'Diagnóstico de exposição grátis: SPF, DMARC, SSL e mais | Cronix Security', desc, path, extra }) + nav('diag') + `
+<main>
+<header class="ph"><div class="w">
+<div>
+${crumb(items)}
+<span class="tag">Grátis · resultado em segundos</span>
+<h1>Veja o que um atacante <em>enxerga da sua empresa.</em></h1>
+<p class="lead">Digite o domínio da sua empresa. Analisamos na hora se golpistas conseguem mandar e-mail com o seu nome, o certificado e os cabeçalhos de segurança do site, o DNS e os vazamentos públicos, e damos uma nota de A a F.</p>
+<form id="dgf" class="dgf" novalidate>
+<label for="dgd" class="sr">Domínio da sua empresa</label>
+<input id="dgd" name="dominio" placeholder="suaempresa.com.br" autocomplete="url" inputmode="url" autocapitalize="none" spellcheck="false" required>
+<button class="btn o" type="submit">Analisar agora</button>
+<p id="dgerr" role="alert"></p>
+</form>
+<p class="dgnote">Só checagens passivas e públicas, as mesmas que qualquer navegador faz. Sem varredura de portas e sem testes invasivos.</p>
+</div>
+<aside class="box"><h2>O que verificamos</h2><ul class="chk">
+<li>SPF, DKIM e DMARC: se golpistas conseguem enviar e-mail com o nome da sua empresa</li>
+<li>MTA-STS: se o seu e-mail trafega sempre criptografado</li>
+<li>Certificado HTTPS, validade e versão do TLS</li>
+<li>Cabeçalhos de segurança do site: HSTS, CSP e proteção contra clickjacking</li>
+<li>DNSSEC e CAA no DNS</li>
+<li>Vazamentos públicos do domínio</li>
+</ul></aside>
+</div></header>
+
+<section class="dgr" id="resultado" hidden aria-live="polite"><div class="w">
+<div class="dgtop">
+<div class="nota" id="dgnota"><b id="dgletra">-</b><span id="dgpts"></span></div>
+<div><span class="tag">Resultado de <span id="dgdom"></span></span><h2 id="dgh"></h2><p class="lead" id="dgp"></p>
+<div class="dgcnt"><span class="s-critico"><b id="dgc1">0</b> críticos</span><span class="s-atencao"><b id="dgc2">0</b> atenção</span><span class="s-ok"><b id="dgc3">0</b> em ordem</span></div></div>
+</div>
+<div class="dgcols">
+<div id="dgitens" class="dgitens"></div>
+<aside class="dgside">
+<form id="dgl" class="dglock" novalidate>
+<h3>Libere o relatório completo</h3>
+<p>Veja o que foi encontrado em cada item, como corrigir passo a passo e baixe o relatório em PDF para levar ao seu time.</p>
+<label>Nome completo*<input id="ln" required autocomplete="name"></label>
+<label>E-mail corporativo*<input id="le" type="email" required autocomplete="email"></label>
+<label>Telefone ou WhatsApp*<input id="lt" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000"></label>
+<label>Empresa*<input id="lc" required autocomplete="organization"></label>
+<label>Cargo<input id="lr" autocomplete="organization-title"></label>
+<label class="ck"><input type="checkbox" id="ll" required> Autorizo a Cronix Security a me enviar o relatório, entrar em contato e tratar meus dados conforme a LGPD.*</label>
+<input id="lw" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<p id="lerr" role="alert"></p>
+<button class="btn o" type="submit">Liberar relatório completo</button>
+</form>
+<div id="dgok" class="box dgok" hidden>
+<h2>Relatório liberado</h2>
+<p>Os detalhes e as correções estão ao lado. Guarde o PDF e compartilhe com o seu time de TI.</p>
+<a class="btn o" id="dgpdf" download>Baixar relatório em PDF</a>
+<a class="btn g" href="#contato">Revisar com um especialista</a>
+</div>
+</aside>
+</div>
+</div></section>
+
+<section class="alt"><div class="w">
+<div class="rv"><span class="tag">Como funciona</span><h2 style="margin-top:16px">Três passos, sem instalar nada</h2></div>
+<ol class="steps rv"><li><b>Digite o domínio</b><span>O endereço do site ou do e-mail da sua empresa, como suaempresa.com.br.</span></li><li><b>Veja a nota na hora</b><span>Em poucos segundos mostramos a nota de A a F e quais itens estão críticos.</span></li><li><b>Receba o relatório</b><span>Com o detalhe de cada achado, como corrigir e um PDF para levar ao seu time.</span></li><li><b>Corrija com quem entende</b><span>Se quiser, um especialista da Cronix revisa o resultado com você, sem custo.</span></li></ol>
+</div></section>
+
+<section><div class="w two-col">
+<div class="rv"><span class="tag">Perguntas frequentes</span><h2 style="margin-top:16px">Dúvidas sobre o diagnóstico</h2><p class="lead">Quer ir além do que é visível por fora? Conheça o nosso <a href="/solucoes/pentest" style="color:#FFB26B">pentest</a> e o <a href="/solucoes/soc-24x7-mdr" style="color:#FFB26B">SOC 24/7</a>.</p></div>
+<div class="faq rv">${faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+</div></section>
+</main>
+${form('', 'Prefere conversar direto com um especialista?')}
+<script src="/js/diagnostico.js" defer></script>
+` + footer;
+  out('diagnostico.html', html);
+}
+
 /* sitemap */
-const urls = [['/', '1.0', 'weekly'], ['/solucoes', '0.9', 'monthly'], ...SOL.map((s) => [`/solucoes/${s.slug}`, '0.8', 'monthly']), ['/blog', '0.8', 'weekly'], ...ART.map((a) => [`/blog/${a.slug}`, '0.7', 'monthly', a.data])];
+const urls = [['/', '1.0', 'weekly'], ['/solucoes', '0.9', 'monthly'], ...SOL.map((s) => [`/solucoes/${s.slug}`, '0.8', 'monthly']), ['/diagnostico', '0.9', 'monthly'], ['/blog', '0.8', 'weekly'], ...ART.map((a) => [`/blog/${a.slug}`, '0.7', 'monthly', a.data])];
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, p, f, lm = HOJE]) => `  <url><loc>${SITE}${u === '/' ? '/' : u}</loc><lastmod>${lm}</lastmod><changefreq>${f}</changefreq><priority>${p}</priority></url>`).join('\n')}
