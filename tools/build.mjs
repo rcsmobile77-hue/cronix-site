@@ -2,11 +2,16 @@
 // Uso: node tools/build.mjs   (rodar na raiz do repositório e commitar o resultado)
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { SOL, CATS } from './solucoes.mjs';
-import { ART } from './artigos.mjs';
+import { ART as GUIAS } from './artigos.mjs';
+import { RADAR } from './radar.mjs';
 
 const SITE = 'https://www.cronixsecurity.com.br';
-const HOJE = '2026-12-13';
-const PUB = '2026-12-13';
+const PUB = '2026-12-13'; // data dos guias que não têm "data"
+const HOJE = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10); // dia em Brasília
+// Radar diário (mais recentes primeiro) seguido dos guias permanentes.
+const ART = [...RADAR, ...GUIAS].map((a) => ({ data: PUB, ...a })).sort((a, b) => (a.data < b.data ? 1 : a.data > b.data ? -1 : 0));
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const dataBR = (d) => { const [y, m, dd] = d.split('-'); return `${+dd} de ${MESES[m - 1]} de ${y}`; };
 const V = { 'SentinelOne': 'sentinelone', 'TrendAI': 'trendmicro', 'Check Point': 'checkpoint', 'Palo Alto': 'paloalto', 'Zscaler': 'zscaler', 'Orca Security': 'orca', 'Cryptalic': 'cryptalic', 'Vicarius': 'vicarius', 'VU': 'vu', 'Proofpoint': 'proofpoint', 'Beephish': 'beephish' };
 const VN = { 'Palo Alto': 'Palo Alto Networks', 'VU': 'VU Security' };
 const strip = (s) => s.replace(/<[^>]+>/g, '');
@@ -87,7 +92,7 @@ const form = (interesse, titulo = 'Conte o seu desafio. Um especialista comercia
 const vlogo = (v) => (V[v] ? `<div><img src="/vend/${V[v]}.svg" alt="${VN[v] || v}" loading="lazy"><span>${VN[v] || v}</span></div>` : `<div><span class="own">Time Cronix</span><span>Especialistas certificados (OSCP, CEH, CISSP)</span></div>`);
 const artBy = Object.fromEntries(ART.map((a) => [a.slug, a]));
 const solBy = Object.fromEntries(SOL.map((s) => [s.slug, s]));
-const artCard = (a) => `<a class="post" href="/blog/${a.slug}"><div class="cv ${a.cor}"><b>${a.card}</b></div><div class="bd"><small><b>${a.tema}</b> · ${a.min} min de leitura</small><strong>${a.t}</strong><span>${a.resumo}</span><em>Ler artigo →</em></div></a>`;
+const artCard = (a) => `<a class="post" href="/blog/${a.slug}"><div class="cv ${a.cor}"><b>${a.card}</b></div><div class="bd"><small><b>${a.tema}</b> · ${a.data.split('-').reverse().join('/')} · ${a.min} min</small><strong>${a.t}</strong><span>${a.resumo}</span><em>Ler artigo →</em></div></a>`;
 const solCard = (s) => `<a class="lk" href="/solucoes/${s.slug}"><small>${s.cat}</small><strong>${s.t}</strong><span>${strip(s.lead).split('. ')[0]}.</span><div class="vs">${s.vend.map((v) => `<i>${VN[v] || v}</i>`).join('')}</div><em>Ver solução →</em></a>`;
 
 const out = (p, html) => { mkdirSync(p.split('/').slice(0, -1).join('/') || '.', { recursive: true }); writeFileSync(p, html); };
@@ -176,9 +181,9 @@ for (const a of ART) {
   const items = [['Início', '/'], ['Radar de Ameaças', '/blog'], [a.card, path]];
   const toc = [...a.body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((m) => `<a href="#${m[1]}">${strip(m[2])}</a>`).join('');
   const extra = [
-    ld({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: a.t, description: a.desc, datePublished: PUB, dateModified: HOJE, inLanguage: 'pt-BR', mainEntityOfPage: SITE + path, image: SITE + '/img/og-cronix.png', author: { '@type': 'Organization', name: 'Equipe Cronix Security', url: SITE + '/' }, publisher: ORG }),
+    ld({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: a.t, description: a.desc, datePublished: a.data, dateModified: a.data, inLanguage: 'pt-BR', mainEntityOfPage: SITE + path, image: SITE + '/img/og-cronix.png', author: { '@type': 'Organization', name: 'Equipe Cronix Security', url: SITE + '/' }, publisher: ORG }),
     ld(crumbLD(items)),
-    `<meta property="article:published_time" content="${PUB}">`,
+    `<meta property="article:published_time" content="${a.data}">`,
   ].join('\n');
   const html = head({ title: `${a.t} | Cronix Security`, desc: a.desc, path, type: 'article', extra }) + nav('blog') + `
 <main>
@@ -186,7 +191,7 @@ for (const a of ART) {
 <div>${crumb(items)}<span class="tag">Radar de Ameaças · ${a.tema}</span>
 <h1 style="font-size:clamp(34px,4.6vw,54px)">${a.t}</h1>
 <p class="lead">${a.resumo}</p>
-<div class="meta"><span>Por <b>Equipe Cronix Security</b></span><span>13 de dezembro de 2026</span><span>${a.min} min de leitura</span></div></div>
+<div class="meta"><span>Por <b>Equipe Cronix Security</b></span><span>${dataBR(a.data)}</span><span>${a.min} min de leitura</span></div></div>
 </div></header>
 <section style="padding-top:24px"><div class="w art">
 <article class="prose">${a.body}</article>
@@ -211,7 +216,7 @@ ${form(solBy[a.sol[0]].t)}
   const path = '/blog';
   const items = [['Início', '/'], ['Radar de Ameaças', path]];
   const desc = 'Radar de Ameaças, o blog da Cronix Security: guias práticos sobre ransomware, pentest, LGPD, ISO 27001, SOC, phishing, Zero Trust e segurança de IA.';
-  const extra = [ld(crumbLD(items)), ld({ '@context': 'https://schema.org', '@type': 'Blog', name: 'Radar de Ameaças', url: SITE + path, inLanguage: 'pt-BR', publisher: ORG, blogPost: ART.map((a) => ({ '@type': 'BlogPosting', headline: a.t, url: `${SITE}/blog/${a.slug}`, datePublished: PUB })) })].join('\n');
+  const extra = [ld(crumbLD(items)), ld({ '@context': 'https://schema.org', '@type': 'Blog', name: 'Radar de Ameaças', url: SITE + path, inLanguage: 'pt-BR', publisher: ORG, blogPost: ART.map((a) => ({ '@type': 'BlogPosting', headline: a.t, url: `${SITE}/blog/${a.slug}`, datePublished: a.data })) })].join('\n');
   const html = head({ title: 'Radar de Ameaças: blog de cibersegurança | Cronix Security', desc, path, extra }) + nav('blog') + `
 <main>
 <header class="ph"><div class="w" style="grid-template-columns:1fr">
@@ -228,10 +233,10 @@ ${form('', 'Quer saber como está a segurança da sua empresa? Fazemos um diagn�
 }
 
 /* sitemap */
-const urls = [['/', '1.0', 'weekly'], ['/solucoes', '0.9', 'monthly'], ...SOL.map((s) => [`/solucoes/${s.slug}`, '0.8', 'monthly']), ['/blog', '0.8', 'weekly'], ...ART.map((a) => [`/blog/${a.slug}`, '0.7', 'monthly'])];
+const urls = [['/', '1.0', 'weekly'], ['/solucoes', '0.9', 'monthly'], ...SOL.map((s) => [`/solucoes/${s.slug}`, '0.8', 'monthly']), ['/blog', '0.8', 'weekly'], ...ART.map((a) => [`/blog/${a.slug}`, '0.7', 'monthly', a.data])];
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([u, p, f]) => `  <url><loc>${SITE}${u === '/' ? '/' : u}</loc><lastmod>${HOJE}</lastmod><changefreq>${f}</changefreq><priority>${p}</priority></url>`).join('\n')}
+${urls.map(([u, p, f, lm = HOJE]) => `  <url><loc>${SITE}${u === '/' ? '/' : u}</loc><lastmod>${lm}</lastmod><changefreq>${f}</changefreq><priority>${p}</priority></url>`).join('\n')}
 </urlset>
 `);
 console.log(`ok: ${SOL.length} soluções, ${ART.length} artigos, ${urls.length} URLs no sitemap`);
