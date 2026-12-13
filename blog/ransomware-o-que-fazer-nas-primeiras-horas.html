@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ataque de ransomware: o que fazer nas primeiras horas | Cronix Security</title>
+<meta name="description" content="Guia prático de resposta a ransomware: como isolar o ataque, preservar evidências, avaliar backups, comunicar a ANPD e por que pagar o resgate não é garantia.">
+<link rel="canonical" href="https://www.cronixsecurity.com.br/blog/ransomware-o-que-fazer-nas-primeiras-horas">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cronix Security">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Ataque de ransomware: o que fazer nas primeiras horas | Cronix Security">
+<meta property="og:description" content="Guia prático de resposta a ransomware: como isolar o ataque, preservar evidências, avaliar backups, comunicar a ANPD e por que pagar o resgate não é garantia.">
+<meta property="og:url" content="https://www.cronixsecurity.com.br/blog/ransomware-o-que-fazer-nas-primeiras-horas">
+<meta property="og:image" content="https://www.cronixsecurity.com.br/img/logo-v-color.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#19002C">
+<link rel="icon" href="/img/logo-v-color.png">
+<link rel="preload" href="/fonts/avenir-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Ataque de ransomware: o que fazer nas primeiras horas","description":"Guia prático de resposta a ransomware: como isolar o ataque, preservar evidências, avaliar backups, comunicar a ANPD e por que pagar o resgate não é garantia.","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"pt-BR","mainEntityOfPage":"https://www.cronixsecurity.com.br/blog/ransomware-o-que-fazer-nas-primeiras-horas","image":"https://www.cronixsecurity.com.br/img/logo-v-color.png","author":{"@type":"Organization","name":"Equipe Cronix Security","url":"https://www.cronixsecurity.com.br/"},"publisher":{"@type":"Organization","name":"Cronix Security","url":"https://www.cronixsecurity.com.br/","logo":"https://www.cronixsecurity.com.br/img/logo-v-color.png"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.cronixsecurity.com.br/"},{"@type":"ListItem","position":2,"name":"Radar de Ameaças","item":"https://www.cronixsecurity.com.br/blog"},{"@type":"ListItem","position":3,"name":"Ransomware","item":"https://www.cronixsecurity.com.br/blog/ransomware-o-que-fazer-nas-primeiras-horas"}]}</script>
+<meta property="article:published_time" content="2026-12-13">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body><nav><div class="w">
+<a class="logo" href="/"><img src="/img/logo-h-dark.png" alt="Cronix Cyber Security" width="194" height="34"></a>
+<button class="mtog" type="button" aria-expanded="false" aria-label="Abrir menu">Menu</button>
+<div class="menu"><a href="/solucoes">Soluções</a><a href="/solucoes/pentest">Pentest</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Cryptalic</a><a href="/blog" aria-current="page">Radar de Ameaças</a><a href="/#porque">Por que a Cronix</a><a href="#contato">Contato</a></div>
+<a class="btn o" href="#contato">Fale Conosco</a>
+</div></nav>
+<main>
+<header class="ph" style="padding-bottom:40px"><div class="w" style="grid-template-columns:minmax(0,860px)">
+<div><div class="crumb" role="navigation" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/blog">Radar de Ameaças</a><span aria-hidden="true">/</span><span aria-current="page">Ransomware</span></div><span class="tag">Radar de Ameaças · Ransomware</span>
+<h1 style="font-size:clamp(34px,4.6vw,54px)">Ataque de ransomware: o que fazer nas primeiras horas</h1>
+<p class="lead">Isolar, preservar, avaliar e comunicar: o roteiro das primeiras horas de um ataque de ransomware, e o que evitar.</p>
+<div class="meta"><span>Por <b>Equipe Cronix Security</b></span><span>13 de dezembro de 2026</span><span>7 min de leitura</span></div></div>
+</div></header>
+<section style="padding-top:24px"><div class="w art">
+<article class="prose">
+<p>A tela pede um resgate, os arquivos ganharam uma extensão estranha e os sistemas param um a um. Num ataque de ransomware, as decisões tomadas nas primeiras horas definem quanto tempo a empresa vai ficar parada e quanto vai perder. Este guia resume o que fazer, e o que não fazer, desde o primeiro sinal.</p>
+<div class="call"><b>Resumo rápido</b>Isole as máquinas afetadas da rede sem desligá-las, acione o time de resposta a incidentes, proteja os backups, preserve evidências, avalie o impacto em dados pessoais e não negocie com os criminosos sem orientação especializada.</div>
+
+<h2 id="isolar">1. Isole o ataque, mas não desligue tudo</h2>
+<p>O primeiro objetivo é impedir que a criptografia se espalhe. Desconecte da rede as máquinas afetadas, tirando o cabo, desativando o Wi-Fi ou usando o isolamento do EDR. Se possível, bloqueie o tráfego entre segmentos da rede e suspenda acessos remotos, como VPN e RDP.</p>
+<p>Evite desligar os equipamentos sem orientação: a memória das máquinas pode conter chaves, processos e indícios que ajudam na investigação e, às vezes, na recuperação. Isolar da rede costuma ser melhor que desligar.</p>
+
+<h2 id="acionar">2. Acione o plano e as pessoas certas</h2>
+<p>Siga o plano de resposta a incidentes, se houver. Reúna rapidamente TI, segurança, jurídico, comunicação e a diretoria, e defina um responsável pelas decisões. Use um canal de comunicação fora do ambiente comprometido: se o e-mail corporativo ou o chat também foram atingidos, o atacante pode estar lendo as conversas.</p>
+<p>Se a empresa conta com um SOC ou um serviço de MDR, ele deve ser acionado imediatamente. Especialistas em resposta a incidentes sabem onde procurar a porta de entrada e como conter o atacante sem destruir evidências.</p>
+
+<h2 id="backups">3. Proteja e avalie os backups</h2>
+<p>Grupos de ransomware procuram os backups antes de cifrar o ambiente, justamente para forçar o pagamento. Desconecte cópias que ainda estejam íntegras, troque as credenciais dos sistemas de backup e verifique se as cópias mais recentes não foram alteradas. Antes de restaurar, confirme que a ameaça foi removida: restaurar num ambiente ainda comprometido é cifrar tudo de novo.</p>
+
+<h2 id="evidencias">4. Preserve evidências</h2>
+<ul>
+<li>Guarde a nota de resgate, capturas de tela e os arquivos cifrados de exemplo.</li>
+<li>Preserve logs de firewall, VPN, Active Directory, EDR e servidores, antes que sejam sobrescritos.</li>
+<li>Registre uma linha do tempo com horários e ações tomadas.</li>
+</ul>
+<p>Essas evidências servem para a investigação técnica, para a seguradora, para o registro de ocorrência e para a comunicação aos órgãos competentes.</p>
+
+<h2 id="comunicar">5. Avalie o impacto em dados pessoais e comunique</h2>
+<p>Se o incidente puder acarretar risco ou dano relevante aos titulares de dados pessoais, a LGPD (art. 48) exige comunicar a Autoridade Nacional de Proteção de Dados (ANPD) e os titulares. O Regulamento de Comunicação de Incidente de Segurança (Resolução CD/ANPD nº 15/2024) estabelece o prazo de <strong>três dias úteis</strong> a partir do conhecimento do incidente, com possibilidade de complementar as informações depois.</p>
+<p>Também vale registrar boletim de ocorrência, preferencialmente numa delegacia especializada em crimes cibernéticos, e avisar a seguradora, se houver apólice de risco cibernético. Clientes e parceiros afetados devem receber informações claras e verdadeiras.</p>
+
+<h2 id="resgate">6. E o resgate?</h2>
+<p>Pagar não garante a devolução dos dados, não impede que as informações roubadas sejam publicadas e financia novos ataques. Muitos grupos praticam a dupla extorsão: cifram e também ameaçam vazar os dados. Qualquer contato com os criminosos deve ser avaliado com especialistas e com o jurídico.</p>
+<p>Hoje já existem alternativas ao pagamento. Plataformas de <a href="/solucoes/recuperacao-de-ransomware-cryptalic">recuperação sem a chave</a>, como o Cryptalic, reconstroem os dados críticos sem depender da chave do atacante.</p>
+
+<h2 id="depois">7. Depois da crise: não deixe acontecer de novo</h2>
+<ul>
+<li>Descubra e feche a porta de entrada: credencial vazada, VPN sem MFA, vulnerabilidade sem correção ou phishing.</li>
+<li>Troque senhas, sobretudo de contas privilegiadas e de serviço.</li>
+<li>Adote EDR em todas as máquinas e monitoramento 24×7, já que muitos ataques acontecem à noite e nos fins de semana.</li>
+<li>Teste a restauração dos backups e mantenha cópias isoladas (offline ou imutáveis).</li>
+<li>Faça um <a href="/solucoes/pentest">pentest</a> para descobrir outras brechas antes do próximo atacante.</li>
+</ul>
+<blockquote>A melhor resposta a ransomware começa antes do ataque: detecção 24×7, backups protegidos, um plano testado e uma forma de recuperar os dados sem pagar.</blockquote>
+</article>
+<aside class="side">
+<div class="box"><h2>Fale com um especialista</h2><p>Diagnóstico gratuito da sua maturidade em segurança, sem compromisso.</p><a class="btn o" href="#contato">Quero o diagnóstico</a></div>
+<div class="box toc"><h2 style="font-size:15px;color:var(--or)">Neste artigo</h2><a href="#isolar">1. Isole o ataque, mas não desligue tudo</a><a href="#acionar">2. Acione o plano e as pessoas certas</a><a href="#backups">3. Proteja e avalie os backups</a><a href="#evidencias">4. Preserve evidências</a><a href="#comunicar">5. Avalie o impacto em dados pessoais e comunique</a><a href="#resgate">6. E o resgate?</a><a href="#depois">7. Depois da crise: não deixe acontecer de novo</a></div>
+</aside>
+</div></section>
+<section class="alt"><div class="w">
+<div class="rv"><span class="tag">Soluções relacionadas</span><h2 style="margin-top:16px">Como a Cronix ajuda</h2></div>
+<div class="links rv"><a class="lk" href="/solucoes/recuperacao-de-ransomware-cryptalic"><small>Ransomware e resiliência</small><strong>Recuperação de ransomware</strong><span>O Cryptalic detecta o ransomware cedo e reconstrói seus dados críticos sem pagar resgate e sem a chave do atacante.</span><div class="vs"><i>Cryptalic</i></div><em>Ver solução →</em></a><a class="lk" href="/solucoes/soc-24x7-mdr"><small>Detecção e resposta</small><strong>SOC 24/7 e MDR</strong><span>Um centro de operações de segurança com analistas monitorando, investigando e contendo ameaças em tempo real.</span><div class="vs"><i>SentinelOne</i><i>TrendAI</i></div><em>Ver solução →</em></a><a class="lk" href="/solucoes/endpoint-xdr-gerenciado"><small>Detecção e resposta</small><strong>Endpoint e XDR gerenciado</strong><span>Proteção de estações, servidores e workloads com IA que bloqueia, isola e reverte ataques automaticamente.</span><div class="vs"><i>SentinelOne</i><i>TrendAI</i></div><em>Ver solução →</em></a></div>
+<div class="rv" style="margin-top:56px"><h3>Mais do Radar de Ameaças</h3><div class="posts"><a class="post" href="/blog/o-que-e-pentest"><div class="cv c-pu"><b>Pentest</b></div><div class="bd"><small><b>Segurança ofensiva</b> · 7 min de leitura</small><strong>Pentest: o que é, tipos de teste e como contratar</strong><span>O que é teste de intrusão, quais são os tipos, como funciona cada etapa e o que exigir no relatório final.</span><em>Ler artigo →</em></div></a><a class="post" href="/blog/lgpd-seguranca-da-informacao"><div class="cv c-li"><b>LGPD</b></div><div class="bd"><small><b>Compliance</b> · 6 min de leitura</small><strong>LGPD e segurança da informação: o que a lei exige da sua empresa</strong><span>Artigo 46, comunicação de incidentes em três dias úteis, sanções e um checklist prático para começar.</span><em>Ler artigo →</em></div></a><a class="post" href="/blog/o-que-e-soc-mdr"><div class="cv c-dk"><b>SOC 24/7</b></div><div class="bd"><small><b>Detecção e resposta</b> · 6 min de leitura</small><strong>SOC 24/7 e MDR: o que são e quando terceirizar</strong><span>Como funciona um centro de operações de segurança, o que muda com o MDR e quando vale terceirizar.</span><em>Ler artigo →</em></div></a></div></div>
+</div></section>
+</main>
+<section class="ct" id="contato"><div class="w"><div class="cols">
+<div class="rv"><span class="tag">Fale Conosco</span><h2 style="margin-top:16px">Conte o seu desafio. Um especialista comercial responde em até 24h.</h2>
+<p class="lead">Preencha o formulário e o nosso time comercial entra em contato para entender o seu ambiente e montar uma proposta sob medida. Sem compromisso.</p>
+<ul><li>Diagnóstico gratuito da sua maturidade em segurança</li><li>Proposta personalizada para o seu ambiente</li><li>Demonstração das soluções e do Cryptalic</li><li>Plano de ação com ganhos rápidos</li></ul></div>
+<form id="f" class="rv" novalidate>
+<h3 style="font-size:24px">Fale Conosco</h3>
+<div class="two"><label>Nome completo*<input id="fn" required autocomplete="name"></label><label>E-mail corporativo*<input id="fe" type="email" required autocomplete="email"></label></div>
+<div class="two"><label>Telefone ou WhatsApp*<input id="ft" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000"></label><label>Empresa*<input id="fc" required autocomplete="organization"></label></div>
+<div class="two"><label>Cargo<input id="fr" autocomplete="organization-title"></label><label>Nº de colaboradores<select id="fs"><option value="">Selecione</option><option>Até 50</option><option>51 a 200</option><option>201 a 1.000</option><option>1.001 a 5.000</option><option>Mais de 5.000</option></select></label></div>
+<label>Soluções de interesse<select id="fi"><option value="">Selecione</option><option>SOC 24/7 e MDR</option><option>Endpoint e XDR gerenciado</option><option>Pentest e Red Team</option><option>Gestão de vulnerabilidades</option><option>Firewall de nova geração</option><option>SASE e acesso Zero Trust</option><option>Segurança em nuvem (CNAPP)</option><option>Segurança de IA e agentes</option><option>Identidade e antifraude</option><option selected>Recuperação de ransomware</option><option>E-mail e conscientização</option><option>GRC, LGPD e ISO 27001</option></select></label>
+<label>Como prefere o contato?<select id="fp"><option>Ligação</option><option>WhatsApp</option><option>E-mail</option><option>Reunião online</option></select></label>
+<label>Mensagem<textarea id="fm" placeholder="Conte um pouco sobre o seu ambiente ou necessidade"></textarea></label>
+<label class="ck"><input type="checkbox" id="fl" required> Autorizo a Cronix Security a entrar em contato e tratar meus dados conforme a LGPD.*</label>
+<input id="fw" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<p id="err" role="alert"></p>
+<button class="btn o" type="submit">Quero ser contatado</button>
+<div id="ok" role="status"></div>
+</form>
+</div></div></section>
+<footer><div class="w">
+<div><a href="/"><img class="flogo" src="/img/logo-v-color.png" alt="Cronix Cyber Security" width="560" height="364" loading="lazy"></a></div>
+<div><h4>Soluções</h4><a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a><a href="/solucoes/endpoint-xdr-gerenciado">Endpoint e XDR gerenciado</a><a href="/solucoes/pentest">Pentest e Red Team</a><a href="/solucoes/gestao-de-vulnerabilidades">Gestão de vulnerabilidades</a><a href="/solucoes/firewall-nova-geracao">Firewall de nova geração</a><a href="/solucoes/sase-zero-trust">SASE e acesso Zero Trust</a></div>
+<div><h4>&nbsp;</h4><a href="/solucoes/seguranca-em-nuvem-cnapp">Segurança em nuvem (CNAPP)</a><a href="/solucoes/seguranca-de-ia">Segurança de IA e agentes</a><a href="/solucoes/identidade-e-antifraude">Identidade e antifraude</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Recuperação de ransomware</a><a href="/solucoes/seguranca-de-email-e-conscientizacao">E-mail e conscientização</a><a href="/solucoes/grc-lgpd-iso-27001">GRC, LGPD e ISO 27001</a></div>
+<div><h4>Radar de Ameaças</h4><a href="/blog/ransomware-o-que-fazer-nas-primeiras-horas">Ransomware</a><a href="/blog/o-que-e-pentest">Pentest</a><a href="/blog/lgpd-seguranca-da-informacao">LGPD</a><a href="/blog/o-que-e-soc-mdr">SOC 24/7</a><a href="/blog/phishing-e-golpe-do-falso-fornecedor">Phishing e BEC</a><a href="/blog">Todos os artigos</a></div>
+<div><h4>Escritórios</h4><p><b>Américas · EUA</b><br>66 W Flagler St, 9th Floor, Suite 900, Miami, FL 33130</p><p><b>Europa · Portugal</b><br>Avenida da Liberdade 706, 1 Esq., Braga</p></div>
+<div class="bt"><span>© 2026 Cronix Security. Todos os direitos reservados.</span><span>Monitoramento e resposta 24×7 · Managed Security Services</span></div>
+</div></footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>
