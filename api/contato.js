@@ -6,6 +6,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   const d = req.body || {};
+  if (d.website) return res.status(200).json({ ok: true }); // robô preencheu o campo invisível
   if (!d.nome || !d.email || !d.telefone || !d.empresa || !d.lgpd) return res.status(400).json({ ok: false, erro: 'campos obrigatórios' });
 
   const campos = ['nome', 'email', 'telefone', 'empresa', 'cargo', 'colaboradores', 'interesse', 'preferencia', 'mensagem'];
