@@ -15,8 +15,8 @@ export default async function handler(req, res) {
   const [pd, mail] = await Promise.allSettled([pipedrive(d, campos), email(d, campos)]);
   if (pd.status === 'rejected') console.error('Pipedrive falhou', pd.reason);
   if (mail.status === 'rejected') console.error('E-mail falhou', mail.reason);
-  if (pd.status === 'rejected' && mail.status === 'rejected') return res.status(502).json({ ok: false });
-  return res.status(200).json({ ok: true });
+  const st = (x) => (x.status === 'fulfilled' ? String(x.value) : 'erro: ' + String(x.reason?.message || x.reason).slice(0, 300));
+  return res.status(200).json({ ok: true, crm: st(pd), email: st(mail) });
 }
 
 async function pipedrive(d, campos) {
