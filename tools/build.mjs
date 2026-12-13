@@ -12,7 +12,7 @@ const VN = { 'Palo Alto': 'Palo Alto Networks', 'VU': 'VU Security' };
 const strip = (s) => s.replace(/<[^>]+>/g, '');
 const esc = (s) => String(s).replace(/&(?!amp;|lt;|gt;|quot;|#)/g, '&amp;').replace(/"/g, '&quot;');
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
-const ORG = { '@type': 'Organization', name: 'Cronix Security', url: SITE + '/', logo: SITE + '/img/logo-v-color.png' };
+const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'Cronix Security', url: SITE + '/', logo: SITE + '/img/logo-v-color.png' };
 const crumbLD = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) });
 const crumb = (items) => `<div class="crumb" role="navigation" aria-label="Você está em">${items.map(([n, u], i) => (i < items.length - 1 ? `<a href="${u}">${n}</a><span aria-hidden="true">/</span>` : `<span aria-current="page">${n}</span>`)).join('')}</div>`;
 
@@ -30,8 +30,10 @@ const head = ({ title, desc, path, type = 'website', extra = '' }) => `<!DOCTYPE
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}/img/logo-v-color.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${SITE}/img/og-cronix.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}/img/og-cronix.png">
 <meta name="theme-color" content="#19002C">
 <link rel="icon" href="/img/logo-v-color.png">
 <link rel="preload" href="/fonts/avenir-black.woff2" as="font" type="font/woff2" crossorigin>
@@ -174,7 +176,7 @@ for (const a of ART) {
   const items = [['Início', '/'], ['Radar de Ameaças', '/blog'], [a.card, path]];
   const toc = [...a.body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((m) => `<a href="#${m[1]}">${strip(m[2])}</a>`).join('');
   const extra = [
-    ld({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: a.t, description: a.desc, datePublished: PUB, dateModified: HOJE, inLanguage: 'pt-BR', mainEntityOfPage: SITE + path, image: SITE + '/img/logo-v-color.png', author: { '@type': 'Organization', name: 'Equipe Cronix Security', url: SITE + '/' }, publisher: ORG }),
+    ld({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: a.t, description: a.desc, datePublished: PUB, dateModified: HOJE, inLanguage: 'pt-BR', mainEntityOfPage: SITE + path, image: SITE + '/img/og-cronix.png', author: { '@type': 'Organization', name: 'Equipe Cronix Security', url: SITE + '/' }, publisher: ORG }),
     ld(crumbLD(items)),
     `<meta property="article:published_time" content="${PUB}">`,
   ].join('\n');
