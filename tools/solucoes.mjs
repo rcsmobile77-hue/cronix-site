@@ -239,7 +239,7 @@ export const SOL = [
     ['Governança', 'Apoio na criação do comitê e das políticas de IA, alinhadas à LGPD e à ISO/IEC 42001.'],
   ],
   passos: [['Descoberta', 'O que já se usa de IA hoje.'], ['Política', 'Regras e níveis de risco por ferramenta.'], ['Controles', 'Implantação nas plataformas de SSE e de IA.'], ['Teste', 'AI red teaming das aplicações críticas.']],
-  vend: ['Check Point', 'Palo Alto', 'TrendAI', 'Proofpoint'],
+  vend: ['Check Point', 'Palo Alto', 'TrendAI', 'Proofpoint', 'Netwrix'],
   faq: [
     ['O que é shadow AI?', 'Shadow AI é o uso de ferramentas de inteligência artificial sem aprovação ou conhecimento da área de TI e segurança. O risco principal é o envio de dados confidenciais e pessoais para serviços externos.'],
     ['Bloquear a IA não é mais simples?', 'Bloquear tudo costuma empurrar o uso para dispositivos pessoais, onde não há controle nenhum. O caminho mais seguro é liberar ferramentas aprovadas com regras claras sobre os dados.'],
@@ -253,7 +253,7 @@ export const SOL = [
   desc: 'Identidade e antifraude: MFA adaptativo, biometria e verificação de identidade, detecção de fraude e deepfake e controle de acesso privilegiado.',
   h1: 'Identidade e antifraude: <em>a pessoa certa, no acesso certo.</em>',
   lead: 'Autenticação forte e contínua para proteger credenciais, acessos privilegiados e a jornada digital dos seus clientes. Menos fraude e menos atrito para quem é legítimo.',
-  box: ['MFA adaptativo', 'Biometria e verificação de identidade', 'Detecção de fraude e deepfake', 'Controle de acesso privilegiado', 'Integração aos sistemas existentes'],
+  box: ['MFA adaptativo', 'Biometria e verificação de identidade', 'Detecção de fraude e deepfake', 'Controle de acesso privilegiado', 'Segurança do Active Directory e do Entra ID', 'Integração aos sistemas existentes'],
   dores: [
     ['Senha roubada é acesso liberado', 'Credenciais vazadas e phishing seguem como uma das principais formas de entrada em empresas.'],
     ['Fraude na jornada digital', 'Abertura de contas, tomada de conta e golpes contra clientes geram perdas e desgaste de marca.'],
@@ -265,10 +265,11 @@ export const SOL = [
     ['Antifraude comportamental', 'Análise de dispositivo, localização e comportamento para detectar tomada de conta.'],
     ['Detecção de deepfake', 'Prova de vida e checagens contra imagens e vídeos sintéticos.'],
     ['Acesso privilegiado', 'Controle e registro do uso de contas administrativas.'],
+    ['Active Directory e Entra ID', 'Avaliação de risco, auditoria de mudanças e detecção de ataques à identidade, como escalada de privilégio e abuso de contas de serviço.'],
     ['Integração', 'Módulos que se integram aos sistemas e aplicativos que você já tem.'],
   ],
   passos: [['Avaliação', 'Jornadas e acessos mais expostos.'], ['Desenho', 'Fatores e regras por nível de risco.'], ['Integração', 'Implantação nos sistemas e apps.'], ['Ajuste', 'Calibração para reduzir fraude e atrito.']],
-  vend: ['VU'],
+  vend: ['VU', 'Netwrix'],
   faq: [
     ['O que é MFA adaptativo?', 'É a autenticação multifator que avalia o contexto de cada acesso, como dispositivo, local e comportamento, e só pede um fator adicional quando o risco é maior.'],
     ['Serve para proteger clientes, não só colaboradores?', 'Sim. As soluções cobrem tanto o acesso interno quanto a jornada digital dos clientes, como abertura de conta, login e transações.'],
@@ -354,9 +355,10 @@ export const SOL = [
     ['Gestão de riscos', 'Registro, tratamento e quantificação dos riscos de segurança.'],
     ['Políticas e procedimentos', 'Documentos sob medida, aplicáveis à realidade da empresa.'],
     ['Auditorias', 'Auditorias internas e apoio durante a auditoria de certificação.'],
+    ['Auditoria contínua de acessos', 'Quem acessou e alterou o quê, em servidores, arquivos e Microsoft 365, com relatórios prontos para LGPD e ISO 27001.'],
   ],
   passos: [['Diagnóstico', 'Onde você está e o que falta.'], ['Plano', 'Roadmap priorizado por risco e prazo.'], ['Implantação', 'Políticas, controles e evidências.'], ['Auditoria', 'Preparação e acompanhamento.']],
-  vend: ['Time Cronix'],
+  vend: ['Time Cronix', 'Netwrix'],
   faq: [
     ['A LGPD exige medidas de segurança?', 'Sim. O artigo 46 da LGPD determina que os agentes de tratamento adotem medidas de segurança, técnicas e administrativas, para proteger os dados pessoais de acessos não autorizados e de incidentes.'],
     ['Quanto tempo leva para obter a ISO 27001?', 'Depende do tamanho e da maturidade da empresa. Fazemos um diagnóstico inicial e apresentamos um cronograma realista para a implantação e a auditoria de certificação.'],

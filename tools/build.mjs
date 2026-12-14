@@ -12,7 +12,7 @@ const HOJE = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10); // di
 const ART = [...RADAR, ...GUIAS].map((a) => ({ data: PUB, ...a })).sort((a, b) => (a.data < b.data ? 1 : a.data > b.data ? -1 : 0));
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const dataBR = (d) => { const [y, m, dd] = d.split('-'); return `${+dd} de ${MESES[m - 1]} de ${y}`; };
-const V = { 'SentinelOne': 'sentinelone', 'TrendAI': 'trendmicro', 'Check Point': 'checkpoint', 'Palo Alto': 'paloalto', 'Zscaler': 'zscaler', 'Orca Security': 'orca', 'Cryptalic': 'cryptalic', 'Vicarius': 'vicarius', 'VU': 'vu', 'Proofpoint': 'proofpoint', 'Beephish': 'beephish' };
+const V = { 'SentinelOne': 'sentinelone', 'TrendAI': 'trendmicro', 'Check Point': 'checkpoint', 'Palo Alto': 'paloalto', 'Zscaler': 'zscaler', 'Orca Security': 'orca', 'Cryptalic': 'cryptalic', 'Vicarius': 'vicarius', 'VU': 'vu', 'Proofpoint': 'proofpoint', 'Beephish': 'beephish', 'Netwrix': 'netwrix' };
 const VN = { 'Palo Alto': 'Palo Alto Networks', 'VU': 'VU Security' };
 const strip = (s) => s.replace(/<[^>]+>/g, '');
 const esc = (s) => String(s).replace(/&(?!amp;|lt;|gt;|quot;|#)/g, '&amp;').replace(/"/g, '&quot;');
@@ -133,7 +133,7 @@ ${crumb(items)}
 <section class="dark" id="como-funciona"><div class="w">
 <div class="rv"><span class="tag">Como funciona</span><h2 style="margin-top:16px">Do diagnóstico à operação</h2></div>
 <ol class="steps rv">${s.passos.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
-<div class="rv" style="margin-top:56px"><h3>${s.vend[0] === 'Time Cronix' ? 'Quem executa' : 'Tecnologias que operamos nesta solução'}</h3><div class="vlogos">${s.vend.map(vlogo).join('')}</div></div>
+<div class="rv" style="margin-top:56px"><h3>${s.vend[0] === 'Time Cronix' ? (s.vend.length > 1 ? 'Quem executa e com que tecnologia' : 'Quem executa') : 'Tecnologias que operamos nesta solução'}</h3><div class="vlogos">${s.vend.map(vlogo).join('')}</div></div>
 </div></section>
 
 <section><div class="w two-col">
