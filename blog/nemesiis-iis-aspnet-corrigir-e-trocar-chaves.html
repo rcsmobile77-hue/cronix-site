@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NemesIIS: por que corrigir o IIS não basta e as chaves do ASP.NET precisam ser trocadas | Cronix Security</title>
+<meta name="description" content="A falha NemesIIS (CVE-2026-142748) já comprometeu milhares de servidores IIS. Quem atualizou ainda precisa trocar as chaves do ASP.NET e procurar invasores.">
+<link rel="canonical" href="https://www.cronixsecurity.com.br/blog/nemesiis-iis-aspnet-corrigir-e-trocar-chaves">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cronix Security">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="NemesIIS: por que corrigir o IIS não basta e as chaves do ASP.NET precisam ser trocadas | Cronix Security">
+<meta property="og:description" content="A falha NemesIIS (CVE-2026-142748) já comprometeu milhares de servidores IIS. Quem atualizou ainda precisa trocar as chaves do ASP.NET e procurar invasores.">
+<meta property="og:url" content="https://www.cronixsecurity.com.br/blog/nemesiis-iis-aspnet-corrigir-e-trocar-chaves">
+<meta property="og:image" content="https://www.cronixsecurity.com.br/img/og-cronix.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.cronixsecurity.com.br/img/og-cronix.png">
+<meta name="theme-color" content="#19002C">
+<link rel="icon" href="/img/logo-v-color.png">
+<link rel="preload" href="/fonts/avenir-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"NemesIIS: por que corrigir o IIS não basta e as chaves do ASP.NET precisam ser trocadas","description":"A falha NemesIIS (CVE-2026-142748) já comprometeu milhares de servidores IIS. Quem atualizou ainda precisa trocar as chaves do ASP.NET e procurar invasores.","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"pt-BR","mainEntityOfPage":"https://www.cronixsecurity.com.br/blog/nemesiis-iis-aspnet-corrigir-e-trocar-chaves","image":"https://www.cronixsecurity.com.br/img/og-cronix.png","author":{"@type":"Organization","name":"Equipe Cronix Security","url":"https://www.cronixsecurity.com.br/"},"publisher":{"@type":"Organization","@id":"https://www.cronixsecurity.com.br/#org","name":"Cronix Security","url":"https://www.cronixsecurity.com.br/","logo":"https://www.cronixsecurity.com.br/img/logo-v-color.png"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.cronixsecurity.com.br/"},{"@type":"ListItem","position":2,"name":"Radar de Ameaças","item":"https://www.cronixsecurity.com.br/blog"},{"@type":"ListItem","position":3,"name":"IIS sob ataque","item":"https://www.cronixsecurity.com.br/blog/nemesiis-iis-aspnet-corrigir-e-trocar-chaves"}]}</script>
+<meta property="article:published_time" content="2026-12-14">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body><nav><div class="w">
+<a class="logo" href="/"><img src="/img/logo-h-dark.png" alt="Cronix Cyber Security" width="194" height="34"></a>
+<button class="mtog" type="button" aria-expanded="false" aria-label="Abrir menu">Menu</button>
+<div class="menu"><a href="/solucoes">Soluções</a><a href="/solucoes/pentest">Pentest</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Cryptalic</a><a href="/blog" aria-current="page">Radar de Ameaças</a><a href="/diagnostico" class="hl">Diagnóstico grátis</a><a href="#contato">Contato</a></div>
+<a class="btn o" href="#contato">Fale Conosco</a>
+</div></nav>
+<main>
+<header class="ph" style="padding-bottom:40px"><div class="w" style="grid-template-columns:minmax(0,860px)">
+<div><div class="crumb" role="navigation" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/blog">Radar de Ameaças</a><span aria-hidden="true">/</span><span aria-current="page">IIS sob ataque</span></div><span class="tag">Radar de Ameaças · Alerta de vulnerabilidade</span>
+<h1 style="font-size:clamp(34px,4.6vw,54px)">NemesIIS: por que corrigir o IIS não basta e as chaves do ASP.NET precisam ser trocadas</h1>
+<p class="lead">Uma única requisição sem login executa código em servidores IIS com ASP.NET. A exploração começou um dia após a correção, e as chaves roubadas continuam válidas depois do patch.</p>
+<div class="meta"><span>Por <b>Equipe Cronix Security</b></span><span>14 de dezembro de 2026</span><span>5 min de leitura</span></div></div>
+</div></header>
+<section style="padding-top:24px"><div class="w art">
+<article class="prose">
+<p>Poucas falhas recentes se espalharam tão rápido quanto a NemesIIS (CVE-2026-142748). Ela atinge o ASP.NET no .NET Framework, a base de milhares de sistemas internos, portais de clientes e intranets que rodam em servidores Windows com IIS. A Microsoft publicou a correção em 8 de dezembro; no dia seguinte, os ataques já tinham começado. O ponto que muitas equipes ainda não perceberam: aplicar a atualização fecha a porta, mas não expulsa quem já entrou nem invalida as chaves que foram copiadas.</p>
+<div class="call"><b>Resumo rápido</b>Se a sua empresa tem servidores IIS com ASP.NET acessíveis pela internet, instale as atualizações de dezembro do .NET Framework e a correção emergencial do IIS, reinicie o servidor, gere novas chaves do ASP.NET (machineKey) e verifique sinais de invasão. Servidores Windows Server 2012 e 2012 R2 não recebem correção e devem sair da internet.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>A NemesIIS tem nota CVSS 9,8. Segundo os pesquisadores que a descobriram, uma única requisição HTTP, sem autenticação, basta para executar código em uma instalação padrão do IIS com ASP.NET habilitado. O defeito fica no mecanismo que compila páginas ASP.NET em tempo de execução.</p>
+<p>A linha do tempo foi curta:</p>
+<ul>
+<li><strong>8 de dezembro:</strong> a Microsoft publica a correção no Patch Tuesday, e uma prova de conceito aparece na mesma noite.</li>
+<li><strong>9 de dezembro:</strong> começa a exploração em massa e a CISA inclui a falha no catálogo de vulnerabilidades exploradas (KEV).</li>
+<li><strong>10 de dezembro:</strong> a Microsoft lança uma atualização emergencial para outra falha do IIS também explorada (CVE-2026-105519), que exige instalação separada.</li>
+<li><strong>12 de dezembro:</strong> a Huntress relata pelo menos 3.395 servidores afetados em cerca de 3.066 organizações e casos de ransomware em servidores Windows Server 2012 R2.</li>
+</ul>
+<p>Depois de entrar, os atacantes instalam webshells (páginas ASPX maliciosas), criam contas de administrador ocultas e tarefas agendadas disfarçadas de atualização do Edge, mineram criptomoedas e procuram credenciais: strings de conexão com bancos de dados, chaves de nuvem e as chaves criptográficas do ASP.NET. Há relatos de afiliados do ransomware Mallox usando a falha, informação que por enquanto vem de uma única empresa de segurança.</p>
+
+<h2 id="chaves">Por que as chaves roubadas são o maior risco</h2>
+<p>O ASP.NET usa uma chave (machineKey) para assinar e proteger dados de sessão e o chamado ViewState. Com essa chave em mãos, um atacante consegue forjar requisições que o servidor aceita como legítimas e voltar a executar código, mesmo depois que a falha original foi corrigida. Por isso a orientação dos pesquisadores é clara: em qualquer servidor que ficou exposto sem correção, a chave deve ser considerada comprometida e trocada.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<div class="tbl"><table>
+<tr><th>Item</th><th>CVE</th><th>Situação</th></tr>
+<tr><td>ASP.NET no .NET Framework 3.5 e 4.6.2 a 4.8.1 (Windows 10, 11 e Server 2016 a 2025)</td><td style="white-space:nowrap">CVE-2026-142748</td><td>Explorada. Correção nas atualizações de 8 de dezembro.</td></tr>
+<tr><td>Microsoft IIS com autenticação por formulário do ASP.NET</td><td style="white-space:nowrap">CVE-2026-105519</td><td>Explorada. Atualização emergencial de 10 de dezembro, separada da anterior.</td></tr>
+<tr><td>Windows Server 2012 e 2012 R2</td><td style="white-space:nowrap">CVE-2026-142748</td><td>Sem correção. Casos de ransomware relatados.</td></tr>
+</table></div>
+<p>ASP.NET Core e .NET 5 ou superior não são afetados. Por outro lado, produtos que rodam sobre o ASP.NET clássico, como o Exchange Server, o RD Web e outros sistemas de terceiros, entram no escopo e se beneficiam da mesma atualização do .NET Framework.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<ol>
+<li><strong>Mapeie:</strong> liste todos os servidores IIS com ASP.NET, começando pelos acessíveis pela internet, incluindo portais, extranets e servidores de fornecedores hospedados na sua rede.</li>
+<li><strong>Atualize e reinicie:</strong> instale a atualização de dezembro do .NET Framework e a atualização emergencial do IIS de 10 de dezembro. Reinicie o servidor; reiniciar só o IIS não é suficiente.</li>
+<li><strong>Troque as chaves:</strong> gere novas machineKeys do ASP.NET nos servidores que ficaram expostos, inclusive em cópias restauradas de backup, e encerre as sessões ativas.</li>
+<li><strong>Troque credenciais:</strong> senhas de bancos de dados e chaves de API guardadas no web.config, senhas dos pools de aplicação e das contas de serviço.</li>
+<li><strong>Procure invasores:</strong> arquivos ASPX inesperados nas pastas do IIS, o processo w3wp.exe iniciando cmd, PowerShell ou whoami, contas administrativas novas, tarefas agendadas desconhecidas e acessos por RDP ou WinRM fora do padrão.</li>
+<li><strong>Isole o que não tem correção:</strong> retire da internet os servidores Windows Server 2012 e 2012 R2 e planeje a migração. Enquanto isso, restrinja o acesso por VPN ou lista de IPs e use regras de WAF.</li>
+</ol>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>A <a href="/solucoes/gestao-de-vulnerabilidades">gestão de vulnerabilidades</a> da Cronix identifica, no mesmo dia, quais servidores da sua empresa rodam versões afetadas e quais estão expostos à internet. Se houver suspeita de invasão, o <a href="/solucoes/soc-24x7-mdr">SOC 24/7</a> faz a investigação forense e a contenção, e o <a href="/solucoes/endpoint-xdr-gerenciado">XDR gerenciado</a> detecta comportamentos como o servidor web abrindo um terminal de comandos, que é o sinal mais claro desse tipo de ataque.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet" rel="noopener" target="_blank">Huntress: exploração da NemesIIS em servidores IIS com ASP.NET</a></li>
+<li><a href="https://www.helpnetsecurity.com/2026/12/10/nemesiis-cve-2026-142748-exploitation/" rel="noopener" target="_blank">Help Net Security: atacantes roubam chaves que sobrevivem ao patch</a></li>
+<li><a href="https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html" rel="noopener" target="_blank">The Hacker News: atualização emergencial do IIS (CVE-2026-105519)</a></li>
+<li><a href="https://www.thezdi.com/blog/2026/12/8/the-december-2026-security-update-review" rel="noopener" target="_blank">Zero Day Initiative: revisão das atualizações de dezembro de 2026</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA: catálogo Known Exploited Vulnerabilities</a></li>
+</ul>
+<div class="call"><b>Não sabe se os seus servidores foram atingidos?</b>A Cronix verifica a exposição dos seus servidores IIS e procura sinais de invasão. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+</article>
+<aside class="side">
+<div class="box"><h2>Fale com um especialista</h2><p>Diagnóstico gratuito da sua maturidade em segurança, sem compromisso.</p><a class="btn o" href="#contato">Quero o diagnóstico</a></div>
+<div class="box toc"><h2 style="font-size:15px;color:var(--or)">Neste artigo</h2><a href="#o-que-aconteceu">O que aconteceu</a><a href="#chaves">Por que as chaves roubadas são o maior risco</a><a href="#quem-e-afetado">Quem é afetado</a><a href="#o-que-fazer">O que fazer agora</a><a href="#como-a-cronix-ajuda">Como a Cronix ajuda</a><a href="#fontes">Fontes</a></div>
+</aside>
+</div></section>
+<section class="alt"><div class="w">
+<div class="rv"><span class="tag">Soluções relacionadas</span><h2 style="margin-top:16px">Como a Cronix ajuda</h2></div>
+<div class="links rv"><a class="lk" href="/solucoes/gestao-de-vulnerabilidades"><small>Ofensiva e exposição</small><strong>Gestão de vulnerabilidades</strong><span>Descoberta contínua de ativos e vulnerabilidades, priorização pelo risco real de exploração e correção automatizada.</span><div class="vs"><i>Vicarius</i></div><em>Ver solução →</em></a><a class="lk" href="/solucoes/soc-24x7-mdr"><small>Detecção e resposta</small><strong>SOC 24/7 e MDR</strong><span>Um centro de operações de segurança com analistas monitorando, investigando e contendo ameaças em tempo real.</span><div class="vs"><i>SentinelOne</i><i>TrendAI</i></div><em>Ver solução →</em></a><a class="lk" href="/solucoes/endpoint-xdr-gerenciado"><small>Detecção e resposta</small><strong>Endpoint e XDR gerenciado</strong><span>Proteção de estações, servidores e workloads com IA que bloqueia, isola e reverte ataques automaticamente.</span><div class="vs"><i>SentinelOne</i><i>TrendAI</i></div><em>Ver solução →</em></a></div>
+<div class="rv" style="margin-top:56px"><h3>Mais do Radar de Ameaças</h3><div class="posts"><a class="post" href="/blog/alerta-falhas-exploradas-firewalls-iis-fortimanager-dezembro-2026"><div class="cv c-or"><b>Alerta da semana</b></div><div class="bd"><small><b>Alerta de vulnerabilidade</b> · 13/12/2026 · 5 min</small><strong>Alerta: falhas em firewalls, IIS e FortiManager já estão sendo exploradas</strong><span>Dez falhas entraram no catálogo de vulnerabilidades exploradas da CISA nesta semana. A maioria atinge equipamentos expostos à internet.</span><em>Ler artigo →</em></div></a><a class="post" href="/blog/ransomware-o-que-fazer-nas-primeiras-horas"><div class="cv c-or"><b>Ransomware</b></div><div class="bd"><small><b>Ransomware</b> · 13/12/2026 · 7 min</small><strong>Ataque de ransomware: o que fazer nas primeiras horas</strong><span>Isolar, preservar, avaliar e comunicar: o roteiro das primeiras horas de um ataque de ransomware, e o que evitar.</span><em>Ler artigo →</em></div></a><a class="post" href="/blog/o-que-e-pentest"><div class="cv c-pu"><b>Pentest</b></div><div class="bd"><small><b>Segurança ofensiva</b> · 13/12/2026 · 7 min</small><strong>Pentest: o que é, tipos de teste e como contratar</strong><span>O que é teste de intrusão, quais são os tipos, como funciona cada etapa e o que exigir no relatório final.</span><em>Ler artigo →</em></div></a></div></div>
+</div></section>
+</main>
+<section class="ct" id="contato"><div class="w"><div class="cols">
+<div class="rv"><span class="tag">Fale Conosco</span><h2 style="margin-top:16px">Conte o seu desafio. Um especialista comercial responde em até 24h.</h2>
+<p class="lead">Preencha o formulário e o nosso time comercial entra em contato para entender o seu ambiente e montar uma proposta sob medida. Sem compromisso.</p>
+<ul><li>Diagnóstico gratuito da sua maturidade em segurança</li><li>Proposta personalizada para o seu ambiente</li><li>Demonstração das soluções e do Cryptalic</li><li>Plano de ação com ganhos rápidos</li></ul></div>
+<form id="f" class="rv" novalidate>
+<h3 style="font-size:24px">Fale Conosco</h3>
+<div class="two"><label>Nome completo*<input id="fn" required autocomplete="name"></label><label>E-mail corporativo*<input id="fe" type="email" required autocomplete="email"></label></div>
+<div class="two"><label>Telefone ou WhatsApp*<input id="ft" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000"></label><label>Empresa*<input id="fc" required autocomplete="organization"></label></div>
+<div class="two"><label>Cargo<input id="fr" autocomplete="organization-title"></label><label>Nº de colaboradores<select id="fs"><option value="">Selecione</option><option>Até 50</option><option>51 a 200</option><option>201 a 1.000</option><option>1.001 a 5.000</option><option>Mais de 5.000</option></select></label></div>
+<label>Soluções de interesse<select id="fi"><option value="">Selecione</option><option>SOC 24/7 e MDR</option><option>Endpoint e XDR gerenciado</option><option>Pentest e Red Team</option><option selected>Gestão de vulnerabilidades</option><option>Firewall de nova geração</option><option>SASE e acesso Zero Trust</option><option>Segurança em nuvem (CNAPP)</option><option>Segurança de IA e agentes</option><option>Identidade e antifraude</option><option>Recuperação de ransomware</option><option>E-mail e conscientização</option><option>GRC, LGPD e ISO 27001</option></select></label>
+<label>Como prefere o contato?<select id="fp"><option>Ligação</option><option>WhatsApp</option><option>E-mail</option><option>Reunião online</option></select></label>
+<label>Mensagem<textarea id="fm" placeholder="Conte um pouco sobre o seu ambiente ou necessidade"></textarea></label>
+<label class="ck"><input type="checkbox" id="fl" required> Autorizo a Cronix Security a entrar em contato e tratar meus dados conforme a LGPD.*</label>
+<input id="fw" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<p id="err" role="alert"></p>
+<button class="btn o" type="submit">Quero ser contatado</button>
+<div id="ok" role="status"></div>
+</form>
+</div></div></section>
+<footer><div class="w">
+<div><a href="/"><img class="flogo" src="/img/logo-v-color.png" alt="Cronix Cyber Security" width="560" height="364" loading="lazy"></a></div>
+<div><h4>Soluções</h4><a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a><a href="/solucoes/endpoint-xdr-gerenciado">Endpoint e XDR gerenciado</a><a href="/solucoes/pentest">Pentest e Red Team</a><a href="/solucoes/gestao-de-vulnerabilidades">Gestão de vulnerabilidades</a><a href="/solucoes/firewall-nova-geracao">Firewall de nova geração</a><a href="/solucoes/sase-zero-trust">SASE e acesso Zero Trust</a></div>
+<div><h4>&nbsp;</h4><a href="/solucoes/seguranca-em-nuvem-cnapp">Segurança em nuvem (CNAPP)</a><a href="/solucoes/seguranca-de-ia">Segurança de IA e agentes</a><a href="/solucoes/identidade-e-antifraude">Identidade e antifraude</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Recuperação de ransomware</a><a href="/solucoes/seguranca-de-email-e-conscientizacao">E-mail e conscientização</a><a href="/solucoes/grc-lgpd-iso-27001">GRC, LGPD e ISO 27001</a></div>
+<div><h4>Radar de Ameaças</h4><a href="/blog/nemesiis-iis-aspnet-corrigir-e-trocar-chaves">IIS sob ataque</a><a href="/blog/alerta-falhas-exploradas-firewalls-iis-fortimanager-dezembro-2026">Alerta da semana</a><a href="/blog/ransomware-o-que-fazer-nas-primeiras-horas">Ransomware</a><a href="/blog/o-que-e-pentest">Pentest</a><a href="/blog/lgpd-seguranca-da-informacao">LGPD</a><a href="/blog">Todos os artigos</a></div>
+<div><h4>Escritórios</h4><p><b>Américas · EUA</b><br>66 W Flagler St, 9th Floor, Suite 900, Miami, FL 33130</p><p><b>Europa · Portugal</b><br>Avenida da Liberdade 706, 1 Esq., Braga</p></div>
+<div class="bt"><span>© 2026 Cronix Security. Todos os direitos reservados.</span><span>Monitoramento e resposta 24×7 · Managed Security Services</span></div>
+</div></footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>
