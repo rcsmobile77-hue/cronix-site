@@ -52,7 +52,7 @@ ${extra}
 const nav = (cur) => `<nav><div class="w">
 <a class="logo" href="/"><img src="/img/logo-h-dark.png" alt="Cronix Cyber Security" width="194" height="34"></a>
 <button class="mtog" type="button" aria-expanded="false" aria-label="Abrir menu">Menu</button>
-<div class="menu"><a href="/solucoes"${cur === 'sol' ? ' aria-current="page"' : ''}>Soluções</a><a href="/solucoes/pentest">Pentest</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Cryptalic</a><a href="/blog"${cur === 'blog' ? ' aria-current="page"' : ''}>Radar de Ameaças</a><a href="/diagnostico"${cur === 'diag' ? ' aria-current="page"' : ''} class="hl">Diagnóstico grátis</a><a href="#contato">Contato</a></div>
+<div class="menu"><a href="/solucoes"${cur === 'sol' ? ' aria-current="page"' : ''}>Soluções</a><a href="/solucoes/pentest">Pentest</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Cryptalic</a><a href="/blog"${cur === 'blog' ? ' aria-current="page"' : ''}>Blog</a><a href="/diagnostico"${cur === 'diag' ? ' aria-current="page"' : ''} class="hl">Diagnóstico grátis</a><a href="#contato">Contato</a></div>
 <a class="btn o" href="#contato">Fale Conosco</a>
 </div></nav>`;
 
@@ -60,7 +60,7 @@ const footer = `<footer><div class="w">
 <div><a href="/"><img class="flogo" src="/img/logo-v-color.png" alt="Cronix Cyber Security" width="560" height="364" loading="lazy"></a></div>
 <div><h4>Soluções</h4>${SOL.slice(0, 6).map((s) => `<a href="/solucoes/${s.slug}">${s.t}</a>`).join('')}</div>
 <div><h4>&nbsp;</h4>${SOL.slice(6).map((s) => `<a href="/solucoes/${s.slug}">${s.t}</a>`).join('')}</div>
-<div><h4>Radar de Ameaças</h4>${ART.slice(0, 5).map((a) => `<a href="/blog/${a.slug}">${a.card}</a>`).join('')}<a href="/blog">Todos os artigos</a></div>
+<div><h4><a href="/blog" style="color:inherit;font:inherit;margin:0">Blog</a></h4>${ART.slice(0, 4).map((a) => `<a href="/blog/${a.slug}">${a.card}</a>`).join('')}<a href="/blog"><b>Todos os artigos do blog</b></a><a href="/diagnostico">Diagnóstico grátis</a></div>
 <div><h4>Escritórios</h4><p><b>Américas · EUA</b><br>66 W Flagler St, 9th Floor, Suite 900, Miami, FL 33130</p><p><b>Europa · Portugal</b><br>Avenida da Liberdade 706, 1 Esq., Braga</p></div>
 <div class="bt"><span>© 2026 Cronix Security. Todos os direitos reservados.</span><span>Monitoramento e resposta 24×7 · Managed Security Services</span></div>
 </div></footer>
