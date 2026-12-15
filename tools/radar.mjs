@@ -3,6 +3,59 @@
 // O build ordena tudo por data; guias sem data usam a data de lançamento do blog.
 export const RADAR = [
 {
+  slug: 'teamviewer-falha-critica-cve-2026-125690-atualizar',
+  data: '2026-12-15',
+  t: 'TeamViewer: falha nota 10 exige atualizar todas as instalações, inclusive as esquecidas',
+  card: 'TeamViewer crítico', cor: 'c-li', tema: 'Alerta de vulnerabilidade', min: 5,
+  desc: 'A CVE-2026-125690, nota 10 no TeamViewer, permite executar código sem login nem clique. Veja quais versões instalar e como achar cópias fora do inventário.',
+  resumo: 'Uma cadeia de falhas no TeamViewer pode permitir execução remota de código sem senha e sem interação do usuário. A correção saiu em 7 de dezembro e precisa chegar a cada computador, celular e cópia portátil.',
+  sol: ['gestao-de-vulnerabilidades', 'endpoint-xdr-gerenciado', 'sase-zero-trust'],
+  body: `
+<p>O TeamViewer está em praticamente toda empresa brasileira: no notebook do técnico de TI, no servidor que o fornecedor de ERP acessa, no computador do financeiro que recebeu suporte uma vez e nunca desinstalou o programa. Em 7 de dezembro, a fabricante publicou a correção de uma cadeia de vulnerabilidades com nota máxima, 10,0, que pode permitir a execução de código pela rede sem senha e sem nenhum clique do usuário. Até 14 de dezembro não havia confirmação de ataques, mas pesquisadores já reproduziram a falha, e ferramentas de acesso remoto são um alvo preferido de grupos de ransomware.</p>
+<div class="call"><b>Resumo rápido</b>Atualize todas as instalações do TeamViewer Remote, Tensor e ONE para a versão corrigida da sua plataforma (15.84.7 no Windows, macOS e Linux). Procure cópias portáteis e QuickSupport fora do inventário, revise a lista de parceiros conectados e, onde não for possível atualizar agora, pare o serviço do TeamViewer.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>Um pesquisador independente relatou a cadeia de falhas pelo programa de recompensas do TeamViewer em 4 de dezembro. Três dias depois, a empresa publicou o boletim TV-2026-1017 e as atualizações para todas as plataformas. A vulnerabilidade recebeu o identificador CVE-2026-125690 e nota CVSS 10,0, com vetor de ataque pela rede, baixa complexidade, sem necessidade de privilégios e sem interação do usuário.</p>
+<p>O TeamViewer não divulgou detalhes técnicos e diz que só vai publicá-los quando os clientes tiverem tido tempo de atualizar. A empresa watchTowr afirmou ter reproduzido a falha de forma independente e que o impacto é real, embora existam algumas condições prévias para um ataque direcionado. Segundo a fabricante, não há indícios de exploração até agora, e a falha não constava do catálogo de vulnerabilidades exploradas da CISA nas fontes consultadas.</p>
+<p>Como medida temporária, o TeamViewer passou a bloquear, nos seus servidores, conexões de parceiros novos com dispositivos desatualizados: eles só aceitam quem já se conectou antes. A própria fabricante avisa que isso não substitui a atualização. Na prática, contas de fornecedores de suporte, prestadores de TI terceirizada e equipes de help desk que já acessaram aquele computador continuam podendo se conectar, e são justamente as contas mais visadas.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<p>São afetados os clientes TeamViewer Remote, Tensor e ONE em Windows, macOS, Linux, Android e iOS, incluindo versões antigas e o SDK para Android. TeamViewer DEX, Frontline e Engage não são afetados. As versões corrigidas, segundo o boletim, são:</p>
+<div class="tbl"><table>
+<tr><th>Produto ou plataforma</th><th>Versão corrigida</th></tr>
+<tr><td>Full Client, Host, QuickSupport e Portable (Windows, macOS e Linux); Windows ARM</td><td style="white-space:nowrap">15.84.7</td></tr>
+<tr><td>Android: QuickSupport e Host</td><td style="white-space:nowrap">15.84.325 e 15.84.326</td></tr>
+<tr><td>iOS: QuickSupport</td><td style="white-space:nowrap">15.84.419</td></tr>
+<tr><td>Versão legada 15.64 (Windows 7 e 8)</td><td style="white-space:nowrap">15.64.12</td></tr>
+<tr><td>Versão legada 14.7 (Windows, Linux e macOS)</td><td style="white-space:nowrap">14.7.48883</td></tr>
+<tr><td>Versão legada 13.2 (Windows)</td><td style="white-space:nowrap">13.2.36233</td></tr>
+</table></div>
+<p>Nas versões 13.2 e 14.7, o cliente completo só é corrigido pela atualização feita dentro do próprio programa. As versões para Assist AR e para o SDK Android estão listadas no boletim oficial.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<ol>
+<li><strong>Faça o inventário de verdade:</strong> além do que a TI instalou, procure executáveis portáteis e QuickSupport baixados por usuários, o TeamViewer embutido em aplicativos de fornecedores e computadores que fazem conexões com os domínios do TeamViewer. O programa usa a porta 5938, mas recorre às portas 443 e 80 quando ela está bloqueada.</li>
+<li><strong>Atualize e confira:</strong> instale a versão corrigida em cada plataforma e confirme a versão instalada. Configure a atualização automática nos dispositivos gerenciados.</li>
+<li><strong>Pare o que não pode ser atualizado:</strong> se um equipamento não puder receber a correção agora, a orientação da fabricante é interromper os aplicativos e serviços do TeamViewer até a atualização.</li>
+<li><strong>Remova o que não tem uso:</strong> onde o TeamViewer não é necessário, desinstale. A watchTowr sugere bloquear a resolução DNS dos domínios do TeamViewer e o tráfego na porta 5938 nessas máquinas.</li>
+<li><strong>Revise quem pode se conectar:</strong> limpe a lista de parceiros e o histórico de conexões dos computadores críticos, exija autenticação em dois fatores nas contas e confirme com fornecedores e prestadores de suporte que eles também atualizaram.</li>
+<li><strong>Monitore:</strong> alerte quando o TeamViewer abrir prompt de comando ou PowerShell, quando surgirem instalações novas e quando houver sessões fora do horário de manutenção.</li>
+</ol>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>A <a href="/solucoes/gestao-de-vulnerabilidades">gestão de vulnerabilidades</a> da Cronix localiza todas as instalações do TeamViewer e de outras ferramentas de acesso remoto no seu ambiente, inclusive as que ficaram fora do inventário, e acompanha a correção até a última máquina. O <a href="/solucoes/endpoint-xdr-gerenciado">XDR gerenciado</a> detecta quando uma ferramenta de suporte remoto começa a executar comandos fora do padrão, e o <a href="/solucoes/sase-zero-trust">SASE e Zero Trust</a> permite que fornecedores acessem só o que precisam, com autenticação forte, sem deixar programas de acesso remoto abertos em cada computador.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" rel="noopener" target="_blank">TeamViewer: boletim de segurança TV-2026-1017</a></li>
+<li><a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" rel="noopener" target="_blank">The Hacker News: TeamViewer alerta para falha crítica com nota 10</a></li>
+<li><a href="https://www.helpnetsecurity.com/2026/12/08/teamviewer-fixes-critical-vulnerability-chain-update-quickly-cve-2026-125690/" rel="noopener" target="_blank">Help Net Security: TeamViewer corrige cadeia de vulnerabilidades crítica</a></li>
+<li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-teamviewer-cve-2026-125690-20261214-csa-st/" rel="noopener" target="_blank">Cloud Security Alliance: nota de pesquisa sobre a CVE-2026-125690</a></li>
+<li><a href="https://www.cisa.gov/sites/default/files/2023-06/Guide%20to%20Securing%20Remote%20Access%20Software_clean%20Final_508c.pdf" rel="noopener" target="_blank">CISA: guia para proteger software de acesso remoto</a></li>
+</ul>
+<div class="call"><b>Sabe quantas ferramentas de acesso remoto existem na sua rede?</b>A Cronix faz o levantamento e aponta o que precisa ser corrigido ou removido. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+`},
+{
   slug: 'nemesiis-iis-aspnet-corrigir-e-trocar-chaves',
   data: '2026-12-14',
   t: 'NemesIIS: por que corrigir o IIS não basta e as chaves do ASP.NET precisam ser trocadas',
