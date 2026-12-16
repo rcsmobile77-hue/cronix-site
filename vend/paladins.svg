@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-label="Paladins">
+<defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC9A6"/><stop offset="1" stop-color="#FF731E"/></linearGradient>
+<linearGradient id="ps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C199DF"/><stop offset="1" stop-color="#6400AF"/></linearGradient></defs>
+<path fill="url(#ps)" d="M34 112h52v84C58 186 38 160 34 132z"/>
+<path fill="url(#ps)" d="M166 112h-52v84c28-10 48-36 52-64z"/>
+<path fill="url(#pg)" d="M100 14l10 10h60l10 10v12l-8 8v14l8 8v12l-10 10H30l-10-10V76l8-8V54l-8-8V34l10-10h60z"/>
+<path fill="none" stroke="#19002C" stroke-width="11" stroke-linecap="square" d="M70 46L50 61l20 15M130 46l20 15-20 15M108 40l-16 44"/>
+<path fill="#FF731E" d="M92 98h16v84a18 18 0 1 1-16 0z"/>
+<circle cx="100" cy="198" r="7" fill="#19002C"/>
+</svg>

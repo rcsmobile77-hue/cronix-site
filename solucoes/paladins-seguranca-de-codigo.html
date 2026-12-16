@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paladins: segurança de código automatizada, com correção por pull request e pentest com grafo de ataque | Cronix Security</title>
+<meta name="description" content="Paladins com a Cronix Security: acompanha seus repositórios no GitHub, GitLab e Bitbucket, corrige vulnerabilidades com pull requests validados e faz pentest autorizado com grafo de ataque.">
+<link rel="canonical" href="https://www.cronixsecurity.com.br/solucoes/paladins-seguranca-de-codigo">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cronix Security">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Paladins: segurança de código automatizada, com correção por pull request e pentest com grafo de ataque | Cronix Security">
+<meta property="og:description" content="Paladins com a Cronix Security: acompanha seus repositórios no GitHub, GitLab e Bitbucket, corrige vulnerabilidades com pull requests validados e faz pentest autorizado com grafo de ataque.">
+<meta property="og:url" content="https://www.cronixsecurity.com.br/solucoes/paladins-seguranca-de-codigo">
+<meta property="og:image" content="https://www.cronixsecurity.com.br/img/og-cronix.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.cronixsecurity.com.br/img/og-cronix.png">
+<meta name="theme-color" content="#19002C">
+<link rel="icon" href="/img/logo-v-color.png">
+<link rel="preload" href="/fonts/avenir-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Paladins: segurança de código","serviceType":"Paladins: segurança de código","description":"Paladins com a Cronix Security: acompanha seus repositórios no GitHub, GitLab e Bitbucket, corrige vulnerabilidades com pull requests validados e faz pentest autorizado com grafo de ataque.","url":"https://www.cronixsecurity.com.br/solucoes/paladins-seguranca-de-codigo","category":"Segurança de código","provider":{"@type":"Organization","@id":"https://www.cronixsecurity.com.br/#org","name":"Cronix Security","url":"https://www.cronixsecurity.com.br/","logo":"https://www.cronixsecurity.com.br/img/logo-v-color.png"},"areaServed":["BR","US","PT"],"availableLanguage":"pt-BR"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.cronixsecurity.com.br/"},{"@type":"ListItem","position":2,"name":"Soluções","item":"https://www.cronixsecurity.com.br/solucoes"},{"@type":"ListItem","position":3,"name":"Paladins: segurança de código","item":"https://www.cronixsecurity.com.br/solucoes/paladins-seguranca-de-codigo"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O Paladins faz merge das correções sozinho?","acceptedAnswer":{"@type":"Answer","text":"Não. A decisão final é sempre humana: o Paladins nunca faz merge, e a abertura de pull requests só começa quando um administrador a ativa."}},{"@type":"Question","name":"O que exatamente chega para o meu time?","acceptedAnswer":{"@type":"Answer","text":"Um pull request por repositório, sempre atualizado, com as correções verificadas e o que ficou pendente. A equipe deixa de administrar uma lista de alertas e passa a revisar correções prontas."}},{"@type":"Question","name":"Onde o Paladins roda? Meu código sai do meu ambiente?","acceptedAnswer":{"@type":"Answer","text":"Roda na sua própria infraestrutura, com Docker Compose em um servidor ou Kubernetes em cluster, na nuvem ou local. O código é baixado para cada tarefa e apagado ao final, e todo código analisado roda em ambientes descartáveis e sem privilégios."}},{"@type":"Question","name":"Preciso usar IA? Qual provedor?","acceptedAnswer":{"@type":"Answer","text":"A IA é opcional. Quando usada, é você quem escolhe o provedor, com a sua chave: OpenAI, Anthropic, DeepSeek, OpenRouter ou um modelo próprio compatível."}},{"@type":"Question","name":"Quais provedores Git e linguagens são suportados?","acceptedAnswer":{"@type":"Answer","text":"GitHub, GitLab e Bitbucket. A correção automática atende JavaScript, Python, Go, PHP e Rust, entre outras linguagens."}},{"@type":"Question","name":"O pentest pode derrubar a minha aplicação?","acceptedAnswer":{"@type":"Answer","text":"O pentest roda só em alvos autorizados, com escopo fechado, limites de ritmo e tempo e parada imediata. Na execução, ele alcança apenas o escopo autorizado."}}]}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body><nav><div class="w">
+<a class="logo" href="/"><img src="/img/logo-h-dark.png" alt="Cronix Cyber Security" width="194" height="34"></a>
+<button class="mtog" type="button" aria-expanded="false" aria-label="Abrir menu">Menu</button>
+<div class="menu"><a href="/solucoes" aria-current="page">Soluções</a><a href="/solucoes/pentest">Pentest</a><a href="/solucoes/paladins-seguranca-de-codigo" class="pnew">Paladins</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Cryptalic</a><a href="/blog">Blog</a><a href="/diagnostico" class="hl">Diagnóstico grátis</a><a href="#contato">Contato</a></div>
+<a class="btn o" href="#contato">Fale Conosco</a>
+</div></nav>
+<main>
+<header class="ph"><div class="w">
+<div>
+<div class="crumb" role="navigation" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/solucoes">Soluções</a><span aria-hidden="true">/</span><span aria-current="page">Paladins: segurança de código</span></div>
+<span class="tag">Novo · Segurança de código</span>
+<h1>Paladins: segurança de código, <em>automatizada de ponta a ponta.</em></h1>
+<p class="lead">O Paladins acompanha seus repositórios, encontra as vulnerabilidades e as corrige. Cada correção chega como um pull request no seu provedor Git, validada por uma nova varredura e pronta para revisão. E um pentest autorizado mostra o que um invasor conseguiria fazer.</p>
+<div class="cta"><a class="btn o" href="#contato">Falar com um especialista</a><a class="btn g" href="#grafo">Ver o grafo de ataque</a></div>
+</div>
+<aside class="palside"><div class="ciclo" aria-label="Ciclo do Paladins: verificar, corrigir, validar, pull request e merge">
+<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/></svg>
+<div class="orb" aria-hidden="true"><i></i></div>
+<img class="emb" src="/vend/paladins.svg" alt="">
+<div class="nd" style="--x:50%;--y:10%"><b>Verificar</b><span>scanners</span></div>
+<div class="nd" style="--x:88%;--y:37.6%"><b>Corrigir</b><span>receitas e IA</span></div>
+<div class="nd" style="--x:73.5%;--y:82.4%"><b>Validar</b><span>nova varredura</span></div>
+<div class="nd" style="--x:26.5%;--y:82.4%"><b>Pull request</b><span>para revisão</span></div>
+<div class="nd hu" style="--x:12%;--y:37.6%"><b>Merge</b><span>você decide</span></div>
+</div><div class="mini"><div><b>3</b><span>Provedores Git</span></div><div><b>0–100</b><span>Nota de risco por repositório</span></div><div><b>1</b><span>Pull request por repositório</span></div></div></aside>
+</div></header>
+
+<section class="alt"><div class="w">
+<div class="rv"><span class="tag">O desafio</span><h2 style="margin-top:16px">Por que isso importa agora</h2></div>
+<div class="pains rv"><div><h3>A varredura termina em uma lista</h3><p>Ferramentas de varredura costumam terminar em uma lista de problemas, e alguém ainda precisa corrigir cada um.</p></div><div><h3>Corrigir tudo à mão não escala</h3><p>Manter vários repositórios seguros exige varrer e corrigir continuamente, um trabalho que consome o time de desenvolvimento.</p></div><div><h3>Alerta não explica o ataque</h3><p>Saber que existe uma falha não mostra como um invasor chegaria até ela nem o que conseguiria fazer na aplicação no ar.</p></div></div>
+</div></section>
+<section><div class="w">
+<div class="rv"><span class="tag">Resumo executivo</span><h2 style="margin-top:16px">De uma lista de alertas para correções prontas para revisar</h2>
+<p class="lead">Ferramentas de varredura costumam terminar em uma lista de problemas, e alguém ainda precisa corrigir cada um. O Paladins transforma essa lista em mudanças prontas para revisar.</p></div>
+<div class="feat rv">
+<div><b>Para quem</b><p>Desenvolvedores e equipes que mantêm repositórios no GitHub, GitLab ou Bitbucket e querem mantê-los seguros sem varrer e corrigir tudo à mão.</p></div>
+<div><b>O que entrega</b><p>Um pull request por repositório, sempre atualizado, com as correções verificadas e o que ficou pendente.</p></div>
+<div><b>Onde roda</b><p>Na sua própria infraestrutura. O provedor de IA, quando usado, é você quem escolhe.</p></div>
+<div><b>O que muda</b><p>A equipe deixa de administrar uma lista de alertas e passa a revisar correções prontas.</p></div>
+<div><b>Além do código</b><p>O Paladins testa a aplicação no ar. O pentest autorizado explora o sistema como um invasor faria e registra cada caminho em um grafo de ataque.</p></div>
+<div><b>A decisão final é humana</b><p>O Paladins nunca faz merge, e a abertura de pull requests só começa quando um administrador a ativa.</p></div>
+</div>
+</div></section>
+
+<section><div class="w">
+<div class="rv"><span class="tag">A solução Cronix</span><h2 style="margin-top:16px">O que a solução faz</h2><p class="lead">A plataforma acompanha repositórios do GitHub, GitLab e Bitbucket, identifica vulnerabilidades e prepara a correção, com IA quando o caso exige mudança de código. Cada mudança é conferida antes de chegar a você, e o que causa regressão fica de fora.</p></div>
+<div class="feat rv"><div><b>Verificação contínua</b><p>Dependências, imagens de contêiner, versões sem suporte, segredos expostos e configurações inseguras.</p></div><div><b>Correção automática</b><p>Um único pull request por repositório, sempre atualizado e validado.</p></div><div><b>Revisão de código por IA</b><p>Encontra falhas que scanners não pegam e aponta as linhas que comprovam cada uma.</p></div><div><b>Prioridade pelo risco real</b><p>Destaca falhas já exploradas no mundo e dá uma nota de 0 a 100 a cada repositório.</p></div><div><b>Chat analista</b><p>Responde em linguagem natural quais repositórios um alerta afeta e o que ele significa.</p></div><div><b>Gestão e governança</b><p>Relatórios gerenciais, agendamentos, avisos por e-mail, permissões e auditoria.</p></div></div>
+</div></section>
+<section class="dark" id="grafo"><div class="w">
+<div class="rv"><span class="tag">Pentest com grafo de ataque</span><h2 style="margin-top:16px">Veja o raciocínio do ataque, não só o alerta</h2>
+<p class="lead">O Paladins testa sua aplicação web como um invasor faria e mostra o raciocínio: o que tentou, por onde foi e o que encontrou.</p></div>
+<div class="grafo rv">
+<div class="gh"><span>Objetivos</span><span>Caminhos testados</span><span>Descobertas</span></div>
+<div class="gr"><div><span class="gn ok"><i></i>Mapear a aplicação</span></div><div><span class="gn ok"><i></i>Páginas, formulários e APIs</span><span class="gn ok"><i></i>Rotas reveladas pelo código</span></div><div><span class="gn fa"><i></i>API interna sem divulgação</span></div></div>
+<div class="gr hl"><div><span class="gn ok hl"><i></i>Acesso entre contas</span></div><div><span class="gn ok hl"><i></i>API de faturas com duas contas</span></div><div><span class="gn fl hl"><i></i>Conta B lê fatura da conta A</span></div></div>
+<div class="gr"><div><span class="gn an"><i></i>Injeção de SQL</span></div><div><span class="gn ok"><i></i>Parâmetros da busca</span><span class="gn ab"><i></i>Filtros do relatório</span></div><div><span class="gn fa"><i></i>Busca consulta o banco</span></div></div>
+<div class="gr"><div><span class="gn ok"><i></i>Cross-site scripting</span></div><div><span class="gn ok"><i></i>Campo de comentários</span></div><div><span class="gn fl"><i></i>Comentário executa script</span></div></div>
+<div class="gr"><div><span class="gn ok"><i></i>Redirecionamento</span></div><div><span class="gn ab"><i></i>Retorno após o login</span></div><div></div></div>
+<div class="gl"><span class="gn ok"><i></i>Concluído</span><span class="gn an"><i></i>Em andamento</span><span class="gn ab"><i></i>Em aberto</span><span class="gn bl"><i></i>Bloqueado</span><span class="gn fa"><i></i>Fato</span><span class="gn fl"><i></i>Falha</span></div>
+<p class="gx">Exemplo ilustrativo, com dados fictícios.</p>
+</div>
+<div class="gcols rv">
+<div class="gcard"><h3>Conta B lê fatura da conta A</h3><dl>
+<div><dt>Severidade</dt><dd><span class="sev">Alta</span></dd></div><div><dt>Situação</dt><dd>Reproduzida</dd></div><div><dt>Objetivo</dt><dd>Acesso entre contas</dd></div><div><dt>Caminho</dt><dd>API de faturas</dd></div><div><dt>Próximo passo</dt><dd>Corrigir e retestar</dd></div>
+</dl></div>
+<div><h3>Como ler o grafo</h3><p class="lead" style="font-size:17px">Cada objetivo se abre em caminhos de teste, e cada caminho leva a um fato ou a uma falha. No exemplo, o trajeto em destaque vai do objetivo até a falha detalhada ao lado. Assim a equipe entende como um invasor chegaria lá, em vez de receber só um alerta.</p>
+<p class="lead" style="font-size:17px;margin-top:12px">O grafo cresce ao vivo durante o teste, e o que foi aprendido em um caminho orienta os próximos.</p></div>
+</div>
+<div class="feat rv">
+<div><b>Ampla cobertura</b><p>Injeções, cross-site scripting, falhas de autorização entre contas, SSRF, acesso indevido a arquivos e configurações inseguras.</p></div>
+<div><b>Com ou sem login</b><p>Usa contas de teste para avaliar também as áreas restritas e o que um usuário consegue ver de outro.</p></div>
+<div><b>Ligado ao código</b><p>Aproveita o que o repositório revela sobre a aplicação para decidir onde procurar.</p></div>
+<div><b>Evidência, não suspeita</b><p>Falhas são reproduzidas e guardam a prova. O que não pôde ser confirmado aparece separado.</p></div>
+<div><b>Sob controle</b><p>Só em alvos autorizados, com escopo fechado, limites de ritmo e tempo e parada imediata.</p></div>
+<div><b>Pronto para prestar contas</b><p>Relatório para impressão, registro completo do teste e reteste depois da correção.</p></div>
+</div>
+</div></section>
+
+<section class="dark" id="como-funciona"><div class="w">
+<div class="rv"><span class="tag">Como funciona</span><h2 style="margin-top:16px">O ciclo de cada correção</h2></div>
+<ol class="steps rv"><li><b>Verificar</b><span>Scanners acompanham os repositórios e encontram as vulnerabilidades.</span></li><li><b>Corrigir</b><span>Receitas de correção e, quando o caso exige mudança de código, IA.</span></li><li><b>Validar</b><span>Uma nova varredura confere a correção, e o que causa regressão fica de fora.</span></li><li><b>Pull request</b><span>A correção chega no seu provedor Git, pronta para revisão.</span></li><li><b>Merge</b><span>Você decide. O Paladins nunca faz merge.</span></li></ol>
+<div class="rv" style="margin-top:56px"><h3>A plataforma</h3><div class="vlogos"><div><img src="/vend/paladins.svg" alt="Paladins" loading="lazy"><span>Paladins</span></div></div></div>
+</div></section>
+<section class="alt"><div class="w">
+<div class="rv"><span class="tag">Detalhes técnicos</span><h2 style="margin-top:16px">Na sua infraestrutura, com execução isolada</h2></div>
+<div class="tec rv">
+<div class="tr"><b>Conexões</b><div><small>Provedor Git</small>GitHub, GitLab, Bitbucket</div><div><small>Provedor de IA</small>Opcional, com a sua chave</div><div><small>Aplicação alvo</small>Somente no pentest autorizado</div></div>
+<div class="tr"><b>Plataforma</b><div><small>Interface web</small>Português, inglês e espanhol</div><div><small>Processamento</small>Escala conforme o volume</div><div><small>Banco de dados</small>PostgreSQL</div></div>
+<div class="tr"><b>Execução isolada</b><div><small>Verificação</small>Sem acesso à rede</div><div><small>Correção</small>Rede restrita</div><div><small>Pentest</small>Alcança só o escopo autorizado</div></div>
+</div>
+<div class="tec2 rv">
+<div><h3>Segurança da plataforma</h3><ul class="chk">
+<li><span><b>Isolamento.</b> Todo código analisado roda em ambientes descartáveis e sem privilégios.</span></li>
+<li><span><b>Segredos protegidos.</b> Credenciais cifradas no banco e fora dos ambientes de execução.</span></li>
+<li><span><b>Acesso forte.</b> Segundo fator obrigatório, com passkey ou aplicativo autenticador.</span></li>
+<li><span><b>Sem cópias.</b> O código é baixado para cada tarefa e apagado ao final.</span></li>
+</ul></div>
+<div><h3>Implantação e integrações</h3><dl class="kv">
+<div><dt>Ambiente</dt><dd>Docker Compose em um servidor ou Kubernetes em cluster, na nuvem ou local.</dd></div>
+<div><dt>IA</dt><dd>OpenAI, Anthropic, DeepSeek, OpenRouter ou modelo próprio compatível. É opcional.</dd></div>
+<div><dt>Linguagens</dt><dd>Correção automática para JavaScript, Python, Go, PHP e Rust, entre outras.</dd></div>
+</dl></div>
+</div>
+</div></section>
+
+<section><div class="w two-col">
+<div class="rv"><span class="tag">Perguntas frequentes</span><h2 style="margin-top:16px">Dúvidas sobre Paladins: segurança de código</h2><p class="lead">Não encontrou a sua? <a href="#contato" style="color:#FFB26B">Fale com um especialista</a>.</p></div>
+<div class="faq rv"><details open><summary>O Paladins faz merge das correções sozinho?</summary><p>Não. A decisão final é sempre humana: o Paladins nunca faz merge, e a abertura de pull requests só começa quando um administrador a ativa.</p></details><details><summary>O que exatamente chega para o meu time?</summary><p>Um pull request por repositório, sempre atualizado, com as correções verificadas e o que ficou pendente. A equipe deixa de administrar uma lista de alertas e passa a revisar correções prontas.</p></details><details><summary>Onde o Paladins roda? Meu código sai do meu ambiente?</summary><p>Roda na sua própria infraestrutura, com Docker Compose em um servidor ou Kubernetes em cluster, na nuvem ou local. O código é baixado para cada tarefa e apagado ao final, e todo código analisado roda em ambientes descartáveis e sem privilégios.</p></details><details><summary>Preciso usar IA? Qual provedor?</summary><p>A IA é opcional. Quando usada, é você quem escolhe o provedor, com a sua chave: OpenAI, Anthropic, DeepSeek, OpenRouter ou um modelo próprio compatível.</p></details><details><summary>Quais provedores Git e linguagens são suportados?</summary><p>GitHub, GitLab e Bitbucket. A correção automática atende JavaScript, Python, Go, PHP e Rust, entre outras linguagens.</p></details><details><summary>O pentest pode derrubar a minha aplicação?</summary><p>O pentest roda só em alvos autorizados, com escopo fechado, limites de ritmo e tempo e parada imediata. Na execução, ele alcança apenas o escopo autorizado.</p></details></div>
+</div></section>
+
+<section class="alt"><div class="w">
+<div class="rv"><span class="tag">Continue lendo</span><h2 style="margin-top:16px">Do Radar de Ameaças</h2></div>
+<div class="posts rv"><a class="post" href="/blog/o-que-e-pentest"><div class="cv c-pu"><b>Pentest</b></div><div class="bd"><small><b>Segurança ofensiva</b> · 13/12/2026 · 7 min</small><strong>Pentest: o que é, tipos de teste e como contratar</strong><span>O que é teste de intrusão, quais são os tipos, como funciona cada etapa e o que exigir no relatório final.</span><em>Ler artigo →</em></div></a><a class="post" href="/blog/alerta-falhas-exploradas-firewalls-iis-fortimanager-dezembro-2026"><div class="cv c-or"><b>Alerta da semana</b></div><div class="bd"><small><b>Alerta de vulnerabilidade</b> · 13/12/2026 · 5 min</small><strong>Alerta: falhas em firewalls, IIS e FortiManager já estão sendo exploradas</strong><span>Dez falhas entraram no catálogo de vulnerabilidades exploradas da CISA nesta semana. A maioria atinge equipamentos expostos à internet.</span><em>Ler artigo →</em></div></a></div>
+<div class="rv" style="margin-top:48px"><h3>Outras soluções de segurança de código e relacionadas</h3>
+<div class="links"><a class="lk" href="/solucoes/soc-24x7-mdr"><small>Detecção e resposta</small><strong>SOC 24/7 e MDR</strong><span>Um centro de operações de segurança com analistas monitorando, investigando e contendo ameaças em tempo real.</span><div class="vs"><i>SentinelOne</i><i>TrendAI</i></div><em>Ver solução →</em></a><a class="lk" href="/solucoes/pentest"><small>Ofensiva e exposição</small><strong>Pentest e Red Team</strong><span>Testes de intrusão manuais, conduzidos por especialistas certificados (OSCP, CEH), que simulam atacantes reais.</span><div class="vs"><i>Time Cronix</i></div><em>Ver solução →</em></a><a class="lk" href="/solucoes/gestao-de-vulnerabilidades"><small>Ofensiva e exposição</small><strong>Gestão de vulnerabilidades</strong><span>Descoberta contínua de ativos e vulnerabilidades, priorização pelo risco real de exploração e correção automatizada.</span><div class="vs"><i>Vicarius</i></div><em>Ver solução →</em></a></div></div>
+</div></section>
+</main>
+<section class="ct" id="contato"><div class="w"><div class="cols">
+<div class="rv"><span class="tag">Fale Conosco</span><h2 style="margin-top:16px">Conte o seu desafio. Um especialista comercial responde em até 24h.</h2>
+<p class="lead">Preencha o formulário e o nosso time comercial entra em contato para entender o seu ambiente e montar uma proposta sob medida. Sem compromisso.</p>
+<ul><li>Diagnóstico gratuito da sua maturidade em segurança</li><li>Proposta personalizada para o seu ambiente</li><li>Demonstração das soluções, do Paladins e do Cryptalic</li><li>Plano de ação com ganhos rápidos</li></ul></div>
+<form id="f" class="rv" novalidate>
+<h3 style="font-size:24px">Fale Conosco</h3>
+<div class="two"><label>Nome completo*<input id="fn" required autocomplete="name"></label><label>E-mail corporativo*<input id="fe" type="email" required autocomplete="email"></label></div>
+<div class="two"><label>Telefone ou WhatsApp*<input id="ft" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000"></label><label>Empresa*<input id="fc" required autocomplete="organization"></label></div>
+<div class="two"><label>Cargo<input id="fr" autocomplete="organization-title"></label><label>Nº de colaboradores<select id="fs"><option value="">Selecione</option><option>Até 50</option><option>51 a 200</option><option>201 a 1.000</option><option>1.001 a 5.000</option><option>Mais de 5.000</option></select></label></div>
+<label>Soluções de interesse<select id="fi"><option value="">Selecione</option><option>SOC 24/7 e MDR</option><option>Endpoint e XDR gerenciado</option><option>Pentest e Red Team</option><option>Gestão de vulnerabilidades</option><option selected>Paladins: segurança de código</option><option>Firewall de nova geração</option><option>SASE e acesso Zero Trust</option><option>Segurança em nuvem (CNAPP)</option><option>Segurança de IA e agentes</option><option>Identidade e antifraude</option><option>Recuperação de ransomware</option><option>E-mail e conscientização</option><option>GRC, LGPD e ISO 27001</option></select></label>
+<label>Como prefere o contato?<select id="fp"><option>Ligação</option><option>WhatsApp</option><option>E-mail</option><option>Reunião online</option></select></label>
+<label>Mensagem<textarea id="fm" placeholder="Conte um pouco sobre o seu ambiente ou necessidade"></textarea></label>
+<label class="ck"><input type="checkbox" id="fl" required> Autorizo a Cronix Security a entrar em contato e tratar meus dados conforme a LGPD.*</label>
+<input id="fw" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<p id="err" role="alert"></p>
+<button class="btn o" type="submit">Quero ser contatado</button>
+<div id="ok" role="status"></div>
+</form>
+</div></div></section>
+<footer><div class="w">
+<div><a href="/"><img class="flogo" src="/img/logo-v-color.png" alt="Cronix Cyber Security" width="560" height="364" loading="lazy"></a></div>
+<div><h4>Soluções</h4><a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a><a href="/solucoes/endpoint-xdr-gerenciado">Endpoint e XDR gerenciado</a><a href="/solucoes/pentest">Pentest e Red Team</a><a href="/solucoes/gestao-de-vulnerabilidades">Gestão de vulnerabilidades</a><a href="/solucoes/paladins-seguranca-de-codigo">Paladins: segurança de código</a><a href="/solucoes/firewall-nova-geracao">Firewall de nova geração</a></div>
+<div><h4>&nbsp;</h4><a href="/solucoes/sase-zero-trust">SASE e acesso Zero Trust</a><a href="/solucoes/seguranca-em-nuvem-cnapp">Segurança em nuvem (CNAPP)</a><a href="/solucoes/seguranca-de-ia">Segurança de IA e agentes</a><a href="/solucoes/identidade-e-antifraude">Identidade e antifraude</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Recuperação de ransomware</a><a href="/solucoes/seguranca-de-email-e-conscientizacao">E-mail e conscientização</a><a href="/solucoes/grc-lgpd-iso-27001">GRC, LGPD e ISO 27001</a></div>
+<div><h4><a href="/blog" style="color:inherit;font:inherit;margin:0">Blog</a></h4><a href="/blog/teamviewer-falha-critica-cve-2026-125690-atualizar">TeamViewer crítico</a><a href="/blog/nemesiis-iis-aspnet-corrigir-e-trocar-chaves">IIS sob ataque</a><a href="/blog/alerta-falhas-exploradas-firewalls-iis-fortimanager-dezembro-2026">Alerta da semana</a><a href="/blog/ransomware-o-que-fazer-nas-primeiras-horas">Ransomware</a><a href="/blog"><b>Todos os artigos do blog</b></a><a href="/diagnostico">Diagnóstico grátis</a></div>
+<div><h4>Escritórios</h4><p><b>Américas · EUA</b><br>66 W Flagler St, 9th Floor, Suite 900, Miami, FL 33130</p><p><b>Europa · Portugal</b><br>Avenida da Liberdade 706, 1 Esq., Braga</p></div>
+<div class="bt"><span>© 2026 Cronix Security. Todos os direitos reservados.</span><span>Monitoramento e resposta 24×7 · Managed Security Services</span></div>
+</div></footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>
