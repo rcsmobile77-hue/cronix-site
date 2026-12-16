@@ -7,6 +7,7 @@ Site estático (index.html + fonts/img/vend) hospedado na Vercel. Cada push na b
 - Fonte Avenir LT Std: confirmar licença de uso web antes de manter em produção.
 
 ## SEO
+- Paladins (destaque): conteúdo em `tools/solucoes.mjs` e seções exclusivas (ciclo, grafo de ataque, detalhes técnicos) em `tools/paladins.mjs`, tiradas do material oficial. O ciclo também está copiado na seção `#paladins` do `index.html`.
 - `sitemap.xml`: **ao criar uma página nova, adicione um `<url>` aqui** (mesmo formato da home, com `lastmod`). O Search Console lê esse arquivo.
 - `robots.txt` bloqueia só `/api/`.
 - Cada página deve ter `<title>`, `<meta name="description">`, `<link rel="canonical">` e as tags `og:`/`twitter:` (modelo no `index.html`). Imagem padrão de compartilhamento: `img/og-cronix.png` (1200x630).

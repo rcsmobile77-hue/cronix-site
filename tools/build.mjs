@@ -4,6 +4,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { SOL, CATS } from './solucoes.mjs';
 import { ART as GUIAS } from './artigos.mjs';
 import { RADAR } from './radar.mjs';
+import * as PAL from './paladins.mjs';
 
 const SITE = 'https://www.cronixsecurity.com.br';
 const PUB = '2026-12-13'; // data dos guias que não têm "data"
@@ -12,7 +13,7 @@ const HOJE = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10); // di
 const ART = [...RADAR, ...GUIAS].map((a) => ({ data: PUB, ...a })).sort((a, b) => (a.data < b.data ? 1 : a.data > b.data ? -1 : 0));
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const dataBR = (d) => { const [y, m, dd] = d.split('-'); return `${+dd} de ${MESES[m - 1]} de ${y}`; };
-const V = { 'SentinelOne': 'sentinelone', 'TrendAI': 'trendmicro', 'Check Point': 'checkpoint', 'Palo Alto': 'paloalto', 'Zscaler': 'zscaler', 'Orca Security': 'orca', 'Cryptalic': 'cryptalic', 'Vicarius': 'vicarius', 'VU': 'vu', 'Proofpoint': 'proofpoint', 'Beephish': 'beephish', 'Netwrix': 'netwrix' };
+const V = { 'SentinelOne': 'sentinelone', 'TrendAI': 'trendmicro', 'Check Point': 'checkpoint', 'Palo Alto': 'paloalto', 'Zscaler': 'zscaler', 'Orca Security': 'orca', 'Cryptalic': 'cryptalic', 'Vicarius': 'vicarius', 'VU': 'vu', 'Proofpoint': 'proofpoint', 'Beephish': 'beephish', 'Netwrix': 'netwrix', 'Paladins': 'paladins' };
 const VN = { 'Palo Alto': 'Palo Alto Networks', 'VU': 'VU Security' };
 const strip = (s) => s.replace(/<[^>]+>/g, '');
 const esc = (s) => String(s).replace(/&(?!amp;|lt;|gt;|quot;|#)/g, '&amp;').replace(/"/g, '&quot;');
@@ -52,7 +53,7 @@ ${extra}
 const nav = (cur) => `<nav><div class="w">
 <a class="logo" href="/"><img src="/img/logo-h-dark.png" alt="Cronix Cyber Security" width="194" height="34"></a>
 <button class="mtog" type="button" aria-expanded="false" aria-label="Abrir menu">Menu</button>
-<div class="menu"><a href="/solucoes"${cur === 'sol' ? ' aria-current="page"' : ''}>Soluções</a><a href="/solucoes/pentest">Pentest</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Cryptalic</a><a href="/blog"${cur === 'blog' ? ' aria-current="page"' : ''}>Blog</a><a href="/diagnostico"${cur === 'diag' ? ' aria-current="page"' : ''} class="hl">Diagnóstico grátis</a><a href="#contato">Contato</a></div>
+<div class="menu"><a href="/solucoes"${cur === 'sol' ? ' aria-current="page"' : ''}>Soluções</a><a href="/solucoes/pentest">Pentest</a><a href="/solucoes/${PAL.PAL_SLUG}" class="pnew">Paladins</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Cryptalic</a><a href="/blog"${cur === 'blog' ? ' aria-current="page"' : ''}>Blog</a><a href="/diagnostico"${cur === 'diag' ? ' aria-current="page"' : ''} class="hl">Diagnóstico grátis</a><a href="#contato">Contato</a></div>
 <a class="btn o" href="#contato">Fale Conosco</a>
 </div></nav>`;
 
@@ -72,7 +73,7 @@ const footer = `<footer><div class="w">
 const form = (interesse, titulo = 'Conte o seu desafio. Um especialista comercial responde em até 24h.') => `<section class="ct" id="contato"><div class="w"><div class="cols">
 <div class="rv"><span class="tag">Fale Conosco</span><h2 style="margin-top:16px">${titulo}</h2>
 <p class="lead">Preencha o formulário e o nosso time comercial entra em contato para entender o seu ambiente e montar uma proposta sob medida. Sem compromisso.</p>
-<ul><li>Diagnóstico gratuito da sua maturidade em segurança</li><li>Proposta personalizada para o seu ambiente</li><li>Demonstração das soluções e do Cryptalic</li><li>Plano de ação com ganhos rápidos</li></ul></div>
+<ul><li>Diagnóstico gratuito da sua maturidade em segurança</li><li>Proposta personalizada para o seu ambiente</li><li>Demonstração das soluções, do Paladins e do Cryptalic</li><li>Plano de ação com ganhos rápidos</li></ul></div>
 <form id="f" class="rv" novalidate>
 <h3 style="font-size:24px">Fale Conosco</h3>
 <div class="two"><label>Nome completo*<input id="fn" required autocomplete="name"></label><label>E-mail corporativo*<input id="fe" type="email" required autocomplete="email"></label></div>
@@ -100,6 +101,7 @@ const out = (p, html) => { mkdirSync(p.split('/').slice(0, -1).join('/') || '.',
 /* páginas de solução */
 for (const s of SOL) {
   const path = `/solucoes/${s.slug}`;
+  const pal = s.slug === PAL.PAL_SLUG;
   const items = [['Início', '/'], ['Soluções', '/solucoes'], [s.t, path]];
   const extra = [
     ld({ '@context': 'https://schema.org', '@type': 'Service', name: s.t, serviceType: s.t, description: s.desc, url: SITE + path, category: s.cat, provider: ORG, areaServed: ['BR', 'US', 'PT'], availableLanguage: 'pt-BR' }),
@@ -111,30 +113,33 @@ for (const s of SOL) {
 <header class="ph"><div class="w">
 <div>
 ${crumb(items)}
-<span class="tag">${s.cat}</span>
+<span class="tag">${pal ? 'Novo · ' : ''}${s.cat}</span>
 <h1>${s.h1}</h1>
 <p class="lead">${s.lead}</p>
-<div class="cta"><a class="btn o" href="#contato">Falar com um especialista</a><a class="btn g" href="#como-funciona">Como funciona</a></div>
+<div class="cta"><a class="btn o" href="#contato">Falar com um especialista</a><a class="btn g" href="${s.cta2 ? s.cta2[0] : '#como-funciona'}">${s.cta2 ? s.cta2[1] : 'Como funciona'}</a></div>
 </div>
-<aside class="box"><h2>O que está incluído</h2><ul class="chk">${s.box.map((b) => `<li>${b}</li>`).join('')}</ul>
-<div class="mini"><div><b>24/7</b><span>SOC ativo</span></div><div><b>&lt;15min</b><span>Resposta a críticos</span></div><div><b>200+</b><span>Clientes</span></div></div></aside>
+${pal ? `<aside class="palside">${PAL.ciclo()}${PAL.mini}</aside>` : `<aside class="box"><h2>O que está incluído</h2><ul class="chk">${s.box.map((b) => `<li>${b}</li>`).join('')}</ul>
+<div class="mini"><div><b>24/7</b><span>SOC ativo</span></div><div><b>&lt;15min</b><span>Resposta a críticos</span></div><div><b>200+</b><span>Clientes</span></div></div></aside>`}
 </div></header>
 
 <section class="alt"><div class="w">
 <div class="rv"><span class="tag">O desafio</span><h2 style="margin-top:16px">Por que isso importa agora</h2></div>
 <div class="pains rv">${s.dores.map(([a, b]) => `<div><h3>${a}</h3><p>${b}</p></div>`).join('')}</div>
 </div></section>
+${pal ? PAL.resumo : ''}
 
 <section><div class="w">
-<div class="rv"><span class="tag">A solução Cronix</span><h2 style="margin-top:16px">${s.t}, do jeito Cronix</h2><p class="lead">${s.vend[0] === 'Time Cronix' ? 'Executado pelo time de especialistas da Cronix, com gerente de conta dedicado e acompanhamento até o fim.' : 'Tecnologia dos líderes de mercado operada por especialistas, com gerente de conta dedicado e relatório executivo todo mês.'}</p></div>
+<div class="rv"><span class="tag">A solução Cronix</span><h2 style="margin-top:16px">${s.solT || `${s.t}, do jeito Cronix`}</h2><p class="lead">${s.solLead ? s.solLead : s.vend[0] === 'Time Cronix' ? 'Executado pelo time de especialistas da Cronix, com gerente de conta dedicado e acompanhamento até o fim.' : 'Tecnologia dos líderes de mercado operada por especialistas, com gerente de conta dedicado e relatório executivo todo mês.'}</p></div>
 <div class="feat rv">${s.inclui.map(([a, b]) => `<div><b>${a}</b><p>${b}</p></div>`).join('')}</div>
 </div></section>
+${pal ? PAL.grafo : ''}
 
 <section class="dark" id="como-funciona"><div class="w">
-<div class="rv"><span class="tag">Como funciona</span><h2 style="margin-top:16px">Do diagnóstico à operação</h2></div>
+<div class="rv"><span class="tag">Como funciona</span><h2 style="margin-top:16px">${s.passosT || 'Do diagnóstico à operação'}</h2></div>
 <ol class="steps rv">${s.passos.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
-<div class="rv" style="margin-top:56px"><h3>${s.vend[0] === 'Time Cronix' ? (s.vend.length > 1 ? 'Quem executa e com que tecnologia' : 'Quem executa') : 'Tecnologias que operamos nesta solução'}</h3><div class="vlogos">${s.vend.map(vlogo).join('')}</div></div>
+<div class="rv" style="margin-top:56px"><h3>${pal ? 'A plataforma' : s.vend[0] === 'Time Cronix' ? (s.vend.length > 1 ? 'Quem executa e com que tecnologia' : 'Quem executa') : 'Tecnologias que operamos nesta solução'}</h3><div class="vlogos">${s.vend.map(vlogo).join('')}</div></div>
 </div></section>
+${pal ? PAL.tecnico : ''}
 
 <section><div class="w two-col">
 <div class="rv"><span class="tag">Perguntas frequentes</span><h2 style="margin-top:16px">Dúvidas sobre ${s.t}</h2><p class="lead">Não encontrou a sua? <a href="#contato" style="color:#FFB26B">Fale com um especialista</a>.</p></div>
@@ -155,6 +160,8 @@ ${form(s.t)}
 
 /* hub de soluções */
 {
+  const ps = solBy[PAL.PAL_SLUG];
+  const PAL_BANNER = `<a class="palban rv" href="/solucoes/${ps.slug}"><img src="/vend/paladins.svg" alt="" width="88" height="97"><div><span class="tag">Novo no portfólio · Segurança de código</span><strong>Paladins: correções de segurança chegam como pull request, validadas e prontas para revisar.</strong><span>Verificação contínua dos repositórios, correção automática, revisão de código por IA e pentest autorizado com grafo de ataque.</span></div><em>Conhecer o Paladins →</em></a>`;
   const path = '/solucoes';
   const items = [['Início', '/'], ['Soluções', path]];
   const desc = 'Soluções de cibersegurança gerenciada da Cronix Security: SOC 24/7 e MDR, pentest, segurança em nuvem, Zero Trust, identidade, recuperação de ransomware, e-mail e LGPD/ISO 27001.';
@@ -167,6 +174,7 @@ ${form(s.t)}
 <div class="cta"><a class="btn o" href="/diagnostico">Diagnóstico gratuito</a><a class="btn g" href="/blog">Radar de Ameaças</a></div></div>
 </div></header>
 <section style="padding-top:0"><div class="w">
+${PAL_BANNER}
 ${Object.keys(CATS).map((c) => `<div class="cgroup rv"><h2>${c}</h2><p>${CATS[c]}</p><div class="links">${SOL.filter((s) => s.cat === c).map(solCard).join('')}</div></div>`).join('\n')}
 </div></section>
 </main>
