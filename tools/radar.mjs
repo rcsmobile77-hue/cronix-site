@@ -3,6 +3,61 @@
 // O build ordena tudo por data; guias sem data usam a data de lançamento do blog.
 export const RADAR = [
 {
+  slug: 'vmware-vcenter-cve-2026-123903-explorada-atualizar',
+  data: '2026-12-16',
+  t: 'VMware vCenter: falha que dispensa login entrou na lista de exploradas e pede atualização imediata',
+  card: 'vCenter explorado', cor: 'c-pu', tema: 'Alerta de vulnerabilidade', min: 5,
+  desc: 'A CVE-2026-123903, nota 9,8 no vCenter, foi incluída pela CISA no catálogo de falhas exploradas. Veja as versões corrigidas e o que revisar depois.',
+  resumo: 'Uma falha no serviço de diretório do vCenter permite contornar a autenticação pela rede. A correção existe desde 24 de novembro e, em 15 de dezembro, a CISA confirmou exploração ativa.',
+  sol: ['gestao-de-vulnerabilidades', 'soc-24x7-mdr', 'recuperacao-de-ransomware-cryptalic'],
+  body: `
+<p>Em muitas empresas brasileiras de médio porte, o vCenter é o painel de onde se liga, desliga, copia e apaga cada servidor virtual: ERP, banco de dados, arquivos, controlador de domínio. Quem controla o vCenter controla praticamente toda a operação. Em 15 de dezembro, a agência americana de cibersegurança (CISA) incluiu a CVE-2026-123903, uma falha de nota 9,8 no vCenter, no seu catálogo de vulnerabilidades exploradas em ataques reais. A correção já existe desde 24 de novembro, mas quem deixou a atualização para a próxima janela de manutenção precisa antecipá-la.</p>
+<div class="call"><b>Resumo rápido</b>Atualize o vCenter para 9.1.2, 9.0.2.0300 ou 8.0 U3m (no VMware Cloud Foundation 5.x, para 5.2.5). Quem está na versão 9.x e aplicou só a correção da falha anterior, de novembro, ainda está vulnerável. Restrinja o acesso às interfaces de gestão a máquinas de administração e, depois de atualizar, procure contas de administrador criadas sem autorização.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>A Broadcom, dona da VMware, publicou o boletim VMSA-2026-0011 em 24 de novembro. A falha principal está no VMware Directory Service (vmdir), o componente que guarda as identidades do login único (SSO) do vCenter. Segundo a Rapid7, um atacante sem usuário nem senha, que consiga alcançar esse serviço pela rede, consegue contornar a autenticação e executar operações privilegiadas, o que pode incluir criar contas de administrador e, a partir delas, assumir o controle da infraestrutura virtual.</p>
+<p>No dia seguinte ao boletim, a Rapid7 informou que havia uma prova de conceito pública e que tinha validado que ela de fato contorna a autenticação. Na época, não havia registro de ataques. Isso mudou em 15 de dezembro, quando a CISA adicionou a falha ao catálogo KEV e deu às agências federais americanas até 18 de dezembro para corrigir. Entrar no KEV significa que há evidência de exploração ativa. As fontes consultadas não identificam os atacantes, as vítimas nem se a falha já foi usada em ataques de ransomware.</p>
+<p>Este é o segundo problema crítico no mesmo componente em poucas semanas. A CVE-2026-123890, corrigida em 19 de novembro no boletim VMSA-2026-0009, foi explorada antes de existir correção, em uma campanha atribuída por pesquisadores a um grupo de espionagem com suspeita de ligação com a China. As duas falhas são diferentes, e corrigir uma não corrige a outra em todos os casos.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<p>São afetados os ambientes com vCenter 7.0, 8.0 e 9.x sem as versões abaixo, além de VMware Cloud Foundation e das plataformas Telco Cloud. A Broadcom não oferece medida paliativa: a única solução é atualizar.</p>
+<div class="tbl"><table>
+<tr><th>Produto e versão</th><th>Versão corrigida</th></tr>
+<tr><td>vCenter ou VCF 9.1.x</td><td style="white-space:nowrap">9.1.2</td></tr>
+<tr><td>vCenter ou VCF 9.0.x</td><td style="white-space:nowrap">9.0.2.0300</td></tr>
+<tr><td>vCenter 8.0</td><td style="white-space:nowrap">8.0 U3m</td></tr>
+<tr><td>VMware Cloud Foundation 5.x</td><td style="white-space:nowrap">5.2.5</td></tr>
+<tr><td>vCenter 7.0</td><td>Sem correção pública; clientes com suporte estendido devem acionar a Broadcom</td></tr>
+<tr><td>Telco Cloud Platform e Telco Cloud Infrastructure</td><td>Conforme o artigo KB463501 da Broadcom</td></tr>
+</table></div>
+<p>Dois detalhes merecem atenção. Quem atualizou o vCenter 8.0 para a 8.0 U3m por causa da falha de novembro já está protegido, segundo a Rapid7. Já no ramo 9.x, as versões aplicadas para a falha anterior (9.1.1.0200 e 9.0.2.0200) não corrigem a CVE-2026-123903. E o vCenter 7.0, que ainda roda em muitas empresas, não tem correção pública: é hora de planejar a migração e isolar esses servidores.</p>
+<p>No mesmo dia, a CISA também incluiu no catálogo a CVE-2026-142119, falha de nota 9,8 no ONLYOFFICE Workspace 12.8 e anteriores em Linux, corrigida na versão 12.9.0. Quem usa essa suíte de escritório em servidor próprio deve atualizá-la também.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<ol>
+<li><strong>Confira a versão de cada vCenter:</strong> compare com a tabela acima, inclusive em ambientes de teste, de recuperação de desastres e de filiais, que costumam ficar para trás.</li>
+<li><strong>Atualize fora da janela normal:</strong> as correções deste boletim não podem ser aplicadas pelo recurso de Quick Patch, então reserve uma parada curta e faça backup do vCenter antes.</li>
+<li><strong>Feche o acesso de gestão:</strong> o vCenter nunca deve ficar exposto à internet. Limite as portas de administração (como 443, 5480, 22 e a 2012, usada pelo vmdir) a uma rede ou máquina de administração. Isso reduz o risco, mas não substitui a atualização.</li>
+<li><strong>Procure sinais de invasão:</strong> depois de atualizar, revise as contas e os grupos do domínio vsphere.local em busca de administradores desconhecidos, verifique se o SSH do appliance foi ativado sem motivo e procure chaves novas no acesso do usuário root. A atualização não desfaz alterações que um invasor já tenha feito.</li>
+<li><strong>Se encontrar algo:</strong> isole o ambiente, preserve os logs do vCenter e do SSO, troque as senhas do vCenter e dos hosts ESXi e acione a resposta a incidentes.</li>
+<li><strong>Proteja os backups:</strong> confirme que as cópias das máquinas virtuais ficam fora do alcance de quem administra o vCenter, com credenciais separadas e cópia imutável.</li>
+</ol>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>A <a href="/solucoes/gestao-de-vulnerabilidades">gestão de vulnerabilidades</a> da Cronix identifica cada vCenter e host ESXi do seu ambiente, aponta quais estão em versões vulneráveis e acompanha a correção até o fim. O <a href="/solucoes/soc-24x7-mdr">SOC 24/7</a> monitora a criação de contas privilegiadas, logins fora do padrão e mudanças de configuração na virtualização, e age rápido se algo suspeito acontecer. E, como a virtualização é o alvo preferido de quem quer parar uma empresa inteira, a <a href="/solucoes/recuperacao-de-ransomware-cryptalic">recuperação de ransomware</a> garante um caminho de volta mesmo no pior cenário.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA: inclusão de duas vulnerabilidades exploradas no catálogo KEV (15/12/2026)</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA: catálogo de vulnerabilidades exploradas (KEV)</a></li>
+<li><a href="https://www.rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter/" rel="noopener" target="_blank">Rapid7: CVE-2026-123903, contorno de autenticação crítico no vCenter</a></li>
+<li><a href="https://socradar.io/blog/cve-2026-123903-vcenter-auth-bypass/" rel="noopener" target="_blank">SOCRadar: falha no vCenter e relação com a CVE-2026-123890</a></li>
+<li><a href="https://securityaffairs.com/205662/hacking/u-s-cisa-adds-onlyoffice-workspace-and-vmware-vcenter-server-flaws-to-its-known-exploited-vulnerabilities-catalog.html" rel="noopener" target="_blank">Security Affairs: CISA inclui falhas do ONLYOFFICE e do vCenter no KEV</a></li>
+<li><a href="https://cyberpress.org/vmware-vcenter-flaw/" rel="noopener" target="_blank">Cyberpress: CISA alerta para exploração da falha no vCenter</a></li>
+</ul>
+<div class="call"><b>Sabe em que versão está o seu vCenter?</b>A Cronix verifica a sua virtualização e aponta o que precisa ser corrigido primeiro. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+`},
+{
   slug: 'teamviewer-falha-critica-cve-2026-125690-atualizar',
   data: '2026-12-15',
   t: 'TeamViewer: falha nota 10 exige atualizar todas as instalações, inclusive as esquecidas',
