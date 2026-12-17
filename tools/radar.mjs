@@ -3,6 +3,55 @@
 // O build ordena tudo por data; guias sem data usam a data de lançamento do blog.
 export const RADAR = [
 {
+  slug: 'cisco-asa-ftd-vpn-cve-2026-131524-explorada',
+  data: '2026-12-17',
+  t: 'Cisco ASA e Firepower: falha nota 10 na VPN já é explorada e não tem paliativo',
+  card: 'VPN Cisco explorada', cor: 'c-or', tema: 'Alerta de vulnerabilidade', min: 5,
+  desc: 'A CVE-2026-131524 permite executar código como root em firewalls Cisco ASA e FTD com VPN ativa, sem login. Veja como saber se você é afetado.',
+  resumo: 'A Cisco revelou em 16 de dezembro uma falha nota 10 no servidor web da VPN dos firewalls ASA e FTD, explorada desde pelo menos novembro. A CISA a incluiu no catálogo de falhas exploradas no mesmo dia.',
+  sol: ['firewall-nova-geracao', 'gestao-de-vulnerabilidades', 'soc-24x7-mdr'],
+  body: `
+<p>O firewall Cisco ASA (e o seu sucessor, o Secure Firewall Threat Defense, ou FTD) ainda é o portão de entrada da VPN de muitas empresas brasileiras de médio porte: é por ele que o pessoal de casa, os vendedores e os prestadores acessam o ERP e os arquivos. Em 16 de dezembro, a Cisco publicou um alerta sobre a CVE-2026-131524, uma falha de nota máxima (10) no servidor web da VPN desses equipamentos, e confirmou que ela já vinha sendo explorada. No mesmo dia, a agência americana de cibersegurança (CISA) incluiu a falha no seu catálogo de vulnerabilidades exploradas em ataques reais.</p>
+<div class="call"><b>Resumo rápido</b>Se o seu ASA ou FTD tem VPN SSL ou VPN de acesso remoto IKEv2 ativa, trate o equipamento como prioridade: atualize para a versão indicada pelo Cisco Software Checker, porque não existe medida paliativa. Como a exploração começou antes da divulgação, atualizar não basta: verifique também se o firewall já foi comprometido.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>A falha é um estouro de memória (<em>heap-based buffer overflow</em>) no servidor web que atende a VPN. Segundo o alerta da Cisco, repercutido pela Sophos e pela Censys, um atacante remoto, sem usuário nem senha, pode enviar requisições HTTP manipuladas e executar código com privilégio de root no firewall, ou simplesmente derrubá-lo. Em outras palavras, quem explorar a falha passa a controlar o equipamento que deveria proteger a rede.</p>
+<p>A linha do tempo chama a atenção. De acordo com a Censys, a primeira correção chegou nas versões de reforço de segurança (<em>hardening</em>) que a Cisco lançou em 16 de setembro de 2026, ainda sem divulgar o problema. Em novembro, a equipe de resposta da Cisco soube que a falha estava sendo explorada, e só em 16 de dezembro o alerta e o número da CVE foram publicados. A CISA deu às agências federais americanas até 19 de dezembro para corrigir. Até agora, a Cisco não informou quem são os atacantes, quantas são as vítimas nem o que foi feito depois da invasão.</p>
+<p>Também em 16 de dezembro, a Cisco publicou um segundo alerta sobre a VPN SSL, com quatro falhas de severidade alta. Segundo as fontes consultadas, elas exigem atualizações próprias, e por isso a Censys recomenda usar como referência as versões indicadas nesse alerta mais recente, que trazem a cobertura mais completa.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<p>São afetados os firewalls com Cisco Secure Firewall ASA Software ou Secure Firewall Threat Defense (FTD) Software em versão vulnerável <strong>e</strong> com uma destas configurações ativas: VPN SSL habilitada em alguma interface ou VPN de acesso remoto IKEv2 com <em>client services</em>. O console de gestão Secure Firewall Management Center (FMC) não é afetado.</p>
+<div class="tbl"><table>
+<tr><th>CVE</th><th>Severidade</th><th>O que é</th></tr>
+<tr><td style="white-space:nowrap">CVE-2026-131524</td><td>Crítica (10)</td><td>Execução de código como root pela VPN, sem login. Explorada em ataques reais.</td></tr>
+<tr><td style="white-space:nowrap">CVE-2026-131525, -131526, -131527 e -131529</td><td>Alta</td><td>Falhas na VPN SSL divulgadas no mesmo dia; exigem atualização própria.</td></tr>
+</table></div>
+<p>A exposição é grande. A Censys encontrou cerca de 132 mil equipamentos ASA ou FTD acessíveis pela internet em 16 de dezembro, cerca de dois terços deles com o servidor web da VPN visível. Não foi possível saber, pela varredura externa, quantos já estão corrigidos. Por isso, a recomendação é conferir cada equipamento internamente.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<ol>
+<li><strong>Liste os equipamentos:</strong> identifique todos os ASA e FTD da empresa, inclusive os de filiais e os de contingência, e anote a versão de cada um.</li>
+<li><strong>Confira a configuração da VPN:</strong> no ASA, procure no <code>show running-config</code> a linha <code>enable</code> dentro da seção <code>webvpn</code> ou uma linha <code>crypto ikev2 enable ... client-services</code>. Se uma delas existir e a versão for vulnerável, o equipamento está exposto.</li>
+<li><strong>Atualize com prioridade:</strong> use o Cisco Software Checker para encontrar a versão corrigida do seu ramo, considerando também o alerta de VPN SSL de 16 de dezembro. Algumas linhas antigas podem não ter correção, o que pede migração.</li>
+<li><strong>Procure sinais de invasão:</strong> a Censys recomenda tratar como possivelmente comprometido todo equipamento que rodou versão vulnerável com a VPN ativa. Revise logs de VPN e de administração, reinicializações inesperadas, contas e configurações alteradas, e compare a configuração atual com um backup confiável.</li>
+<li><strong>Troque credenciais:</strong> se houver qualquer suspeita, troque as senhas de administração do firewall, as chaves e certificados da VPN e as credenciais de contas usadas na autenticação (como as do Active Directory ou do RADIUS).</li>
+<li><strong>Acompanhe o restante da lista:</strong> no mesmo dia, a CISA incluiu outras 21 falhas no catálogo, entre elas duas no Veeam Service Provider Console (CVE-2026-58072 e CVE-2026-58073) e uma no FortiWeb (CVE-2026-142383). Quem usa esses produtos deve atualizá-los também.</li>
+</ol>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>A equipe de <a href="/solucoes/firewall-nova-geracao">firewall de nova geração</a> da Cronix revisa a configuração e a versão dos seus firewalls, planeja a atualização com o mínimo de parada e ajuda na migração quando o equipamento chegou ao fim da vida útil. A <a href="/solucoes/gestao-de-vulnerabilidades">gestão de vulnerabilidades</a> mapeia o que a sua empresa expõe para a internet e acompanha a correção até o fim. E o <a href="/solucoes/soc-24x7-mdr">SOC 24/7</a> analisa os logs da VPN e do firewall em busca de acessos fora do padrão, para agir antes que uma invasão vire um incidente maior.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV" rel="noopener" target="_blank">Cisco: alerta cisco-sa-asaftd-vpn-rce-r4rHZ4QV</a></li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA: inclusão de 22 vulnerabilidades exploradas no catálogo KEV (16/12/2026)</a></li>
+<li><a href="https://censys.com/advisory/cve-2026-131524/" rel="noopener" target="_blank">Censys: análise da CVE-2026-131524 e exposição na internet</a></li>
+<li><a href="https://www.sophos.com/en-us/vulnerability-advisories/cve-2026-131524" rel="noopener" target="_blank">Sophos: CVE-2026-131524 em exploração ativa</a></li>
+<li><a href="https://cybersecuritynews.com/cisa-warns-exploiting-22-security-flaws/" rel="noopener" target="_blank">Cyber Security News: as 22 falhas incluídas pela CISA</a></li>
+</ul>
+<div class="call"><b>A VPN da sua empresa passa por um Cisco ASA ou FTD?</b>A Cronix verifica versão, configuração e sinais de invasão no seu firewall. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+`},
+{
   slug: 'vmware-vcenter-cve-2026-123903-explorada-atualizar',
   data: '2026-12-16',
   t: 'VMware vCenter: falha que dispensa login entrou na lista de exploradas e pede atualização imediata',
