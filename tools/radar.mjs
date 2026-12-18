@@ -3,6 +3,59 @@
 // O build ordena tudo por data; guias sem data usam a data de lançamento do blog.
 export const RADAR = [
 {
+  slug: 'drupal-jsonapi-cve-2026-154269-explorada-atualizar',
+  data: '2026-12-18',
+  t: 'Drupal: falha no JSON:API expõe dados restritos sem login e já é explorada',
+  card: 'Drupal exposto', cor: 'c-li', tema: 'Alerta de vulnerabilidade', min: 5,
+  desc: 'A CVE-2026-154269 no módulo JSON:API do Drupal permite ler dados restritos sem login e já é explorada. Veja versões corrigidas e o que fazer.',
+  resumo: 'O Drupal corrigiu em 16 de dezembro uma falha crítica no módulo JSON:API que deixa visitantes sem login lerem dados restritos do site. A equipe de segurança confirmou exploração em ataques reais.',
+  sol: ['gestao-de-vulnerabilidades', 'pentest', 'grc-lgpd-iso-27001'],
+  body: `
+<p>O Drupal é o gerenciador de conteúdo por trás de muitos portais institucionais, áreas de clientes, intranets e sites de universidades, órgãos públicos e empresas brasileiras de médio porte. Em 16 de dezembro, a equipe de segurança do projeto publicou o alerta SA-CORE-2026-020, sobre a CVE-2026-154269: uma falha no módulo JSON:API, que faz parte do núcleo do Drupal, permite que qualquer visitante, sem usuário nem senha, leia dados que deveriam estar restritos. Segundo o próprio alerta, a falha já está sendo explorada em ataques reais.</p>
+<div class="call"><b>Resumo rápido</b>Se o seu site em Drupal tem o módulo JSON:API instalado, atualize o núcleo hoje para 12.0.1, 11.5.1, 11.4.15 ou 10.6.24, conforme o ramo. Se não puder atualizar agora, desinstale o JSON:API temporariamente. Como a exploração começou antes de muitos sites corrigirem, vale também revisar os logs de acesso à API.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>O JSON:API é o módulo que transforma o conteúdo do Drupal em uma API, muito usado por sites com front-end separado (os chamados sites "desacoplados"), aplicativos móveis e integrações com outros sistemas. De acordo com o alerta do Drupal, repercutido pelo The Hacker News e pelo The DropTimes, o módulo não verificava corretamente o acesso a dados e valores restritos. Na prática, alguém sem login podia consultar a API e receber informações que só usuários autorizados deveriam ver.</p>
+<p>O Drupal classificou a falha como crítica (17 de 25 na escala própria do projeto) e do tipo vazamento de informação. Pelas fontes consultadas, ela não permite alterar dados nem executar código no servidor. O projeto não informou quais dados foram expostos nos ataques, quantos sites foram atingidos nem quando a exploração começou, e o alerta não traz indicadores de comprometimento. A descoberta foi creditada ao Anthropic OSS Scanner, ao lado de outros pesquisadores.</p>
+<p>Segundo o The Hacker News, esta é a quarta falha do núcleo do Drupal com exploração confirmada em 2026. Publicações especializadas também informam que a agência americana de cibersegurança (CISA) incluiu a CVE-2026-154269 no seu catálogo de vulnerabilidades exploradas em 17 de dezembro, junto com falhas no Barracuda Email Security Gateway e no PingAM.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<p>Só são afetados os sites com o módulo JSON:API instalado. Quem não usa o módulo está fora do alerta, mas vale conferir, porque ele pode ter sido ativado por um fornecedor ou por um tema e esquecido.</p>
+<div class="tbl"><table>
+<tr><th>Ramo do Drupal</th><th>Versão corrigida</th><th>Observação</th></tr>
+<tr><td style="white-space:nowrap">12.0.x</td><td>12.0.1</td><td>Suporte de segurança até dezembro de 2030.</td></tr>
+<tr><td style="white-space:nowrap">11.5.x</td><td>11.5.1</td><td>Suporte do Drupal 11 até dezembro de 2028.</td></tr>
+<tr><td style="white-space:nowrap">11.4.x</td><td>11.4.15</td><td>Versões 11.3 e anteriores não recebem correção: atualize para 11.4.15 ou superior.</td></tr>
+<tr><td style="white-space:nowrap">10.x</td><td>10.6.24</td><td>Correção excepcional: o Drupal 10 chegou ao fim da vida em 11 de dezembro e não terá novas correções.</td></tr>
+<tr><td style="white-space:nowrap">8 e 9</td><td>Sem correção</td><td>Fora de suporte. Exige migração.</td></tr>
+</table></div>
+<p>O ponto que mais preocupa no Brasil é o Drupal 10. Segundo o The Hacker News, mais de 128 mil sites rodavam o ramo 10.6 na primeira semana de dezembro (não se sabe quantos com o JSON:API ativo). A versão 10.6.24 resolve a falha, mas pode causar erros HTTP 500 ou lentidão em consultas muito aninhadas à API, e o próprio Drupal recomenda migrar para o 11.4.15 ou superior.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<ol>
+<li><strong>Liste os sites em Drupal:</strong> inclua portais, intranets, sites de campanha e ambientes de homologação expostos na internet, inclusive os mantidos por agências e fornecedores.</li>
+<li><strong>Verifique se o JSON:API está ativo:</strong> no painel, em Extensões, ou com o comando <code>drush pm:list --status=enabled | grep jsonapi</code>.</li>
+<li><strong>Atualize o núcleo:</strong> aplique a versão corrigida do seu ramo. No Drupal 10, aplique a 10.6.24 agora e planeje a migração para o 11.4 ou o 12, já que não haverá novas correções.</li>
+<li><strong>Se não puder atualizar hoje:</strong> desinstale o JSON:API temporariamente, depois de confirmar que nenhum aplicativo ou front-end depende dele. O Drupal Steward bloqueia só parte dos ataques e não substitui a atualização.</li>
+<li><strong>Confira o modo de depuração:</strong> garanta que <code>jsonapi.debug</code> não esteja como <code>true</code> em produção.</li>
+<li><strong>Atualize módulos relacionados:</strong> no mesmo dia saíram correções para JSON:API Resources (8.x-1.10, que depende do núcleo corrigido), Key Auth, GraphQL e outros. Quem usa Key Auth ou REST Log deve avaliar a troca de chaves e a limpeza de logs com tokens.</li>
+<li><strong>Revise os acessos à API:</strong> procure nos logs do servidor web volumes incomuns de requisições a caminhos <code>/jsonapi/</code> vindas de endereços desconhecidos. Se houver dados pessoais envolvidos, envolva o encarregado de dados (DPO) para avaliar a necessidade de comunicação prevista na LGPD.</li>
+</ol>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>A <a href="/solucoes/gestao-de-vulnerabilidades">gestão de vulnerabilidades</a> da Cronix mapeia os sites e sistemas que a sua empresa expõe na internet, identifica versões vulneráveis como essas do Drupal e acompanha a correção até o fim. O <a href="/solucoes/pentest">pentest</a> testa APIs e portais do ponto de vista de um atacante, para encontrar dados acessíveis sem login antes que outra pessoa encontre. E a equipe de <a href="/solucoes/grc-lgpd-iso-27001">GRC e LGPD</a> apoia a avaliação de impacto e a tomada de decisão caso exista suspeita de vazamento de dados pessoais.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://www.drupal.org/sa-core-2026-020" rel="noopener" target="_blank">Drupal: alerta SA-CORE-2026-020 (CVE-2026-154269)</a></li>
+<li><a href="https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html" rel="noopener" target="_blank">The Hacker News: Drupal alerta para falha explorada no JSON:API</a></li>
+<li><a href="https://www.thedroptimes.com/129300/drupal-jsonapi-security-emergency-drupal-10-patch" rel="noopener" target="_blank">The DropTimes: versões corrigidas e alertas de módulos relacionados</a></li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA: inclusão de três vulnerabilidades exploradas no catálogo KEV (17/12/2026)</a></li>
+<li><a href="https://mallory.ai/stories/01a2856a-2a59-7f6e-af31-09f41fbdfd79" rel="noopener" target="_blank">Mallory: Drupal, Barracuda ESG e PingAM no catálogo da CISA</a></li>
+</ul>
+<div class="call"><b>O site ou o portal da sua empresa roda em Drupal?</b>A Cronix verifica versão, módulos expostos e sinais de acesso indevido à API. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+`},
+{
   slug: 'cisco-asa-ftd-vpn-cve-2026-131524-explorada',
   data: '2026-12-17',
   t: 'Cisco ASA e Firepower: falha nota 10 na VPN já é explorada e não tem paliativo',
