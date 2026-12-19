@@ -3,6 +3,69 @@
 // O build ordena tudo por data; guias sem data usam a data de lançamento do blog.
 export const RADAR = [
 {
+  slug: 'mitel-micollab-mivoice-oito-falhas-exploradas-atualizar',
+  data: '2026-12-19',
+  t: 'Mitel MiCollab e MiVoice: oito falhas já exploradas ganham correção e entram na lista da CISA',
+  card: 'Mitel explorado', cor: 'c-pu', tema: 'Alerta de vulnerabilidade', min: 5,
+  desc: 'Oito falhas no Mitel MiCollab e no MiVoice Business SVI já são exploradas e entraram no catálogo da CISA. Veja versões corrigidas e o que fazer.',
+  resumo: 'A Mitel confirmou a exploração de oito falhas no MiCollab e no MiVoice Business SVI, incluindo injeção de comandos na conferência AWV. A correção já está disponível e a CISA incluiu as falhas no catálogo de exploradas em 18 de dezembro.',
+  sol: ['gestao-de-vulnerabilidades', 'soc-24x7-mdr', 'firewall-nova-geracao'],
+  body: `
+<p>O Mitel MiCollab é a plataforma de comunicação unificada usada por muitas empresas para conferências de áudio e vídeo, mensagens e acesso de funcionários remotos ao ramal corporativo. Como precisa ser alcançado de fora da empresa, ele costuma ficar exposto na internet. Em 17 de dezembro, a Mitel atualizou o aviso de segurança MISA-2026-0015 confirmando que oito falhas no MiCollab e no MiVoice Business Solution Virtual Instance (MiVB SVI) estão sendo exploradas em ataques reais. No dia seguinte, a agência americana de cibersegurança (CISA) incluiu as oito no seu catálogo de vulnerabilidades exploradas.</p>
+<div class="call"><b>Resumo rápido</b>Se a sua empresa usa MiCollab 10.3 (10.3.0.18) ou anterior, atualize para o 10.3 HF1 (10.3.0.105) ou superior. No MiVB SVI, a versão corrigida é a R2.1.0.9-6 ou superior. Enquanto não atualizar, tire da internet o componente de conferência AWV e aplique o endurecimento indicado pela Mitel. Como a exploração começou antes da correção, procure também sinais de invasão.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>A Mitel publicou a primeira versão do aviso MISA-2026-0015 em 2 de dezembro, já informando exploração ativa, mas ainda sem versão corrigida: a orientação era aplicar scripts de endurecimento que limitam o acesso aos serviços afetados e podem interromper funcionalidades. A revisão 3.0, de 17 de dezembro, lista 15 CVEs, seis delas críticas, e as versões que corrigem o problema. Das 15, a Mitel confirma exploração em oito.</p>
+<p>A maioria das falhas exploradas está no AWV (Audio, Web and Video Conferencing), o módulo de conferências do MiCollab. Segundo os registros publicados, há injeção de comandos no sistema operacional, injeção de SQL, credenciais fixas no código e envio de arquivos sem restrição. A mais grave, a CVE-2026-146868, permite enviar arquivos sem restrição e tem nota 9,9. A CVE-2026-146888 permite executar comandos sem login, mas exige que o atacante conheça o identificador de uma conferência ativa. Nem a Mitel nem a CISA informaram quem está por trás dos ataques ou quantas empresas foram atingidas.</p>
+<p>Este é o segundo aviso de exploração do MiCollab em poucas semanas. Em novembro, a Mitel publicou o MISA-2026-0012, com outras cinco falhas exploradas em uma intrusão descrita pela Accenture e pela Field Effect. As fontes não confirmam que as falhas de dezembro tenham sido usadas no mesmo caso, mas quem corrigiu em novembro continua vulnerável às novas.</p>
+<p>No mesmo lote de 18 de dezembro, a CISA incluiu duas falhas no plugin Acronis Backup para cPanel e WHM, que permitem elevar privilégios no servidor Linux. A correção está no build 1.9.3.1039 ou superior. Os avisos da Acronis não mencionam exploração; a inclusão no catálogo é da CISA.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<div class="tbl"><table>
+<tr><th>Produto</th><th>Versões afetadas</th><th>Versão corrigida</th></tr>
+<tr><td style="white-space:nowrap">MiCollab</td><td>10.3 (10.3.0.18) e anteriores</td><td>10.3 HF1 (10.3.0.105) ou superior</td></tr>
+<tr><td style="white-space:nowrap">MiVoice Business SVI</td><td>R2.1.0.9-5 e anteriores</td><td>R2.1.0.9-6 ou superior</td></tr>
+<tr><td style="white-space:nowrap">Acronis Backup para cPanel e WHM</td><td>Builds anteriores a 1.9.3.1039</td><td>1.9.3.1039 ou superior</td></tr>
+</table></div>
+<p>As oito falhas exploradas no Mitel são:</p>
+<div class="tbl"><table>
+<tr><th>CVE</th><th>Tipo</th></tr>
+<tr><td style="white-space:nowrap">CVE-2026-146868</td><td>Envio de arquivos sem restrição (nota 9,9)</td></tr>
+<tr><td style="white-space:nowrap">CVE-2026-146888</td><td>Injeção de comandos sem login no AWV, com ID de conferência ativa</td></tr>
+<tr><td style="white-space:nowrap">CVE-2026-155112</td><td>Injeção de comandos autenticada no AWV</td></tr>
+<tr><td style="white-space:nowrap">CVE-2026-155111</td><td>Execução de código por configuração insegura do servidor web do AWV</td></tr>
+<tr><td style="white-space:nowrap">CVE-2026-146857</td><td>Injeção de SQL no AWV</td></tr>
+<tr><td style="white-space:nowrap">CVE-2026-146859</td><td>Injeção de comandos no AWV</td></tr>
+<tr><td style="white-space:nowrap">CVE-2026-146879</td><td>Credenciais fixas no código do AWV</td></tr>
+<tr><td style="white-space:nowrap">CVE-2026-155117</td><td>Elevação de privilégio local no NuPoint Unified Messaging</td></tr>
+</table></div>
+<p>Produtos fora de suporte não aparecem no aviso, o que não significa que estejam protegidos. Muitas instalações de telefonia são mantidas por integradores e revendas, e a área de TI nem sempre sabe a versão exata em uso.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<ol>
+<li><strong>Faça o inventário:</strong> liste todos os servidores MiCollab e MiVB SVI, inclusive os de filiais e os mantidos por parceiros, e anote o build de cada um.</li>
+<li><strong>Atualize:</strong> aplique o MiCollab 10.3 HF1 (10.3.0.105) ou superior e o MiVB SVI R2.1.0.9-6 ou superior. Se você estava na versão do aviso de novembro, confirme que a atualização de dezembro também foi aplicada.</li>
+<li><strong>Reduza a exposição até atualizar:</strong> bloqueie o acesso da internet ao componente AWV (portas 80 e 443) e aplique o endurecimento do artigo KB000129466 da Mitel, sabendo que ele afeta funcionalidades.</li>
+<li><strong>Preserve evidências antes de reconstruir:</strong> em servidores expostos que ficaram sem correção, guarde logs e imagens antes de reinstalar, e envie os logs do servidor web, do proxy e do firewall para fora do equipamento.</li>
+<li><strong>Procure sinais de invasão:</strong> revise acessos incomuns ao AWV desde 2 de dezembro, arquivos novos no servidor e conexões de saída inesperadas.</li>
+<li><strong>Troque senhas:</strong> se os usuários do MiCollab podem ter usado a mesma senha do domínio, redefina as senhas do domínio.</li>
+<li><strong>Confira o plugin da Acronis:</strong> se a empresa usa cPanel ou WHM com o Acronis Backup, atualize para o build 1.9.3.1039 ou superior.</li>
+</ol>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>A <a href="/solucoes/gestao-de-vulnerabilidades">gestão de vulnerabilidades</a> da Cronix encontra os sistemas que a sua empresa expõe na internet, incluindo telefonia e colaboração que costumam ficar fora do radar, e acompanha a correção até o fim. O <a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a> monitora esses servidores e investiga sinais de exploração, como comandos estranhos e conexões de saída fora do padrão. E com <a href="/solucoes/firewall-nova-geracao">firewall de nova geração</a> é possível restringir quem alcança serviços como o AWV enquanto a atualização não sai.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015" rel="noopener" target="_blank">Mitel: aviso de segurança MISA-2026-0015 (revisão 3.0, 17/12/2026)</a></li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA: inclusão de 10 vulnerabilidades exploradas no catálogo KEV (18/12/2026)</a></li>
+<li><a href="https://intel.threadlinqs.com/threat/TL-2026-8815" rel="noopener" target="_blank">Threadlinqs: detalhes das 10 falhas incluídas pela CISA (Mitel e Acronis)</a></li>
+<li><a href="https://cryptobriefing.com/mitel-confirms-micollab-mivoice-exploitation/" rel="noopener" target="_blank">Crypto Briefing: Mitel confirma exploração de oito falhas</a></li>
+<li><a href="https://www.kbytechnologies.com/news-security/mitel-micollab-mivb-svi-misa-2026-0015-exploited-no-fix-yet-apply-hardening" rel="noopener" target="_blank">KBY Technologies: linha do tempo do aviso e recomendações</a></li>
+</ul>
+<div class="call"><b>A sua empresa usa MiCollab ou outra plataforma de comunicação exposta na internet?</b>A Cronix verifica versões, serviços expostos e sinais de invasão. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+`},
+{
   slug: 'drupal-jsonapi-cve-2026-154269-explorada-atualizar',
   data: '2026-12-18',
   t: 'Drupal: falha no JSON:API expõe dados restritos sem login e já é explorada',
