@@ -3,6 +3,58 @@
 // O build ordena tudo por data; guias sem data usam a data de lançamento do blog.
 export const RADAR = [
 {
+  slug: 'fortiweb-cve-2026-142383-contas-admin-sobrevivem-correcao',
+  data: '2026-12-20',
+  t: 'FortiWeb: falha explorada cria contas de administrador que continuam lá depois da correção',
+  card: 'FortiWeb explorado', cor: 'c-or', tema: 'Alerta de vulnerabilidade', min: 5,
+  desc: 'A CVE-2026-142383 no FortiWeb já é explorada para criar administradores ocultos que a atualização não remove. Veja versões corrigidas e o que revisar.',
+  resumo: 'Atacantes exploram a CVE-2026-142383, falha nota 9,8 no FortiWeb, para criar contas de administrador, roubar a configuração e chegar a sistemas internos. Atualizar é obrigatório, mas não remove as contas criadas antes da correção.',
+  sol: ['gestao-de-vulnerabilidades', 'soc-24x7-mdr', 'firewall-nova-geracao'],
+  body: `
+<p>O FortiWeb é o firewall de aplicações web (WAF) da Fortinet, usado por muitas empresas para proteger portais, lojas virtuais e sistemas internos publicados na internet. Por ficar entre a internet e as aplicações, ele guarda informações valiosas: senhas de integração, chaves privadas dos certificados e o mapa dos servidores internos. Em 9 de dezembro, a Fortinet corrigiu a CVE-2026-142383, uma falha nota 9,8 na interface de gerenciamento do produto. Poucos dias depois, ela já estava sendo explorada, e o detalhe que exige atenção é este: <strong>a atualização não remove as contas de administrador que o atacante tenha criado antes dela</strong>.</p>
+<div class="call"><b>Resumo rápido</b>Se a sua empresa usa FortiWeb, atualize para 8.0.6, 7.6.10, 7.4.14 ou 7.2.13, conforme o ramo. Depois, confira a lista de administradores e apague qualquer conta que ninguém reconheça. Tire a interface de gerenciamento da internet. Se encontrar sinais de invasão, considere que a configuração foi copiada: troque as senhas guardadas no equipamento e reemita os certificados.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>A CVE-2026-142383 é uma falha de <em>path traversal</em> na interface web de gerenciamento do FortiWeb. Com requisições HTTP montadas de um jeito específico, o atacante chega direto a um componente administrativo interno sem passar pela autenticação e age como administrador. Não é preciso senha nem que alguém clique em nada; basta alcançar a interface pela rede. A Fortinet publicou a correção no aviso FG-IR-26-280 em 9 de dezembro e, em 14 de dezembro, ampliou a lista de versões afetadas do ramo 7.4. Não há paliativo oficial além de atualizar e restringir o acesso.</p>
+<p>Segundo a empresa de segurança Lava, um código de prova de conceito ficou público por volta de 13 de dezembro. Em 15 de dezembro, um equipamento-isca (<em>honeypot</em>) montado pela Lava recebeu a primeira tentativa de exploração menos de duas horas depois de entrar no ar. Entre 15 e 16 de dezembro, oito origens diferentes atacaram o equipamento, e cinco delas criaram contas de administrador. Em 16 de dezembro, a agência americana de cibersegurança (CISA) incluiu a falha no seu catálogo de vulnerabilidades exploradas.</p>
+<p>O relato da Lava mostra o que acontece depois da invasão. Em cerca de duas horas e meia, um dos invasores entrou com uma conta plantada, exibiu a configuração completa e baixou o backup de configuração, que continha hashes de senhas de administradores, senhas de contas de diretório e de backup e as chaves privadas TLS. Em seguida, alterou o WAF para expor páginas de login de servidores internos, entrou em uma aplicação interna com senhas recuperadas e fez mais de 120 tentativas de senha contra o console administrativo de outro servidor. Ou seja, o WAF virou porta de entrada para a rede.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<div class="tbl"><table>
+<tr><th>Ramo</th><th>Versões afetadas</th><th>Versão corrigida</th></tr>
+<tr><td style="white-space:nowrap">FortiWeb 8.0</td><td>8.0.2 a 8.0.5</td><td>8.0.6 ou superior</td></tr>
+<tr><td style="white-space:nowrap">FortiWeb 7.6</td><td>7.6.5 a 7.6.9</td><td>7.6.10 ou superior</td></tr>
+<tr><td style="white-space:nowrap">FortiWeb 7.4</td><td>7.4.10 a 7.4.13</td><td>7.4.14 ou superior</td></tr>
+<tr><td style="white-space:nowrap">FortiWeb 7.2</td><td>7.2.12</td><td>7.2.13 ou superior</td></tr>
+</table></div>
+<p>O risco é maior para quem deixou a interface de gerenciamento acessível pela internet, situação comum quando o equipamento é administrado por um parceiro externo. Vale lembrar que as contas criadas pelos atacantes continuam funcionando mesmo depois da atualização. Os pesquisadores registraram nomes como <code>wafadmin</code>, <code>sys_admin</code>, <code>test_admin</code>, <code>atlas_poc_c7e7f496</code>, <code>e74392a7</code> e <code>2254f1f9</code>, mas outros nomes podem ter sido usados.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<ol>
+<li><strong>Atualize:</strong> aplique a versão corrigida do seu ramo, conforme a tabela, em todos os equipamentos, inclusive os de contingência e os mantidos por parceiros.</li>
+<li><strong>Revise os administradores:</strong> liste as contas de administrador e investigue toda conta desconhecida, principalmente as criadas a partir de 9 de dezembro sem registro de mudança. Apague as que não forem legítimas.</li>
+<li><strong>Feche o gerenciamento:</strong> tire a interface administrativa da internet, configure <em>trusted hosts</em> para todos os administradores e ative MFA onde houver suporte.</li>
+<li><strong>Procure sinais de uso:</strong> revise logins administrativos, mudanças de configuração e downloads de backup desde 9 de dezembro, e busque nos logs do FortiWeb, do firewall e do proxy os endereços IP publicados pela Lava.</li>
+<li><strong>Se houver indício de invasão, troque tudo o que estava no equipamento:</strong> senhas de administradores, de diretório (AD/LDAP), RADIUS, SNMP e backup, além de reemitir os certificados cujas chaves privadas estavam no FortiWeb. Confira também os logs das aplicações internas em busca de logins com essas credenciais.</li>
+<li><strong>Preserve evidências:</strong> antes de reconstruir um equipamento comprometido, guarde a configuração atual e os logs fora dele.</li>
+</ol>
+<p>Outro equipamento de borda pede atenção nesta semana. Em 17 de dezembro, a SonicWall corrigiu a CVE-2026-152654 (nota 9,8), uma falha que permite contornar a autenticação na API do console de gerenciamento dos appliances de acesso remoto SMA 1000 (modelos 6210, 7210 e 8200v). A versão corrigida é a 12.4.3-04052 ou superior. A SonicWall diz ter conhecimento de tentativas suspeitas de exploração, mas afirma que ainda não há confirmação de sistemas de clientes afetados. Quem usa o produto deve atualizar e, até lá, restringir o acesso à interface de gerenciamento e bloquear o SSH de entrada.</p>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>A <a href="/solucoes/gestao-de-vulnerabilidades">gestão de vulnerabilidades</a> da Cronix encontra interfaces de gerenciamento expostas na internet, como a do FortiWeb, e acompanha a correção em todos os equipamentos até o fim. O <a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a> monitora logins administrativos, criação de contas e mudanças de configuração nos equipamentos de borda, e investiga o uso de credenciais roubadas na rede interna. Com o <a href="/solucoes/firewall-nova-geracao">firewall de nova geração</a>, a Cronix ajuda a restringir quem alcança as interfaces administrativas e a segmentar o acesso do WAF aos servidores internos.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://www.fortiguard.com/psirt/FG-IR-26-280" rel="noopener" target="_blank">Fortinet PSIRT: aviso FG-IR-26-280 (CVE-2026-142383)</a></li>
+<li><a href="https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild" rel="noopener" target="_blank">Lava: FortiWeb CVE-2026-142383 explorada dias após a divulgação (16/12/2026)</a></li>
+<li><a href="https://fieldeffect.com/blog/fortinet-vulnerability-enables-admin-access" rel="noopener" target="_blank">Field Effect: falha explorada no FortiWeb permite acesso persistente de administrador (17/12/2026)</a></li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA: inclusão de 22 vulnerabilidades exploradas no catálogo KEV (16/12/2026)</a></li>
+<li><a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" rel="noopener" target="_blank">SonicWall PSIRT: aviso SNWLID-2026-0024 (CVE-2026-152654)</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/" rel="noopener" target="_blank">BleepingComputer: SonicWall alerta para falha crítica no SMA1000 visada em ataques</a></li>
+</ul>
+<div class="call"><b>A sua empresa usa FortiWeb ou outro equipamento de borda com gerenciamento exposto?</b>A Cronix verifica versões, contas administrativas e sinais de invasão. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+`},
+{
   slug: 'mitel-micollab-mivoice-oito-falhas-exploradas-atualizar',
   data: '2026-12-19',
   t: 'Mitel MiCollab e MiVoice: oito falhas já exploradas ganham correção e entram na lista da CISA',
