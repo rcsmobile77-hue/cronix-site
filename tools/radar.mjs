@@ -58,6 +58,56 @@ export const RADAR = [
 <div class="call"><b>Sabe quais sistemas da sua empresa dependem do Keycloak?</b>A Cronix ajuda a mapear versões, provedores externos e acessos administrativos. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
 `},
 {
+  slug: 'barracuda-esg-cve-2026-151754-explorada-sem-login',
+  data: '2026-12-21',
+  t: 'Barracuda Email Security Gateway: falha explorada dá acesso root sem login e apaga rastros',
+  card: 'Barracuda ESG', cor: 'c-or', tema: 'Alerta de vulnerabilidade', min: 5,
+  desc: 'A CVE-2026-151754 no Barracuda ESG permite executar comandos como root sem login e já foi explorada. Veja versões, correção e como checar invasão.',
+  resumo: 'Uma falha nota 9,2 no gateway de e-mail da Barracuda permite executar comandos sem autenticação. A fabricante confirmou ataques a um número limitado de aparelhos, com acesso root, arquivos persistentes e apagamento de registros. Corrigir não remove o que o invasor deixou.',
+  sol: ['seguranca-de-email-e-conscientizacao', 'gestao-de-vulnerabilidades', 'soc-24x7-mdr'],
+  body: `
+<p>O Barracuda Email Security Gateway (ESG) é um equipamento que filtra o e-mail da empresa antes de ele chegar às caixas de entrada. Por estar entre a internet e o servidor de correio, ele é um alvo valioso. Em 16 de dezembro, a Barracuda publicou a correção da CVE-2026-151754, uma falha nota 9,2 que permite <strong>executar comandos no aparelho sem login</strong>. A fabricante confirmou que a falha já foi explorada contra um número limitado de equipamentos, e a agência americana CISA a incluiu no catálogo de vulnerabilidades exploradas em 17 de dezembro.</p>
+<div class="call"><b>Resumo rápido</b>Confirme que o patch BNSF-40690 foi aplicado em todos os ESG (versões 9.2 a 9.4). Se o aparelho está na versão 9.1 ou anterior, não haverá patch: é preciso atualizar o firmware para 9.4.0.033. Restrinja o acesso à interface web e verifique sinais de invasão, porque a correção não desfaz o que um atacante já fez.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>Segundo a análise da Cloud Security Alliance (CSA), o ataque tem duas etapas. Primeiro, o atacante faz com que dados preparados de uma mensagem sejam gravados no registro de e-mails do aparelho. Depois, uma página da interface web que não exige autenticação lê esse registro e acaba executando os comandos embutidos nele.</p>
+<p>Nas invasões investigadas pela Barracuda, os atacantes obtiveram acesso root, instalaram arquivos maliciosos para manter o acesso e <strong>apagaram entradas dos registros</strong>. Isso significa que os logs do próprio aparelho podem não mostrar o ataque. Em 18 de dezembro, a fabricante atualizou o aviso com endereços IP associados à atividade e informou que está contatando os clientes cujos aparelhos mostram sinais de comprometimento.</p>
+<p>Ainda não se sabe quando a exploração começou, quantas empresas foram atingidas nem se mensagens ou credenciais foram acessadas. A Barracuda não divulgou esses dados. Vale lembrar que, em 2023, outra falha no mesmo produto (CVE-2023-2868) foi usada em uma campanha de espionagem prolongada, o que mostra que esse tipo de equipamento interessa a grupos persistentes.</p>
+<p>Atenção: esta falha é diferente das CVE-2026-116606 e CVE-2026-111560, corrigidas pela Barracuda em novembro. Quem aplicou só aquelas correções continua vulnerável.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<p>A empresa Censys encontrou cerca de 3.400 aparelhos ESG acessíveis pela internet, a maioria nos Estados Unidos. A exploração exige acesso à interface web do equipamento, então quem expõe essa interface à internet ou a redes internas amplas corre mais risco.</p>
+<div class="tbl"><table>
+<tr><th>Versão do firmware</th><th>Situação</th><th>O que fazer</th></tr>
+<tr><td>9.2.x, 9.3.x e 9.4.x</td><td>Afetadas</td><td>Aplicar o patch BNSF-40690</td></tr>
+<tr><td>9.1.x e anteriores</td><td>Afetadas, sem patch</td><td>Atualizar o firmware para 9.4.0.033</td></tr>
+</table></div>
+<p>A Barracuda distribuiu o patch automaticamente, mas pede que cada cliente confirme a instalação e aplique manualmente quando necessário. Aparelhos muito desatualizados podem precisar de mais de uma atualização. A CSA lembra que a versão 9.4 exige treinar de novo a base bayesiana antiespam e deixa de validar DKIM assinado com rsa-sha1, então vale avisar a equipe de e-mail antes.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<ol>
+<li><strong>Faça o inventário:</strong> liste todos os ESG da empresa, inclusive os virtuais e os administrados por um parceiro, com a versão do firmware.</li>
+<li><strong>Preserve as evidências:</strong> antes de mexer, guarde um backup da configuração e copie os registros disponíveis para fora do aparelho.</li>
+<li><strong>Corrija:</strong> confirme o patch BNSF-40690 ou atualize para 9.4.0.033. Deixe a atualização automática ligada.</li>
+<li><strong>Feche a interface web:</strong> permita o acesso administrativo apenas a partir de redes de gestão confiáveis.</li>
+<li><strong>Procure sinais de invasão:</strong> lacunas sem explicação nos logs, arquivos e tarefas agendadas inesperados, mudanças nas regras de roteamento e retransmissão de e-mail e conexões com os IPs divulgados pela Barracuda. Compare os registros do aparelho com as cópias enviadas antes ao SIEM ou ao servidor syslog.</li>
+<li><strong>Se houver indício de comprometimento:</strong> trate o aparelho como invadido mesmo depois da correção. Fale com o suporte da Barracuda, considere reinstalar a partir de firmware confiável e troque senhas, certificados, chaves de API e credenciais de integração com o diretório (AD/LDAP) usadas pelo equipamento.</li>
+<li><strong>Melhore a visibilidade:</strong> envie os logs continuamente para um coletor externo e crie alertas para quedas bruscas de volume ou interrupções no envio.</li>
+</ol>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>Em <a href="/solucoes/seguranca-de-email-e-conscientizacao">segurança de e-mail e conscientização</a>, a Cronix revisa a proteção do correio e a configuração dos gateways. A <a href="/solucoes/gestao-de-vulnerabilidades">gestão de vulnerabilidades</a> encontra equipamentos desatualizados ou expostos e acompanha a correção. O <a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a> recebe os registros fora do aparelho, o que dificulta apagar rastros, e apoia a investigação quando há sinal de invasão.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://trust.barracuda.com/security/cve-2026-151754" rel="noopener" target="_blank">Barracuda: aviso sobre a CVE-2026-151754 (16/12/2026, atualizado em 18/12)</a></li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA: três vulnerabilidades exploradas adicionadas ao catálogo (17/12/2026)</a></li>
+<li><a href="https://censys.com/advisory/cve-2026-151754/" rel="noopener" target="_blank">Censys: aviso e exposição na internet da CVE-2026-151754</a></li>
+<li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-barracuda-esg-cve-2026-151754-log-injectio/" rel="noopener" target="_blank">Cloud Security Alliance: nota de pesquisa sobre a CVE-2026-151754</a></li>
+</ul>
+<div class="call"><b>Seu gateway de e-mail está exposto ou desatualizado?</b>A Cronix ajuda a verificar versões, exposição e sinais de invasão. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+`},
+{
   slug: 'fortiweb-cve-2026-142383-contas-admin-sobrevivem-correcao',
   data: '2026-12-20',
   t: 'FortiWeb: falha explorada cria contas de administrador que continuam lá depois da correção',
