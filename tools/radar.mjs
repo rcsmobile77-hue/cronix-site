@@ -3,6 +3,61 @@
 // O build ordena tudo por data; guias sem data usam a data de lançamento do blog.
 export const RADAR = [
 {
+  slug: 'keycloak-cve-2026-127227-admin-sem-senha-nem-mfa',
+  data: '2026-12-22',
+  t: 'Keycloak: falha permite entrar como administrador sem senha nem MFA, e há ataques sob investigação',
+  card: 'Keycloak crítico', cor: 'c-pu', tema: 'Alerta de vulnerabilidade', min: 5,
+  desc: 'A CVE-2026-127227 no Keycloak permite assumir contas, até de administrador, sem senha nem MFA. Veja quem é afetado, as versões corrigidas e o que revisar.',
+  resumo: 'Uma falha nota 9,6 no Keycloak permite que alguém com uma conta comum em um provedor externo entre como outro usuário, inclusive administrador. Já existe código público, e equipes de resposta a incidentes investigam ataques com suspeita de uso da falha.',
+  sol: ['identidade-e-antifraude', 'gestao-de-vulnerabilidades', 'soc-24x7-mdr'],
+  body: `
+<p>O Keycloak é um servidor de identidade de código aberto que centraliza o login de portais, aplicativos e sistemas internos. Muitas vezes ele chega à empresa por meio de um fornecedor de software ou da equipe de desenvolvimento, sem que a área de segurança o acompanhe de perto. Em 15 de dezembro, o projeto e a Red Hat corrigiram a CVE-2026-127227, uma falha nota 9,6 que permite <strong>entrar como outro usuário, inclusive administrador, sem saber a senha e sem passar pelo MFA</strong>. No dia 20, o site BleepingComputer informou que equipes de resposta a incidentes investigam ataques em que a falha pode ter sido a porta de entrada.</p>
+<div class="call"><b>Resumo rápido</b>Se o seu Keycloak aceita login por provedor externo (Google, GitHub, Microsoft Entra ID ou outro), atualize para a versão 26.8.3 ou para a versão corrigida do seu produto Red Hat. Não há paliativo oficial. Depois de atualizar, encerre as sessões de administradores e revise acessos, contas vinculadas e mudanças de configuração.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>O problema está no <em>identity brokering</em>, o recurso que permite entrar no Keycloak com a conta de outro provedor. Quando esse login termina, o Keycloak registra que a etapa foi concluída, mas não registra qual usuário a concluiu. Um atacante que tenha uma conta válida no provedor externo pode fazer o próprio login e, em seguida, trocar o usuário ativo da sessão pelo da vítima. A vítima não precisa clicar em nada.</p>
+<p>O impacto vai além de uma conta. Como o Keycloak é o ponto central de autenticação, quem assume um usuário alcança os sistemas ligados a ele. Quem assume um administrador do <em>realm</em> (o domínio de usuários do Keycloak) pode criar contas, mudar permissões e alterar as regras de login.</p>
+<p>Um código de prova de conceito está público desde 16 de dezembro. Um guia de exploração, também público, observa que as diferenças de configuração entre ambientes dificultam ataques automatizados confiáveis. Em 17 de dezembro, o CERT-EU, equipe de resposta a incidentes das instituições da União Europeia, recomendou atualizar o quanto antes.</p>
+<p><strong>A exploração ainda não está confirmada.</strong> A informação sobre ataques vem do BleepingComputer, e as limitações dos registros do Keycloak dificultam a comprovação. A página da Red Hat sobre a falha não menciona exploração e, nas consultas publicadas até 21 de dezembro, ela não constava do catálogo de vulnerabilidades exploradas da agência americana CISA. Com código público e impacto desse tamanho, não vale a pena esperar a confirmação para corrigir.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<p>Estão expostos os ambientes com pelo menos um provedor de identidade externo configurado. O risco é maior quando qualquer pessoa consegue uma conta aceita, como em portais com login social ou cadastro aberto.</p>
+<div class="tbl"><table>
+<tr><th>Produto</th><th>Versão afetada</th><th>Versão corrigida</th></tr>
+<tr><td>Keycloak (comunidade)</td><td>26.8.2; a faixa completa de versões anteriores não foi definida</td><td>26.8.3</td></tr>
+<tr><td>Red Hat build of Keycloak 26.6</td><td>Anteriores a 26.6.10</td><td>26.6.10</td></tr>
+<tr><td>Red Hat build of Keycloak 26.4</td><td>Anteriores a 26.4.19</td><td>26.4.19</td></tr>
+<tr><td>Red Hat Single Sign-On 7.6</td><td>Anteriores a 7.6.15</td><td>7.6.15</td></tr>
+</table></div>
+<p>Quem usa uma versão mais antiga da comunidade deve se considerar potencialmente afetado. A versão 26.8.3 traz dezenas de outras correções de segurança, entre elas a da CVE-2026-114461, que também permite assumir contas, neste caso pelo login com WebAuthn.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<ol>
+<li><strong>Descubra onde há Keycloak:</strong> pergunte às equipes de desenvolvimento e aos fornecedores, porque ele pode estar embutido em portais e produtos de terceiros. Anote a versão e os provedores externos de cada <em>realm</em>.</li>
+<li><strong>Preserve os registros:</strong> antes de mexer no ambiente, copie os eventos de login e de administração para fora do servidor.</li>
+<li><strong>Atualize:</strong> faça backup, leia o guia de migração e aplique a versão corrigida. Teste autenticadores personalizados, que podem exigir ajustes.</li>
+<li><strong>Reduza a exposição:</strong> remova provedores externos sem uso e restrinja o acesso ao console administrativo. Isso diminui o risco, mas não substitui a atualização.</li>
+<li><strong>Encerre as sessões privilegiadas:</strong> force um novo login dos administradores depois de atualizar.</li>
+<li><strong>Procure sinais de abuso:</strong> busque um login por provedor externo em uma conta, seguido em pouco tempo de sessão ou token de outra. Revise também novos administradores, vínculos de conta inesperados e mudanças em provedores e clientes. A ausência de registros não prova que não houve ataque.</li>
+<li><strong>Se houver indício de invasão:</strong> revogue sessões e tokens, redefina as credenciais administrativas, troque os segredos de clientes e provedores e investigue os sistemas conectados.</li>
+</ol>
+<p>Aproveite para atualizar também os iPhones da empresa. O iOS 27.3.1 corrige a CVE-2026-145459, falha no processamento de backups que, segundo a Apple, pode ter sido usada em um ataque extremamente sofisticado contra pessoas específicas. Há correções também para iPad, Mac e versões anteriores do iOS. Priorize os aparelhos da diretoria e de quem lida com informações sensíveis.</p>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>Em <a href="/solucoes/identidade-e-antifraude">identidade e antifraude</a>, a Cronix ajuda a fortalecer a autenticação e a controlar os acessos privilegiados. A <a href="/solucoes/gestao-de-vulnerabilidades">gestão de vulnerabilidades</a> localiza sistemas desatualizados e acompanha a correção até o fim. O <a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a> monitora comportamentos suspeitos, como acessos administrativos fora do padrão, e apoia a resposta quando há sinal de invasão.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://access.redhat.com/security/cve/cve-2026-127227" rel="noopener" target="_blank">Red Hat: CVE-2026-127227</a></li>
+<li><a href="https://www.keycloak.org/2026/12/keycloak-2683-released" rel="noopener" target="_blank">Keycloak: lançamento da versão 26.8.3 (15/12/2026)</a></li>
+<li><a href="https://cert.europa.eu/publications/security-advisories/2026-029" rel="noopener" target="_blank">CERT-EU: aviso de segurança 2026-029 (17/12/2026)</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/" rel="noopener" target="_blank">BleepingComputer: falha crítica no Keycloak estaria sendo explorada para sequestrar contas</a></li>
+<li><a href="https://blog.ostorlab.co/keycloak-broker-account-takeover-cve-2026-127227.html" rel="noopener" target="_blank">Ostorlab: análise da CVE-2026-127227, versões e detecção</a></li>
+<li><a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html" rel="noopener" target="_blank">The Hacker News: Apple corrige falha do iPhone com suspeita de exploração (22/12/2026)</a></li>
+</ul>
+<div class="call"><b>Sabe quais sistemas da sua empresa dependem do Keycloak?</b>A Cronix ajuda a mapear versões, provedores externos e acessos administrativos. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+`},
+{
   slug: 'fortiweb-cve-2026-142383-contas-admin-sobrevivem-correcao',
   data: '2026-12-20',
   t: 'FortiWeb: falha explorada cria contas de administrador que continuam lá depois da correção',
