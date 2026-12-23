@@ -3,6 +3,60 @@
 // O build ordena tudo por data; guias sem data usam a data de lançamento do blog.
 export const RADAR = [
 {
+  slug: 'servicenow-cve-2026-138442-explorada-antes-da-correcao',
+  data: '2026-12-23',
+  t: 'ServiceNow: falha explorada antes da correção permite executar código sem login',
+  card: 'ServiceNow explorado', cor: 'c-or', tema: 'Alerta de vulnerabilidade', min: 5,
+  desc: 'A CVE-2026-138442 no ServiceNow foi explorada antes da correção e entrou na lista da CISA. Veja quem precisa agir, as versões corrigidas e o que revisar.',
+  resumo: 'Uma falha crítica no ServiceNow AI Platform permite executar código sem login e foi explorada de forma limitada antes da correção. As instâncias hospedadas já foram atualizadas pelo fabricante; as mantidas pela própria empresa ou por parceiros dependem de ação imediata.',
+  sol: ['gestao-de-vulnerabilidades', 'soc-24x7-mdr', 'identidade-e-antifraude'],
+  body: `
+<p>O ServiceNow concentra chamados de TI, inventário de equipamentos, fluxos de aprovação e integrações com outros sistemas da empresa. Em 17 de dezembro, o fabricante divulgou a CVE-2026-138442, uma falha crítica que permite <strong>executar código na instância sem usuário nem senha</strong>, e informou ter detectado exploração limitada antes da correção. Ontem, 22 de dezembro, a agência americana de cibersegurança (CISA) incluiu a falha no seu catálogo de vulnerabilidades exploradas e deu aos órgãos federais dos EUA prazo até 25 de dezembro para corrigir.</p>
+<div class="call"><b>Resumo rápido</b>Se a sua instância é hospedada pelo ServiceNow, o fabricante informa que a correção já foi aplicada: confirme a versão e verifique se a empresa recebeu algum aviso direto. Se é mantida internamente ou por um parceiro, atualize agora, inclusive os ambientes de teste. Não há paliativo oficial. Nos dois casos, revise a atividade anterior à correção.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>A plataforma executa scripts dentro de uma área isolada, chamada de <em>sandbox</em>, que limita o que cada script pode fazer. A CVE-2026-138442 permite escapar desse isolamento pela rede, sem login e sem que ninguém clique em nada. A nota é 9,3 na escala CVSS 4.0 e 10 na escala 3.1.</p>
+<p>As primeiras informações do fabricante eram contraditórias. O aviso inicial dizia não haver evidência de exploração maliciosa, enquanto o registro da CVE relatava exploração limitada. Segundo o site ForeThreat, o aviso foi revisado em 18 de dezembro e passou a confirmar a exploração. Os clientes afetados foram avisados diretamente.</p>
+<p>Ainda não se sabe quando os ataques começaram, quantas empresas foram atingidas ou quem está por trás. O ServiceNow não publicou indicadores de comprometimento nem detalhou o componente vulnerável, e as análises consultadas não apontam código de exploração público.</p>
+<p>O mesmo pacote corrige outras duas falhas que dispensam login, sem exploração relatada: a CVE-2026-129922 (nota 8,7), que pode executar script no navegador de outro usuário, e a CVE-2026-133518 (nota 6,9), que pode permitir criar, alterar ou apagar dados da instância.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<p>O risco imediato está nas instâncias mantidas pela própria empresa ou por parceiros e que ainda não receberam a atualização. Compare a versão completa, incluindo o <em>patch</em> e a semana (o código que começa com W), com a lista abaixo.</p>
+<div class="tbl"><table>
+<tr><th>Família</th><th>Versões com as três correções</th></tr>
+<tr><td style="white-space:nowrap">Zurich</td><td>Patch 12, 12a, 12b, 12m e 13, todos a partir da W46</td></tr>
+<tr><td style="white-space:nowrap">Australia</td><td>Patch 5a, 5b, 6, 6m, 7, 7m e 8, todos a partir da W46; Patch 5c; Patch 9</td></tr>
+<tr><td style="white-space:nowrap">Brazil</td><td>Patch 2 a partir da W46; Patch 2m; Patch 3</td></tr>
+</table></div>
+<p>"Brazil" e "Australia" são nomes de versões do produto, sem relação com o país onde a empresa está. Para a família Yokohama, o registro da CVE cita o Patch 13 Hot Fix 5a, mas o aviso principal não traz uma versão com as três correções. Nesse caso, ou se a sua versão não estiver na lista, confirme com o suporte do ServiceNow. A lista já foi ampliada depois da publicação, por isso consulte o aviso KB3241765 antes de planejar a mudança.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<ol>
+<li><strong>Descubra quem mantém cada instância:</strong> liste produção, homologação, teste e cópias antigas, e registre se cada uma é hospedada pelo fabricante, por parceiro ou pela sua equipe.</li>
+<li><strong>Procure o aviso do fabricante:</strong> verifique a caixa de entrada dos administradores e dos contatos cadastrados no suporte. Se a empresa foi notificada, trate o caso como incidente.</li>
+<li><strong>Preserve os registros:</strong> guarde os logs e o histórico de auditoria anteriores à correção antes que sejam apagados pela rotina de retenção.</li>
+<li><strong>Atualize:</strong> aplique uma versão corrigida em todos os ambientes, não só no de produção.</li>
+<li><strong>Restrinja o acesso se houver demora:</strong> limite a instância a endereços autorizados ou à VPN. Isso reduz a exposição, mas não substitui a atualização.</li>
+<li><strong>Revise a atividade:</strong> procure scripts e tarefas agendadas novos ou alterados, contas administrativas e permissões inesperadas, exportações incomuns de dados e conexões de saída fora do padrão. São pontos de partida para a investigação, não indicadores oficiais, e um resultado limpo não descarta invasão.</li>
+<li><strong>Troque credenciais se houver suspeita:</strong> inclua contas de integração, segredos OAuth e as credenciais do MID Server, o componente que liga o ServiceNow à rede interna.</li>
+</ol>
+<p>Com as equipes reduzidas no fim do ano, defina hoje quem acompanha a atualização e quem responde a um alerta durante o feriado.</p>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>A <a href="/solucoes/gestao-de-vulnerabilidades">gestão de vulnerabilidades</a> da Cronix identifica sistemas expostos e desatualizados e acompanha a correção até o fim. O <a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a> monitora comportamentos suspeitos e apoia a investigação, inclusive em feriados. Em <a href="/solucoes/identidade-e-antifraude">identidade e antifraude</a>, ajudamos a controlar acessos privilegiados e a reduzir o alcance de uma conta comprometida.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://support.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB3241765" rel="noopener" target="_blank">ServiceNow: aviso de segurança KB3241765 (dezembro de 2026)</a></li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA: inclusão de duas vulnerabilidades no catálogo KEV (22/12/2026)</a></li>
+<li><a href="https://cyber.gc.ca/en/alerts-advisories/servicenow-security-advisory-av26-1285" rel="noopener" target="_blank">Centro Canadense de Cibersegurança: aviso AV26-1285</a></li>
+<li><a href="https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/" rel="noopener" target="_blank">SecurityWeek: CISA pede correção urgente da falha no ServiceNow</a></li>
+<li><a href="https://forethreat.com/news/servicenow-ai-platform-cve-2026-138442-unauthenticated-sandbox-escape-rce/" rel="noopener" target="_blank">ForeThreat: linha do tempo e versões corrigidas</a></li>
+<li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-servicenow-cve-2026-138442-sandbox-escape/" rel="noopener" target="_blank">Cloud Security Alliance: análise e recomendações de revisão</a></li>
+</ul>
+<div class="call"><b>Sabe quem cuida das atualizações do ServiceNow na sua empresa?</b>A Cronix ajuda a verificar versões, exposição e sinais de invasão. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+`},
+{
   slug: 'keycloak-cve-2026-127227-admin-sem-senha-nem-mfa',
   data: '2026-12-22',
   t: 'Keycloak: falha permite entrar como administrador sem senha nem MFA, e há ataques sob investigação',
