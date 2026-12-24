@@ -3,6 +3,58 @@
 // O build ordena tudo por data; guias sem data usam a data de lançamento do blog.
 export const RADAR = [
 {
+  slug: 'exchange-cve-2026-145693-explorada-sem-correcao',
+  data: '2026-12-24',
+  t: 'Exchange Server: falha no webmail é explorada e ainda não tem correção; confira a mitigação',
+  card: 'Exchange sem correção', cor: 'c-or', tema: 'Alerta de vulnerabilidade', min: 5,
+  desc: 'A CVE-2026-145693 no Exchange Server é explorada por e-mail e ainda não tem correção. Veja como confirmar a mitigação e o que revisar antes do feriado.',
+  resumo: 'Um e-mail malicioso aberto no Outlook na web pode dar ao atacante acesso à caixa postal do usuário. A Microsoft confirma a exploração, mas ainda não lançou a correção definitiva. A proteção depende de uma mitigação que parte das empresas pode ter removido em julho.',
+  sol: ['gestao-de-vulnerabilidades', 'soc-24x7-mdr', 'seguranca-de-email-e-conscientizacao'],
+  body: `
+<p>Empresas que mantêm o próprio servidor de e-mail entram no feriado com uma pendência. A CVE-2026-145693, falha crítica no Exchange Server divulgada pela Microsoft em 6 de dezembro, já é explorada em ataques e <strong>ainda não tem correção definitiva</strong>, segundo as fontes consultadas até esta quinta-feira, 24 de dezembro. As atualizações de dezembro do Exchange não resolvem o problema. O que protege o servidor hoje é uma mitigação de emergência, e vale confirmar que ela está mesmo ativa.</p>
+<div class="call"><b>Resumo rápido</b>Se a sua empresa usa Exchange Server instalado em servidor próprio ou de parceiro, confirme hoje que a mitigação M2 está aplicada em todos os servidores e não está bloqueada. Quem a removeu em julho, seguindo a orientação dada para outra falha, precisa aplicá-la de novo. Exchange 2016 e 2019 não receberão correção. O Exchange Online não é afetado.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>A falha está no Outlook na web, conhecido como OWA, o webmail do Exchange. O atacante envia um e-mail preparado e, quando o usuário o abre no OWA, em certas condições de interação, um código roda no navegador dentro da sessão dele. Com isso, o invasor pode ler e enviar mensagens em nome da vítima. Ele não precisa de conta no servidor. A nota é 9,3 na escala CVSS.</p>
+<p>A Microsoft informa que detectou exploração. Em 7 de dezembro, a agência americana de cibersegurança (CISA) incluiu a falha no catálogo de vulnerabilidades exploradas, com prazo até 10 de dezembro para os órgãos federais dos EUA. As fontes consultadas não identificam os responsáveis nem as vítimas.</p>
+<p>A mitigação é a mesma criada em maio para outra falha do OWA, a CVE-2026-42897. Ela usa uma regra no IIS para limitar os scripts que o navegador pode executar. Aqui está o ponto de atenção: segundo a análise da Kai Security, depois da atualização de julho a Microsoft orientou os administradores a remover essa regra. Quem fez isso pode ter ficado sem proteção contra a falha nova.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<div class="tbl"><table>
+<tr><th>Ambiente</th><th>Situação</th><th>O que fazer</th></tr>
+<tr><td style="white-space:nowrap">Exchange Server SE</td><td>Afetado em qualquer nível de atualização</td><td>Confirmar a mitigação e instalar a correção quando for lançada</td></tr>
+<tr><td style="white-space:nowrap">Exchange 2016 e 2019</td><td>Fora de suporte; a Microsoft os considera permanentemente vulneráveis</td><td>Restringir o acesso ao OWA e planejar a migração</td></tr>
+<tr><td style="white-space:nowrap">Exchange Online</td><td>Não afetado</td><td>Verificar se restou algum servidor local de um ambiente híbrido</td></tr>
+</table></div>
+<p>A mitigação automática chega pelo serviço Exchange Emergency Mitigation (EM), ativado por padrão. Mas ela não alcança servidores com versão anterior à atualização de junho de 2026, com o serviço desativado ou sem a conexão de saída necessária. Além disso, <strong>não protege quem abre o OWA no Internet Explorer ou no modo IE do Edge</strong>, ainda usado por causa de sistemas antigos.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<ol>
+<li><strong>Liste os servidores:</strong> inclua os de contingência, os híbridos e os mantidos por parceiros, com a versão de cada um.</li>
+<li><strong>Confirme a mitigação:</strong> no Exchange Management Shell, rode <code>Get-ExchangeServer | Format-List Name, AdminDisplayVersion, MitigationsEnabled, MitigationsApplied, MitigationsBlocked</code>. A M2 deve aparecer como aplicada, não como bloqueada. Confira também com o Exchange Health Checker, da Microsoft.</li>
+<li><strong>Aplique manualmente, se faltar:</strong> onde o serviço EM não puder ser usado, a Microsoft indica a ferramenta EOMT, com o comando <code>.\\EOMT.ps1 -CVE "CVE-2026-145693"</code>, em um shell com privilégio de administrador.</li>
+<li><strong>Bloqueie o OWA no modo IE:</strong> oriente os usuários a abrir o webmail em um navegador atual. A recomendação de bloqueio é do CERT-EU.</li>
+<li><strong>Reduza a exposição:</strong> se o webmail não precisa ficar aberto à internet, limite o acesso à VPN. Isso é ainda mais importante para Exchange 2016 e 2019, mas não substitui a migração.</li>
+<li><strong>Preserve os registros antes de limpar:</strong> copie os logs de rastreamento de mensagens, que por padrão ficam guardados por 30 dias ou menos, e os logs do IIS. Não abra mensagens suspeitas no OWA.</li>
+<li><strong>Revise as caixas postais:</strong> procure regras de encaminhamento desconhecidas e mensagens enviadas que o usuário não reconhece, começando por diretoria, financeiro e TI.</li>
+</ol>
+<p>Avise o suporte sobre os efeitos colaterais conhecidos: a impressão do calendário no OWA pode parar, imagens no corpo do e-mail podem não aparecer e calendários publicados podem dar erro 500. São incômodos esperados, não motivo para retirar a proteção. Instale também as atualizações de dezembro, que corrigem outras falhas, e mantenha a mitigação até a Microsoft publicar a correção desta.</p>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>A <a href="/solucoes/gestao-de-vulnerabilidades">gestão de vulnerabilidades</a> da Cronix localiza servidores expostos ou fora de suporte e acompanha tanto a mitigação quanto a correção definitiva. O <a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a> monitora sinais de abuso e apoia a investigação, inclusive em feriados. Em <a href="/solucoes/seguranca-de-email-e-conscientizacao">e-mail e conscientização</a>, ajudamos a barrar mensagens maliciosas e a preparar os usuários para reconhecer e relatar o que é suspeito.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588" rel="noopener" target="_blank">Microsoft Exchange Team: orientações sobre a CVE-2026-145693</a></li>
+<li><a href="https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442" rel="noopener" target="_blank">Microsoft Exchange Team: atualizações de segurança de dezembro de 2026</a></li>
+<li><a href="https://cert.europa.eu/publications/security-advisories/2026-023/pdf" rel="noopener" target="_blank">CERT-EU: aviso de segurança 2026-023 (07/12/2026)</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/" rel="noopener" target="_blank">BleepingComputer: Microsoft alerta para falha do Exchange explorada em ataques</a></li>
+<li><a href="https://www.kai.security/resources/exchange-owa-zero-day" rel="noopener" target="_blank">Kai Security: limites da mitigação e remoção em julho</a></li>
+<li><a href="https://www.sherlockforensics.com/blog/cve-2026-145693-exchange-owa-email-script-forensics.html" rel="noopener" target="_blank">Sherlock Forensics: quais registros preservar (20/12/2026)</a></li>
+</ul>
+<div class="call"><b>Sabe se a mitigação está ativa no seu Exchange?</b>A Cronix ajuda a verificar versões, exposição e sinais de invasão. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+`},
+{
   slug: 'servicenow-cve-2026-138442-explorada-antes-da-correcao',
   data: '2026-12-23',
   t: 'ServiceNow: falha explorada antes da correção permite executar código sem login',
