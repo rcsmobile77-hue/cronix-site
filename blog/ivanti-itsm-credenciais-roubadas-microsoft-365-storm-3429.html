@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ivanti ITSM: credenciais roubadas do fornecedor abrem caixas de e-mail no Microsoft 365 dos clientes | Cronix Security</title>
+<meta name="description" content="Credenciais guardadas no Ivanti ITSM em nuvem foram usadas para entrar no Microsoft 365 de clientes, sem MFA. Veja o que trocar e o que revisar.">
+<link rel="canonical" href="https://www.cronixsecurity.com.br/blog/ivanti-itsm-credenciais-roubadas-microsoft-365-storm-3429">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cronix Security">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Ivanti ITSM: credenciais roubadas do fornecedor abrem caixas de e-mail no Microsoft 365 dos clientes | Cronix Security">
+<meta property="og:description" content="Credenciais guardadas no Ivanti ITSM em nuvem foram usadas para entrar no Microsoft 365 de clientes, sem MFA. Veja o que trocar e o que revisar.">
+<meta property="og:url" content="https://www.cronixsecurity.com.br/blog/ivanti-itsm-credenciais-roubadas-microsoft-365-storm-3429">
+<meta property="og:image" content="https://www.cronixsecurity.com.br/img/og-cronix.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.cronixsecurity.com.br/img/og-cronix.png">
+<meta name="theme-color" content="#19002C">
+<link rel="icon" href="/img/logo-v-color.png">
+<link rel="preload" href="/fonts/avenir-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Ivanti ITSM: credenciais roubadas do fornecedor abrem caixas de e-mail no Microsoft 365 dos clientes","description":"Credenciais guardadas no Ivanti ITSM em nuvem foram usadas para entrar no Microsoft 365 de clientes, sem MFA. Veja o que trocar e o que revisar.","datePublished":"2026-12-25","dateModified":"2026-12-25","inLanguage":"pt-BR","mainEntityOfPage":"https://www.cronixsecurity.com.br/blog/ivanti-itsm-credenciais-roubadas-microsoft-365-storm-3429","image":"https://www.cronixsecurity.com.br/img/og-cronix.png","author":{"@type":"Organization","name":"Equipe Cronix Security","url":"https://www.cronixsecurity.com.br/"},"publisher":{"@type":"Organization","@id":"https://www.cronixsecurity.com.br/#org","name":"Cronix Security","url":"https://www.cronixsecurity.com.br/","logo":"https://www.cronixsecurity.com.br/img/logo-v-color.png"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.cronixsecurity.com.br/"},{"@type":"ListItem","position":2,"name":"Radar de Ameaças","item":"https://www.cronixsecurity.com.br/blog"},{"@type":"ListItem","position":3,"name":"Ivanti e Microsoft 365","item":"https://www.cronixsecurity.com.br/blog/ivanti-itsm-credenciais-roubadas-microsoft-365-storm-3429"}]}</script>
+<meta property="article:published_time" content="2026-12-25">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body><nav><div class="w">
+<a class="logo" href="/"><img src="/img/logo-h-dark.png" alt="Cronix Cyber Security" width="194" height="34"></a>
+<button class="mtog" type="button" aria-expanded="false" aria-label="Abrir menu">Menu</button>
+<div class="menu"><a href="/solucoes">Soluções</a><a href="/solucoes/pentest">Pentest</a><a href="/solucoes/paladins-seguranca-de-codigo" class="pnew">Paladins</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Cryptalic</a><a href="/blog" aria-current="page">Blog</a><a href="/diagnostico" class="hl">Diagnóstico grátis</a><a href="#contato">Contato</a></div>
+<a class="btn o" href="#contato">Fale Conosco</a>
+</div></nav>
+<main>
+<header class="ph" style="padding-bottom:40px"><div class="w" style="grid-template-columns:minmax(0,860px)">
+<div><div class="crumb" role="navigation" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/blog">Radar de Ameaças</a><span aria-hidden="true">/</span><span aria-current="page">Ivanti e Microsoft 365</span></div><span class="tag">Radar de Ameaças · Incidente em fornecedor</span>
+<h1 style="font-size:clamp(34px,4.6vw,54px)">Ivanti ITSM: credenciais roubadas do fornecedor abrem caixas de e-mail no Microsoft 365 dos clientes</h1>
+<p class="lead">Atacantes acessaram um banco com as credenciais que clientes compartilhavam com o Ivanti ITSM em nuvem e as usaram para entrar no Microsoft 365, sem senha de usuário nem MFA. A plataforma está suspensa. Trocar a credencial da integração é só o começo: é preciso procurar acessos deixados em outros aplicativos.</p>
+<div class="meta"><span>Por <b>Equipe Cronix Security</b></span><span>25 de dezembro de 2026</span><span>5 min de leitura</span></div></div>
+</div></header>
+<section style="padding-top:24px"><div class="w art">
+<article class="prose">
+<p>Quando um fornecedor é invadido, as chaves que a sua empresa entregou a ele vão junto. É o que mostra o incidente no Ivanti ITSM, plataforma de gestão de serviços de TI usada para chamados e ativos. Atacantes acessaram um banco de dados com credenciais de integração dos clientes e as usaram para entrar em ambientes Microsoft 365. A Ivanti suspendeu a versão em nuvem e, <strong>até a tarde de quinta-feira, 24 de dezembro, a página de status ainda mostrava o serviço suspenso</strong>.</p>
+<div class="call"><b>Resumo rápido</b>Se a sua empresa usa o Ivanti ITSM em nuvem, considere comprometida toda credencial compartilhada com ele, como orienta o fabricante. Troque primeiro as de e-mail e identidade, sem esperar a plataforma voltar. Depois, procure no Microsoft Entra ID segredos e certificados criados desde 17 de dezembro, inclusive em aplicativos sem relação com a Ivanti.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>A Ivanti registrou a primeira atividade suspeita em 17 de dezembro. A Microsoft, que chama o grupo de Storm-3429, viu o primeiro acesso bem-sucedido a um cliente no dia 18 e uma onda maior entre os dias 19 e 20. A suspensão da nuvem foi anunciada na madrugada do dia 21, no horário de Brasília.</p>
+<p>Os invasores não precisaram da senha de nenhum funcionário. Eles usaram o segredo do aplicativo, uma espécie de senha que permite a um sistema conversar com outro. Nesse tipo de acesso não há usuário e, portanto, <strong>não há pedido de MFA</strong>. Segundo a Microsoft, depois de entrar eles:</p>
+<ul>
+<li>levantaram usuários, grupos, funções e aplicativos do ambiente;</li>
+<li>pesquisaram nas caixas postais termos ligados a senhas, VPN e chaves de acesso, e abriram mensagens selecionadas;</li>
+<li>criaram segredos e certificados em outros aplicativos, para manter o acesso;</li>
+<li>em parte dos ambientes, obtiveram chaves de contas de armazenamento do Azure.</li>
+</ul>
+<p>A Ivanti diz que centenas de clientes relataram tentativas de uso das credenciais, mas que o uso efetivo ocorreu em um número limitado de ambientes. A empresa não acredita em falha inédita, e a forma de entrada não foi divulgada. A Microsoft avalia, com confiança moderada, que o grupo automatizou o ataque com ferramentas de IA. Não encontramos, nas fontes consultadas, menção a vítimas no Brasil.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<div class="tbl"><table>
+<tr><th>Situação</th><th>Risco</th><th>Prioridade</th></tr>
+<tr><td>Usa o Ivanti ITSM em nuvem</td><td>Credenciais compartilhadas devem ser tratadas como comprometidas</td><td>Agir hoje</td></tr>
+<tr><td>Deixou de usar, mas manteve a integração</td><td>Um segredo antigo pode continuar válido no seu ambiente</td><td>Verificar hoje</td></tr>
+<tr><td>Usa o ITSM em servidor próprio</td><td>O incidente relatado é na nuvem; a Ivanti recomenda desativar o recurso Anonymous User</td><td>Ajustar e conferir atualizações</td></tr>
+<tr><td>Não usa Ivanti</td><td>Outros fornecedores podem ter chaves parecidas do seu Microsoft 365</td><td>Revisar as integrações</td></tr>
+</table></div>
+<p>Vale perguntar também ao parceiro que cuida do seu suporte de TI: ele pode usar a plataforma em seu nome. A lista de credenciais do fabricante vai além do e-mail e inclui Active Directory, login único, SAP, Salesforce, Jira e GitHub.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<ol>
+<li><strong>Bloqueie o acesso da integração:</strong> no Entra ID, desative a entrada do aplicativo ligado ao ITSM. Não o apague, para não perder evidências. Acessos já abertos podem durar de 60 a 90 minutos, ou mais, conforme a configuração.</li>
+<li><strong>Guarde os registros:</strong> exporte os logs de entrada e de auditoria. No plano gratuito do Entra ID, os de entrada ficam só 7 dias; nos planos P1 e P2, 30 dias. Não atrase o bloqueio por causa disso.</li>
+<li><strong>Troque as credenciais na origem:</strong> comece por e-mail e identidade, siga para os demais sistemas e confirme que a antiga deixou de funcionar.</li>
+<li><strong>Procure acessos deixados para trás:</strong> revise todos os aplicativos em busca de segredos, certificados, permissões e proprietários incluídos desde 17 de dezembro. A Microsoft observou segredos com validade até dezembro de 2028.</li>
+<li><strong>Revise entradas de aplicativos:</strong> elas aparecem em uma lista separada da dos usuários, a de entidades de serviço. Compare os endereços com os indicadores da Microsoft, mas lembre que o grupo troca de IP.</li>
+<li><strong>Verifique as caixas postais:</strong> procure regras, encaminhamentos e delegações desconhecidos. Troque também senhas e chaves que estavam em mensagens acessadas.</li>
+<li><strong>Trate como hostil o tráfego vindo do ITSM em nuvem:</strong> a Ivanti orienta bloqueá-lo enquanto o serviço estiver suspenso.</li>
+</ol>
+<p>Depois da urgência, reduza o alcance das integrações. Um sistema de chamados raramente precisa ler todas as caixas postais: limite-o às que ele usa, encurte a validade dos segredos e remova aplicativos sem dono. Se houver sinal de acesso a dados pessoais, envolva o encarregado e o jurídico para avaliar as obrigações da LGPD.</p>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>Em <a href="/solucoes/identidade-e-antifraude">identidade e antifraude</a>, a Cronix ajuda a mapear quem e o que tem acesso ao ambiente, inclusive aplicativos de terceiros. O <a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a> monitora entradas fora do padrão e apoia a investigação, também em feriados. Para quem usa Azure, a <a href="/solucoes/seguranca-em-nuvem-cnapp">segurança em nuvem</a> aponta permissões excessivas e chaves expostas.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/" rel="noopener" target="_blank">Microsoft: análise da campanha Storm-3429, com indicadores e consultas (22/12/2026)</a></li>
+<li><a href="https://status.ivanticloud.com/incidents/7s1snlgcr914" rel="noopener" target="_blank">Ivanti: página de status do incidente</a></li>
+<li><a href="https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US" rel="noopener" target="_blank">Ivanti: comunicado aos clientes (pode exigir login; consultado por meio das reportagens abaixo)</a></li>
+<li><a href="https://helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials" rel="noopener" target="_blank">Help Net Security: cronologia e orientações da Ivanti (23/12/2026)</a></li>
+<li><a href="https://cyberscoop.com/ivanti-itsm-cloud-offline-artex-ai-attack-storm-3429/" rel="noopener" target="_blank">CyberScoop: alcance do incidente e declarações da Ivanti</a></li>
+<li><a href="https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html" rel="noopener" target="_blank">The Hacker News: tipos de credencial afetados</a></li>
+</ul>
+<div class="call"><b>Sabe quais fornecedores têm acesso ao seu Microsoft 365?</b>A Cronix ajuda a mapear integrações, permissões e sinais de invasão. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+</article>
+<aside class="side">
+<div class="box"><h2>Fale com um especialista</h2><p>Diagnóstico gratuito da sua maturidade em segurança, sem compromisso.</p><a class="btn o" href="#contato">Quero o diagnóstico</a></div>
+<div class="box toc"><h2 style="font-size:15px;color:var(--or)">Neste artigo</h2><a href="#o-que-aconteceu">O que aconteceu</a><a href="#quem-e-afetado">Quem é afetado</a><a href="#o-que-fazer">O que fazer agora</a><a href="#como-a-cronix-ajuda">Como a Cronix ajuda</a><a href="#fontes">Fontes</a></div>
+</aside>
+</div></section>
+<section class="alt"><div class="w">
+<div class="rv"><span class="tag">Soluções relacionadas</span><h2 style="margin-top:16px">Como a Cronix ajuda</h2></div>
+<div class="links rv"><a class="lk" href="/solucoes/identidade-e-antifraude"><small>Identidade</small><strong>Identidade e antifraude</strong><span>Autenticação forte e contínua para proteger credenciais, acessos privilegiados e a jornada digital dos seus clientes.</span><div class="vs"><i>VU Security</i><i>Netwrix</i></div><em>Ver solução →</em></a><a class="lk" href="/solucoes/soc-24x7-mdr"><small>Detecção e resposta</small><strong>SOC 24/7 e MDR</strong><span>Um centro de operações de segurança com analistas monitorando, investigando e contendo ameaças em tempo real.</span><div class="vs"><i>SentinelOne</i><i>TrendAI</i></div><em>Ver solução →</em></a><a class="lk" href="/solucoes/seguranca-em-nuvem-cnapp"><small>Cloud e IA</small><strong>Segurança em nuvem (CNAPP)</strong><span>Configurações inseguras, workloads vulneráveis, identidades com permissão demais e dados expostos, tudo num só lugar e priorizado pelo risco real.</span><div class="vs"><i>Orca Security</i><i>Palo Alto Networks</i></div><em>Ver solução →</em></a></div>
+<div class="rv" style="margin-top:56px"><h3>Mais do Radar de Ameaças</h3><div class="posts"><a class="post" href="/blog/exchange-cve-2026-145693-explorada-sem-correcao"><div class="cv c-or"><b>Exchange sem correção</b></div><div class="bd"><small><b>Alerta de vulnerabilidade</b> · 24/12/2026 · 5 min</small><strong>Exchange Server: falha no webmail é explorada e ainda não tem correção; confira a mitigação</strong><span>Um e-mail malicioso aberto no Outlook na web pode dar ao atacante acesso à caixa postal do usuário. A Microsoft confirma a exploração, mas ainda não lançou a correção definitiva. A proteção depende de uma mitigação que parte das empresas pode ter removido em julho.</span><em>Ler artigo →</em></div></a><a class="post" href="/blog/servicenow-cve-2026-138442-explorada-antes-da-correcao"><div class="cv c-or"><b>ServiceNow explorado</b></div><div class="bd"><small><b>Alerta de vulnerabilidade</b> · 23/12/2026 · 5 min</small><strong>ServiceNow: falha explorada antes da correção permite executar código sem login</strong><span>Uma falha crítica no ServiceNow AI Platform permite executar código sem login e foi explorada de forma limitada antes da correção. As instâncias hospedadas já foram atualizadas pelo fabricante; as mantidas pela própria empresa ou por parceiros dependem de ação imediata.</span><em>Ler artigo →</em></div></a><a class="post" href="/blog/keycloak-cve-2026-127227-admin-sem-senha-nem-mfa"><div class="cv c-pu"><b>Keycloak crítico</b></div><div class="bd"><small><b>Alerta de vulnerabilidade</b> · 22/12/2026 · 5 min</small><strong>Keycloak: falha permite entrar como administrador sem senha nem MFA, e há ataques sob investigação</strong><span>Uma falha nota 9,6 no Keycloak permite que alguém com uma conta comum em um provedor externo entre como outro usuário, inclusive administrador. Já existe código público, e equipes de resposta a incidentes investigam ataques com suspeita de uso da falha.</span><em>Ler artigo →</em></div></a></div></div>
+</div></section>
+</main>
+<section class="ct" id="contato"><div class="w"><div class="cols">
+<div class="rv"><span class="tag">Fale Conosco</span><h2 style="margin-top:16px">Conte o seu desafio. Um especialista comercial responde em até 24h.</h2>
+<p class="lead">Preencha o formulário e o nosso time comercial entra em contato para entender o seu ambiente e montar uma proposta sob medida. Sem compromisso.</p>
+<ul><li>Diagnóstico gratuito da sua maturidade em segurança</li><li>Proposta personalizada para o seu ambiente</li><li>Demonstração das soluções, do Paladins e do Cryptalic</li><li>Plano de ação com ganhos rápidos</li></ul></div>
+<form id="f" class="rv" novalidate>
+<h3 style="font-size:24px">Fale Conosco</h3>
+<div class="two"><label>Nome completo*<input id="fn" required autocomplete="name"></label><label>E-mail corporativo*<input id="fe" type="email" required autocomplete="email"></label></div>
+<div class="two"><label>Telefone ou WhatsApp*<input id="ft" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000"></label><label>Empresa*<input id="fc" required autocomplete="organization"></label></div>
+<div class="two"><label>Cargo<input id="fr" autocomplete="organization-title"></label><label>Nº de colaboradores<select id="fs"><option value="">Selecione</option><option>Até 50</option><option>51 a 200</option><option>201 a 1.000</option><option>1.001 a 5.000</option><option>Mais de 5.000</option></select></label></div>
+<label>Soluções de interesse<select id="fi"><option value="">Selecione</option><option>SOC 24/7 e MDR</option><option>Endpoint e XDR gerenciado</option><option>Pentest e Red Team</option><option>Gestão de vulnerabilidades</option><option>Paladins: segurança de código</option><option>Firewall de nova geração</option><option>SASE e acesso Zero Trust</option><option>Segurança em nuvem (CNAPP)</option><option>Segurança de IA e agentes</option><option selected>Identidade e antifraude</option><option>Recuperação de ransomware</option><option>E-mail e conscientização</option><option>GRC, LGPD e ISO 27001</option></select></label>
+<label>Como prefere o contato?<select id="fp"><option>Ligação</option><option>WhatsApp</option><option>E-mail</option><option>Reunião online</option></select></label>
+<label>Mensagem<textarea id="fm" placeholder="Conte um pouco sobre o seu ambiente ou necessidade"></textarea></label>
+<label class="ck"><input type="checkbox" id="fl" required> Autorizo a Cronix Security a entrar em contato e tratar meus dados conforme a LGPD.*</label>
+<input id="fw" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<p id="err" role="alert"></p>
+<button class="btn o" type="submit">Quero ser contatado</button>
+<div id="ok" role="status"></div>
+</form>
+</div></div></section>
+<footer><div class="w">
+<div><a href="/"><img class="flogo" src="/img/logo-v-color.png" alt="Cronix Cyber Security" width="560" height="364" loading="lazy"></a></div>
+<div><h4>Soluções</h4><a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a><a href="/solucoes/endpoint-xdr-gerenciado">Endpoint e XDR gerenciado</a><a href="/solucoes/pentest">Pentest e Red Team</a><a href="/solucoes/gestao-de-vulnerabilidades">Gestão de vulnerabilidades</a><a href="/solucoes/paladins-seguranca-de-codigo">Paladins: segurança de código</a><a href="/solucoes/firewall-nova-geracao">Firewall de nova geração</a></div>
+<div><h4>&nbsp;</h4><a href="/solucoes/sase-zero-trust">SASE e acesso Zero Trust</a><a href="/solucoes/seguranca-em-nuvem-cnapp">Segurança em nuvem (CNAPP)</a><a href="/solucoes/seguranca-de-ia">Segurança de IA e agentes</a><a href="/solucoes/identidade-e-antifraude">Identidade e antifraude</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Recuperação de ransomware</a><a href="/solucoes/seguranca-de-email-e-conscientizacao">E-mail e conscientização</a><a href="/solucoes/grc-lgpd-iso-27001">GRC, LGPD e ISO 27001</a></div>
+<div><h4><a href="/blog" style="color:inherit;font:inherit;margin:0">Blog</a></h4><a href="/blog/ivanti-itsm-credenciais-roubadas-microsoft-365-storm-3429">Ivanti e Microsoft 365</a><a href="/blog/exchange-cve-2026-145693-explorada-sem-correcao">Exchange sem correção</a><a href="/blog/servicenow-cve-2026-138442-explorada-antes-da-correcao">ServiceNow explorado</a><a href="/blog/keycloak-cve-2026-127227-admin-sem-senha-nem-mfa">Keycloak crítico</a><a href="/blog"><b>Todos os artigos do blog</b></a><a href="/diagnostico">Diagnóstico grátis</a></div>
+<div><h4>Escritórios</h4><p><b>Américas · EUA</b><br>66 W Flagler St, 9th Floor, Suite 900, Miami, FL 33130</p><p><b>Europa · Portugal</b><br>Avenida da Liberdade 706, 1 Esq., Braga</p></div>
+<div class="bt"><span>© 2026 Cronix Security. Todos os direitos reservados.</span><span>Monitoramento e resposta 24×7 · Managed Security Services</span></div>
+</div></footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>
