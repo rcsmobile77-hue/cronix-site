@@ -3,6 +3,65 @@
 // O build ordena tudo por data; guias sem data usam a data de lançamento do blog.
 export const RADAR = [
 {
+  slug: 'ivanti-itsm-credenciais-roubadas-microsoft-365-storm-3429',
+  data: '2026-12-25',
+  t: 'Ivanti ITSM: credenciais roubadas do fornecedor abrem caixas de e-mail no Microsoft 365 dos clientes',
+  card: 'Ivanti e Microsoft 365', cor: 'c-pu', tema: 'Incidente em fornecedor', min: 5,
+  desc: 'Credenciais guardadas no Ivanti ITSM em nuvem foram usadas para entrar no Microsoft 365 de clientes, sem MFA. Veja o que trocar e o que revisar.',
+  resumo: 'Atacantes acessaram um banco com as credenciais que clientes compartilhavam com o Ivanti ITSM em nuvem e as usaram para entrar no Microsoft 365, sem senha de usuário nem MFA. A plataforma está suspensa. Trocar a credencial da integração é só o começo: é preciso procurar acessos deixados em outros aplicativos.',
+  sol: ['identidade-e-antifraude', 'soc-24x7-mdr', 'seguranca-em-nuvem-cnapp'],
+  body: `
+<p>Quando um fornecedor é invadido, as chaves que a sua empresa entregou a ele vão junto. É o que mostra o incidente no Ivanti ITSM, plataforma de gestão de serviços de TI usada para chamados e ativos. Atacantes acessaram um banco de dados com credenciais de integração dos clientes e as usaram para entrar em ambientes Microsoft 365. A Ivanti suspendeu a versão em nuvem e, <strong>até a tarde de quinta-feira, 24 de dezembro, a página de status ainda mostrava o serviço suspenso</strong>.</p>
+<div class="call"><b>Resumo rápido</b>Se a sua empresa usa o Ivanti ITSM em nuvem, considere comprometida toda credencial compartilhada com ele, como orienta o fabricante. Troque primeiro as de e-mail e identidade, sem esperar a plataforma voltar. Depois, procure no Microsoft Entra ID segredos e certificados criados desde 17 de dezembro, inclusive em aplicativos sem relação com a Ivanti.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>A Ivanti registrou a primeira atividade suspeita em 17 de dezembro. A Microsoft, que chama o grupo de Storm-3429, viu o primeiro acesso bem-sucedido a um cliente no dia 18 e uma onda maior entre os dias 19 e 20. A suspensão da nuvem foi anunciada na madrugada do dia 21, no horário de Brasília.</p>
+<p>Os invasores não precisaram da senha de nenhum funcionário. Eles usaram o segredo do aplicativo, uma espécie de senha que permite a um sistema conversar com outro. Nesse tipo de acesso não há usuário e, portanto, <strong>não há pedido de MFA</strong>. Segundo a Microsoft, depois de entrar eles:</p>
+<ul>
+<li>levantaram usuários, grupos, funções e aplicativos do ambiente;</li>
+<li>pesquisaram nas caixas postais termos ligados a senhas, VPN e chaves de acesso, e abriram mensagens selecionadas;</li>
+<li>criaram segredos e certificados em outros aplicativos, para manter o acesso;</li>
+<li>em parte dos ambientes, obtiveram chaves de contas de armazenamento do Azure.</li>
+</ul>
+<p>A Ivanti diz que centenas de clientes relataram tentativas de uso das credenciais, mas que o uso efetivo ocorreu em um número limitado de ambientes. A empresa não acredita em falha inédita, e a forma de entrada não foi divulgada. A Microsoft avalia, com confiança moderada, que o grupo automatizou o ataque com ferramentas de IA. Não encontramos, nas fontes consultadas, menção a vítimas no Brasil.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<div class="tbl"><table>
+<tr><th>Situação</th><th>Risco</th><th>Prioridade</th></tr>
+<tr><td>Usa o Ivanti ITSM em nuvem</td><td>Credenciais compartilhadas devem ser tratadas como comprometidas</td><td>Agir hoje</td></tr>
+<tr><td>Deixou de usar, mas manteve a integração</td><td>Um segredo antigo pode continuar válido no seu ambiente</td><td>Verificar hoje</td></tr>
+<tr><td>Usa o ITSM em servidor próprio</td><td>O incidente relatado é na nuvem; a Ivanti recomenda desativar o recurso Anonymous User</td><td>Ajustar e conferir atualizações</td></tr>
+<tr><td>Não usa Ivanti</td><td>Outros fornecedores podem ter chaves parecidas do seu Microsoft 365</td><td>Revisar as integrações</td></tr>
+</table></div>
+<p>Vale perguntar também ao parceiro que cuida do seu suporte de TI: ele pode usar a plataforma em seu nome. A lista de credenciais do fabricante vai além do e-mail e inclui Active Directory, login único, SAP, Salesforce, Jira e GitHub.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<ol>
+<li><strong>Bloqueie o acesso da integração:</strong> no Entra ID, desative a entrada do aplicativo ligado ao ITSM. Não o apague, para não perder evidências. Acessos já abertos podem durar de 60 a 90 minutos, ou mais, conforme a configuração.</li>
+<li><strong>Guarde os registros:</strong> exporte os logs de entrada e de auditoria. No plano gratuito do Entra ID, os de entrada ficam só 7 dias; nos planos P1 e P2, 30 dias. Não atrase o bloqueio por causa disso.</li>
+<li><strong>Troque as credenciais na origem:</strong> comece por e-mail e identidade, siga para os demais sistemas e confirme que a antiga deixou de funcionar.</li>
+<li><strong>Procure acessos deixados para trás:</strong> revise todos os aplicativos em busca de segredos, certificados, permissões e proprietários incluídos desde 17 de dezembro. A Microsoft observou segredos com validade até dezembro de 2028.</li>
+<li><strong>Revise entradas de aplicativos:</strong> elas aparecem em uma lista separada da dos usuários, a de entidades de serviço. Compare os endereços com os indicadores da Microsoft, mas lembre que o grupo troca de IP.</li>
+<li><strong>Verifique as caixas postais:</strong> procure regras, encaminhamentos e delegações desconhecidos. Troque também senhas e chaves que estavam em mensagens acessadas.</li>
+<li><strong>Trate como hostil o tráfego vindo do ITSM em nuvem:</strong> a Ivanti orienta bloqueá-lo enquanto o serviço estiver suspenso.</li>
+</ol>
+<p>Depois da urgência, reduza o alcance das integrações. Um sistema de chamados raramente precisa ler todas as caixas postais: limite-o às que ele usa, encurte a validade dos segredos e remova aplicativos sem dono. Se houver sinal de acesso a dados pessoais, envolva o encarregado e o jurídico para avaliar as obrigações da LGPD.</p>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>Em <a href="/solucoes/identidade-e-antifraude">identidade e antifraude</a>, a Cronix ajuda a mapear quem e o que tem acesso ao ambiente, inclusive aplicativos de terceiros. O <a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a> monitora entradas fora do padrão e apoia a investigação, também em feriados. Para quem usa Azure, a <a href="/solucoes/seguranca-em-nuvem-cnapp">segurança em nuvem</a> aponta permissões excessivas e chaves expostas.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/" rel="noopener" target="_blank">Microsoft: análise da campanha Storm-3429, com indicadores e consultas (22/12/2026)</a></li>
+<li><a href="https://status.ivanticloud.com/incidents/7s1snlgcr914" rel="noopener" target="_blank">Ivanti: página de status do incidente</a></li>
+<li><a href="https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US" rel="noopener" target="_blank">Ivanti: comunicado aos clientes (pode exigir login; consultado por meio das reportagens abaixo)</a></li>
+<li><a href="https://helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials" rel="noopener" target="_blank">Help Net Security: cronologia e orientações da Ivanti (23/12/2026)</a></li>
+<li><a href="https://cyberscoop.com/ivanti-itsm-cloud-offline-artex-ai-attack-storm-3429/" rel="noopener" target="_blank">CyberScoop: alcance do incidente e declarações da Ivanti</a></li>
+<li><a href="https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html" rel="noopener" target="_blank">The Hacker News: tipos de credencial afetados</a></li>
+</ul>
+<div class="call"><b>Sabe quais fornecedores têm acesso ao seu Microsoft 365?</b>A Cronix ajuda a mapear integrações, permissões e sinais de invasão. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+`},
+{
   slug: 'exchange-cve-2026-145693-explorada-sem-correcao',
   data: '2026-12-24',
   t: 'Exchange Server: falha no webmail é explorada e ainda não tem correção; confira a mitigação',
