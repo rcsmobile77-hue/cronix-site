@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaperCut: servidores de impressão são atacados e a correção só sai na segunda-feira, dia 28 | Cronix Security</title>
+<meta name="description" content="Falhas sem correção no PaperCut NG e MF já são exploradas. A atualização sai dia 28, às 20h. Veja como isolar o servidor e o que revisar até lá.">
+<link rel="canonical" href="https://www.cronixsecurity.com.br/blog/papercut-ng-mf-explorado-correcao-28-dezembro">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cronix Security">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="PaperCut: servidores de impressão são atacados e a correção só sai na segunda-feira, dia 28 | Cronix Security">
+<meta property="og:description" content="Falhas sem correção no PaperCut NG e MF já são exploradas. A atualização sai dia 28, às 20h. Veja como isolar o servidor e o que revisar até lá.">
+<meta property="og:url" content="https://www.cronixsecurity.com.br/blog/papercut-ng-mf-explorado-correcao-28-dezembro">
+<meta property="og:image" content="https://www.cronixsecurity.com.br/img/og-cronix.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.cronixsecurity.com.br/img/og-cronix.png">
+<meta name="theme-color" content="#19002C">
+<link rel="icon" href="/img/logo-v-color.png">
+<link rel="preload" href="/fonts/avenir-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"PaperCut: servidores de impressão são atacados e a correção só sai na segunda-feira, dia 28","description":"Falhas sem correção no PaperCut NG e MF já são exploradas. A atualização sai dia 28, às 20h. Veja como isolar o servidor e o que revisar até lá.","datePublished":"2026-12-26","dateModified":"2026-12-26","inLanguage":"pt-BR","mainEntityOfPage":"https://www.cronixsecurity.com.br/blog/papercut-ng-mf-explorado-correcao-28-dezembro","image":"https://www.cronixsecurity.com.br/img/og-cronix.png","author":{"@type":"Organization","name":"Equipe Cronix Security","url":"https://www.cronixsecurity.com.br/"},"publisher":{"@type":"Organization","@id":"https://www.cronixsecurity.com.br/#org","name":"Cronix Security","url":"https://www.cronixsecurity.com.br/","logo":"https://www.cronixsecurity.com.br/img/logo-v-color.png"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.cronixsecurity.com.br/"},{"@type":"ListItem","position":2,"name":"Radar de Ameaças","item":"https://www.cronixsecurity.com.br/blog"},{"@type":"ListItem","position":3,"name":"PaperCut sob ataque","item":"https://www.cronixsecurity.com.br/blog/papercut-ng-mf-explorado-correcao-28-dezembro"}]}</script>
+<meta property="article:published_time" content="2026-12-26">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body><nav><div class="w">
+<a class="logo" href="/"><img src="/img/logo-h-dark.png" alt="Cronix Cyber Security" width="194" height="34"></a>
+<button class="mtog" type="button" aria-expanded="false" aria-label="Abrir menu">Menu</button>
+<div class="menu"><a href="/solucoes">Soluções</a><a href="/solucoes/pentest">Pentest</a><a href="/solucoes/paladins-seguranca-de-codigo" class="pnew">Paladins</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Cryptalic</a><a href="/blog" aria-current="page">Blog</a><a href="/diagnostico" class="hl">Diagnóstico grátis</a><a href="#contato">Contato</a></div>
+<a class="btn o" href="#contato">Fale Conosco</a>
+</div></nav>
+<main>
+<header class="ph" style="padding-bottom:40px"><div class="w" style="grid-template-columns:minmax(0,860px)">
+<div><div class="crumb" role="navigation" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/blog">Radar de Ameaças</a><span aria-hidden="true">/</span><span aria-current="page">PaperCut sob ataque</span></div><span class="tag">Radar de Ameaças · Alerta de vulnerabilidade</span>
+<h1 style="font-size:clamp(34px,4.6vw,54px)">PaperCut: servidores de impressão são atacados e a correção só sai na segunda-feira, dia 28</h1>
+<p class="lead">O PaperCut NG e MF, usado para controlar impressões, tem falhas exploradas em servidores acessíveis pela internet. As versões corrigidas estão previstas para segunda-feira, 28 de dezembro, às 20h de Brasília. Até lá, a orientação é tirar o servidor da internet e procurar sinais de invasão.</p>
+<div class="meta"><span>Por <b>Equipe Cronix Security</b></span><span>26 de dezembro de 2026</span><span>5 min de leitura</span></div></div>
+</div></header>
+<section style="padding-top:24px"><div class="w art">
+<article class="prose">
+<p>O servidor que controla as impressões raramente entra na lista de sistemas críticos, mas neste fim de semana ele merece atenção. A PaperCut avisou em 24 de dezembro que criminosos estão explorando falhas ainda sem correção no <strong>PaperCut NG e no PaperCut MF</strong>, programas de gestão de impressão usados por empresas, escolas e universidades. As versões corrigidas estão previstas para <strong>segunda-feira, 28 de dezembro, às 20h no horário de Brasília</strong>. Até lá, a proteção depende de tirar o servidor do alcance da internet.</p>
+<div class="call"><b>Resumo rápido</b>Se a sua empresa usa PaperCut NG ou MF, bloqueie hoje o acesso ao servidor pela internet, inclusive o que passa por proxy reverso. Procure sinais de invasão e deixe uma pessoa escalada para atualizar na noite do dia 28. As versões 26.0.7 e 25.0.14, as mais recentes até agora, também são vulneráveis. Quem usa a 24 ou anterior precisa migrar para a 26.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>Segundo o fabricante, há ataques direcionados contra servidores expostos à internet. Eles combinam mais de uma falha, em várias etapas, e teriam sido desenvolvidos com apoio de inteligência artificial. A PaperCut recebeu relatos de grupos de inteligência em segurança e da Anthropic, e acredita que a data foi escolhida por causa das equipes reduzidas nas festas.</p>
+<p>Os identificadores CVE e os detalhes técnicos ainda não foram divulgados. A empresa promete publicá-los junto com a correção. Também não se sabe quem são os atacantes nem quantos servidores foram invadidos, e não encontramos, nas fontes consultadas, menção a vítimas no Brasil.</p>
+<p>O histórico recomenda cautela. Em agosto, outras duas falhas do produto, a CVE-2026-81578 e a CVE-2026-82078, entraram no catálogo de vulnerabilidades exploradas da agência americana CISA. A empresa GreyNoise contou depois ao menos 440 instalações comprometidas em 48 países. Não há confirmação de que as duas campanhas tenham relação.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<div class="tbl"><table>
+<tr><th>Produto ou versão</th><th>Situação</th><th>O que fazer</th></tr>
+<tr><td style="white-space:nowrap">NG e MF 26</td><td>Vulnerável, inclusive a 26.0.7</td><td>Isolar agora e instalar a 26.0.8</td></tr>
+<tr><td style="white-space:nowrap">NG e MF 25</td><td>Vulnerável, inclusive a 25.0.14</td><td>Isolar agora e instalar a 25.0.15</td></tr>
+<tr><td style="white-space:nowrap">NG e MF 24 ou anterior</td><td>Não receberá correção</td><td>Isolar, migrar para a 26 e instalar a 26.0.8</td></tr>
+<tr><td>Hive, Pocket, Mobility Print e Print Deploy</td><td>Não afetados, segundo o fabricante</td><td>Confirmar se não há um servidor NG ou MF junto</td></tr>
+</table></div>
+<p>Servidores usados só na rede interna correm risco menor, mas não estão livres: um computador já invadido pode alcançá-los. Eles também precisam da atualização. Se a impressão é terceirizada, <strong>pergunte ao fornecedor</strong> qual sistema ele usa e se há acesso remoto aberto. O PaperCut pode estar instalado sem que a sua equipe saiba.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<ol>
+<li><strong>Localize os servidores:</strong> inclua filiais, máquinas antigas e ambientes mantidos por parceiros. Anote a versão de cada um.</li>
+<li><strong>Bloqueie o acesso pela internet:</strong> revise regras de firewall, redirecionamento de portas, balanceadores e proxies reversos. As portas mais comuns do produto são a 9191 e a 9192, mas trocar a porta não resolve. Desativar recursos também não.</li>
+<li><strong>Use VPN para administrar:</strong> se o acesso remoto for indispensável, limite-o a pessoas autorizadas. Na rede interna, restrinja quem alcança o servidor.</li>
+<li><strong>Procure sinais de invasão:</strong> administradores desconhecidos, contas criadas e apagadas, mudanças de configuração, ações de digitalização estranhas, arquivos inesperados na pasta <code>server/lib-ext</code>, <code>server.log</code> ausente ou cortado, reinícios sem explicação e conexões de saída para endereços desconhecidos.</li>
+<li><strong>Guarde registros e backups:</strong> copie os logs para outro local e confirme que existe um backup recente, fora do próprio servidor.</li>
+<li><strong>Prepare a atualização:</strong> escale alguém para a noite do dia 28. Quem está na versão 24 ou anterior pode adiantar a migração para a 26, com o servidor isolado.</li>
+<li><strong>Atualize logo que a versão sair:</strong> o fabricante alerta que robôs conseguem transformar uma correção em ataque em 24 a 48 horas. Baixe o pacote somente pelo canal oficial.</li>
+</ol>
+<p>Se encontrar algum desses sinais, <strong>não basta atualizar</strong>, porque a correção não remove acessos já criados. A orientação é acionar a resposta a incidentes, preservar as evidências, refazer o servidor do zero e restaurar um backup anterior à atividade suspeita. Troque também a senha da conta que o PaperCut usa para consultar o diretório da empresa.</p>
+<p>O bloqueio pode interromper funções usadas de fora do escritório. Avise os usuários e só reabra o que for necessário depois de atualizar e revisar o servidor. Vale aproveitar para decidir se ele precisa mesmo ficar visível na internet.</p>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>A <a href="/solucoes/gestao-de-vulnerabilidades">gestão de vulnerabilidades</a> da Cronix encontra sistemas esquecidos ou expostos e acompanha a correção até o fim. Com o <a href="/solucoes/firewall-nova-geracao">firewall de nova geração</a>, ajudamos a fechar acessos desnecessários e a separar o servidor de impressão do restante da rede. O <a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a> monitora sinais de invasão e apoia a resposta, inclusive em feriados.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" rel="noopener" target="_blank">PaperCut: aviso antecipado da atualização (detalhes consultados por meio das reportagens abaixo; dia 29 no horário da Austrália)</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/" rel="noopener" target="_blank">BleepingComputer: ataques a servidores PaperCut NG e MF (24/12/2026)</a></li>
+<li><a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" rel="noopener" target="_blank">The Hacker News: sinais de invasão e campanha anterior (24/12/2026)</a></li>
+<li><a href="https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers" rel="noopener" target="_blank">Field Effect: versões afetadas e recomendações (24/12/2026)</a></li>
+<li><a href="https://securityboulevard.com/2026/12/frequently-asked-questions-about-papercut-ng-mf-zero-day-vulnerabilities/" rel="noopener" target="_blank">Security Boulevard: perguntas frequentes e falhas anteriores no catálogo da CISA</a></li>
+<li><a href="https://sempreupdate.com.br/papercut-ng-mf-ataque-correcao-28-dezembro/" rel="noopener" target="_blank">SempreUpdate: horário da correção no Brasil e portas do produto (25/12/2026)</a></li>
+</ul>
+<div class="call"><b>Tem algum servidor exposto que ninguém está acompanhando?</b>A Cronix ajuda a localizar sistemas visíveis na internet e a definir o que corrigir primeiro. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+</article>
+<aside class="side">
+<div class="box"><h2>Fale com um especialista</h2><p>Diagnóstico gratuito da sua maturidade em segurança, sem compromisso.</p><a class="btn o" href="#contato">Quero o diagnóstico</a></div>
+<div class="box toc"><h2 style="font-size:15px;color:var(--or)">Neste artigo</h2><a href="#o-que-aconteceu">O que aconteceu</a><a href="#quem-e-afetado">Quem é afetado</a><a href="#o-que-fazer">O que fazer agora</a><a href="#como-a-cronix-ajuda">Como a Cronix ajuda</a><a href="#fontes">Fontes</a></div>
+</aside>
+</div></section>
+<section class="alt"><div class="w">
+<div class="rv"><span class="tag">Soluções relacionadas</span><h2 style="margin-top:16px">Como a Cronix ajuda</h2></div>
+<div class="links rv"><a class="lk" href="/solucoes/gestao-de-vulnerabilidades"><small>Ofensiva e exposição</small><strong>Gestão de vulnerabilidades</strong><span>Descoberta contínua de ativos e vulnerabilidades, priorização pelo risco real de exploração e correção automatizada.</span><div class="vs"><i>Vicarius</i></div><em>Ver solução →</em></a><a class="lk" href="/solucoes/soc-24x7-mdr"><small>Detecção e resposta</small><strong>SOC 24/7 e MDR</strong><span>Um centro de operações de segurança com analistas monitorando, investigando e contendo ameaças em tempo real.</span><div class="vs"><i>SentinelOne</i><i>TrendAI</i></div><em>Ver solução →</em></a><a class="lk" href="/solucoes/firewall-nova-geracao"><small>Rede e Zero Trust</small><strong>Firewall de nova geração</strong><span>Segurança de perímetro e datacenter com inspeção de tráfego, prevenção de intrusões e gestão de políticas assistida por IA.</span><div class="vs"><i>Check Point</i><i>Palo Alto Networks</i></div><em>Ver solução →</em></a></div>
+<div class="rv" style="margin-top:56px"><h3>Mais do Radar de Ameaças</h3><div class="posts"><a class="post" href="/blog/ivanti-itsm-credenciais-roubadas-microsoft-365-storm-3429"><div class="cv c-pu"><b>Ivanti e Microsoft 365</b></div><div class="bd"><small><b>Incidente em fornecedor</b> · 25/12/2026 · 5 min</small><strong>Ivanti ITSM: credenciais roubadas do fornecedor abrem caixas de e-mail no Microsoft 365 dos clientes</strong><span>Atacantes acessaram um banco com as credenciais que clientes compartilhavam com o Ivanti ITSM em nuvem e as usaram para entrar no Microsoft 365, sem senha de usuário nem MFA. A plataforma está suspensa. Trocar a credencial da integração é só o começo: é preciso procurar acessos deixados em outros aplicativos.</span><em>Ler artigo →</em></div></a><a class="post" href="/blog/exchange-cve-2026-145693-explorada-sem-correcao"><div class="cv c-or"><b>Exchange sem correção</b></div><div class="bd"><small><b>Alerta de vulnerabilidade</b> · 24/12/2026 · 5 min</small><strong>Exchange Server: falha no webmail é explorada e ainda não tem correção; confira a mitigação</strong><span>Um e-mail malicioso aberto no Outlook na web pode dar ao atacante acesso à caixa postal do usuário. A Microsoft confirma a exploração, mas ainda não lançou a correção definitiva. A proteção depende de uma mitigação que parte das empresas pode ter removido em julho.</span><em>Ler artigo →</em></div></a><a class="post" href="/blog/servicenow-cve-2026-138442-explorada-antes-da-correcao"><div class="cv c-or"><b>ServiceNow explorado</b></div><div class="bd"><small><b>Alerta de vulnerabilidade</b> · 23/12/2026 · 5 min</small><strong>ServiceNow: falha explorada antes da correção permite executar código sem login</strong><span>Uma falha crítica no ServiceNow AI Platform permite executar código sem login e foi explorada de forma limitada antes da correção. As instâncias hospedadas já foram atualizadas pelo fabricante; as mantidas pela própria empresa ou por parceiros dependem de ação imediata.</span><em>Ler artigo →</em></div></a></div></div>
+</div></section>
+</main>
+<section class="ct" id="contato"><div class="w"><div class="cols">
+<div class="rv"><span class="tag">Fale Conosco</span><h2 style="margin-top:16px">Conte o seu desafio. Um especialista comercial responde em até 24h.</h2>
+<p class="lead">Preencha o formulário e o nosso time comercial entra em contato para entender o seu ambiente e montar uma proposta sob medida. Sem compromisso.</p>
+<ul><li>Diagnóstico gratuito da sua maturidade em segurança</li><li>Proposta personalizada para o seu ambiente</li><li>Demonstração das soluções, do Paladins e do Cryptalic</li><li>Plano de ação com ganhos rápidos</li></ul></div>
+<form id="f" class="rv" novalidate>
+<h3 style="font-size:24px">Fale Conosco</h3>
+<div class="two"><label>Nome completo*<input id="fn" required autocomplete="name"></label><label>E-mail corporativo*<input id="fe" type="email" required autocomplete="email"></label></div>
+<div class="two"><label>Telefone ou WhatsApp*<input id="ft" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000"></label><label>Empresa*<input id="fc" required autocomplete="organization"></label></div>
+<div class="two"><label>Cargo<input id="fr" autocomplete="organization-title"></label><label>Nº de colaboradores<select id="fs"><option value="">Selecione</option><option>Até 50</option><option>51 a 200</option><option>201 a 1.000</option><option>1.001 a 5.000</option><option>Mais de 5.000</option></select></label></div>
+<label>Soluções de interesse<select id="fi"><option value="">Selecione</option><option>SOC 24/7 e MDR</option><option>Endpoint e XDR gerenciado</option><option>Pentest e Red Team</option><option selected>Gestão de vulnerabilidades</option><option>Paladins: segurança de código</option><option>Firewall de nova geração</option><option>SASE e acesso Zero Trust</option><option>Segurança em nuvem (CNAPP)</option><option>Segurança de IA e agentes</option><option>Identidade e antifraude</option><option>Recuperação de ransomware</option><option>E-mail e conscientização</option><option>GRC, LGPD e ISO 27001</option></select></label>
+<label>Como prefere o contato?<select id="fp"><option>Ligação</option><option>WhatsApp</option><option>E-mail</option><option>Reunião online</option></select></label>
+<label>Mensagem<textarea id="fm" placeholder="Conte um pouco sobre o seu ambiente ou necessidade"></textarea></label>
+<label class="ck"><input type="checkbox" id="fl" required> Autorizo a Cronix Security a entrar em contato e tratar meus dados conforme a LGPD.*</label>
+<input id="fw" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<p id="err" role="alert"></p>
+<button class="btn o" type="submit">Quero ser contatado</button>
+<div id="ok" role="status"></div>
+</form>
+</div></div></section>
+<footer><div class="w">
+<div><a href="/"><img class="flogo" src="/img/logo-v-color.png" alt="Cronix Cyber Security" width="560" height="364" loading="lazy"></a></div>
+<div><h4>Soluções</h4><a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a><a href="/solucoes/endpoint-xdr-gerenciado">Endpoint e XDR gerenciado</a><a href="/solucoes/pentest">Pentest e Red Team</a><a href="/solucoes/gestao-de-vulnerabilidades">Gestão de vulnerabilidades</a><a href="/solucoes/paladins-seguranca-de-codigo">Paladins: segurança de código</a><a href="/solucoes/firewall-nova-geracao">Firewall de nova geração</a></div>
+<div><h4>&nbsp;</h4><a href="/solucoes/sase-zero-trust">SASE e acesso Zero Trust</a><a href="/solucoes/seguranca-em-nuvem-cnapp">Segurança em nuvem (CNAPP)</a><a href="/solucoes/seguranca-de-ia">Segurança de IA e agentes</a><a href="/solucoes/identidade-e-antifraude">Identidade e antifraude</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Recuperação de ransomware</a><a href="/solucoes/seguranca-de-email-e-conscientizacao">E-mail e conscientização</a><a href="/solucoes/grc-lgpd-iso-27001">GRC, LGPD e ISO 27001</a></div>
+<div><h4><a href="/blog" style="color:inherit;font:inherit;margin:0">Blog</a></h4><a href="/blog/papercut-ng-mf-explorado-correcao-28-dezembro">PaperCut sob ataque</a><a href="/blog/ivanti-itsm-credenciais-roubadas-microsoft-365-storm-3429">Ivanti e Microsoft 365</a><a href="/blog/exchange-cve-2026-145693-explorada-sem-correcao">Exchange sem correção</a><a href="/blog/servicenow-cve-2026-138442-explorada-antes-da-correcao">ServiceNow explorado</a><a href="/blog"><b>Todos os artigos do blog</b></a><a href="/diagnostico">Diagnóstico grátis</a></div>
+<div><h4>Escritórios</h4><p><b>Américas · EUA</b><br>66 W Flagler St, 9th Floor, Suite 900, Miami, FL 33130</p><p><b>Europa · Portugal</b><br>Avenida da Liberdade 706, 1 Esq., Braga</p></div>
+<div class="bt"><span>© 2026 Cronix Security. Todos os direitos reservados.</span><span>Monitoramento e resposta 24×7 · Managed Security Services</span></div>
+</div></footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>
