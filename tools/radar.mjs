@@ -3,6 +3,69 @@
 // O build ordena tudo por data; guias sem data usam a data de lançamento do blog.
 export const RADAR = [
 {
+  slug: 'blackboard-fora-do-ar-incidente-seguranca-plano-fornecedor',
+  data: '2026-12-27',
+  t: 'Blackboard: incidente de segurança deixa plataforma de ensino fora do ar no mundo todo',
+  card: 'Blackboard fora do ar', cor: 'c-pu', tema: 'Incidente em fornecedor', min: 5,
+  desc: 'A Blackboard desligou sua plataforma de ensino após um incidente de segurança, com reflexos no Brasil. Veja o que clientes e outras empresas devem fazer.',
+  resumo: 'A Blackboard tirou do ar, no mundo todo, a plataforma usada por universidades e escolas, e acredita que uma parte isolada dos clientes foi afetada. A volta não deve ocorrer antes da noite deste domingo. Veja o que fazer se a sua instituição é cliente e como se preparar para a parada de um fornecedor em nuvem.',
+  sol: ['grc-lgpd-iso-27001', 'identidade-e-antifraude', 'seguranca-de-email-e-conscientizacao'],
+  body: `
+<p>A Blackboard, fornecedora de uma das plataformas de ensino on-line mais usadas por universidades, desligou o serviço no mundo todo no sábado, 26 de dezembro, por causa de um <strong>incidente de segurança</strong>. Endereços de instituições brasileiras também ficaram indisponíveis. Pela última estimativa que consultamos, a volta não deve ocorrer <strong>antes das 18h24 deste domingo, dia 27, no horário de Brasília</strong>, e esse é um prazo mínimo, não uma promessa. O caso interessa também a quem não é da área de educação: ele mostra o que acontece quando um sistema em nuvem essencial para de uma hora para outra.</p>
+<div class="call"><b>Resumo rápido</b>Se a sua instituição usa o Blackboard, acompanhe a página de status oficial, avise alunos e equipes por um canal próprio e alerte sobre mensagens falsas de troca de senha. Levante agora quais dados e integrações estão ligados à plataforma. Se a sua empresa não usa, aproveite para testar uma pergunta: o que faríamos se o nosso principal sistema em nuvem parasse hoje, sem data para voltar?</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>O primeiro aviso saiu às 6h47 de sábado, no horário de Brasília. A empresa informou que investigava um incidente de segurança no Blackboard LMS, nome da plataforma, e que a retirada do ar era uma precaução.</p>
+<p>Às 18h24, veio a informação mais importante até agora. A Blackboard disse que está identificando os clientes afetados e que acredita se tratar de uma <strong>parte isolada</strong> da sua base. Se concluir que informações de um cliente foram atingidas, promete procurá-lo diretamente. No mesmo aviso, estimou pelo menos mais 24 horas de indisponibilidade.</p>
+<p>Pouco depois, a página de status passou a listar várias regiões. A empresa esclareceu que isso era uma correção do registro, e não uma nova queda.</p>
+<p>Ainda não se sabe a causa, quem está por trás nem se houve cópia de dados. A empresa <strong>não confirmou vazamento nem mencionou ransomware</strong>. Vale desconfiar de quem afirmar o contrário sem indicar a fonte.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<p>A Blackboard diz atender mais de 980 instituições em mais de 70 países. No Brasil, veículos de imprensa relataram que os endereços do Senac São Paulo e da Cruzeiro do Sul Virtual respondiam com erro de serviço indisponível no sábado. Isso indica apenas que a plataforma estava fora do ar para elas. <strong>Não significa que seus dados tenham sido acessados.</strong></p>
+<div class="tbl"><table>
+<tr><th>Situação</th><th>O que se sabe</th><th>Prioridade</th></tr>
+<tr><td>Instituição que usa o Blackboard em nuvem</td><td>Serviço fora do ar; pode ou não estar entre os clientes afetados</td><td>Agir hoje</td></tr>
+<tr><td>Empresa que treina equipes por uma instituição cliente</td><td>Aulas, notas e materiais podem estar inacessíveis</td><td>Confirmar prazos com a instituição</td></tr>
+<tr><td>Aluno ou professor</td><td>Alvo provável de golpes que usam o nome da plataforma</td><td>Ignorar links de troca de senha</td></tr>
+<tr><td>Empresa sem relação com a plataforma</td><td>Não é afetada por este caso, mas depende de outros serviços em nuvem</td><td>Revisar o plano de contingência</td></tr>
+</table></div>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<p>Se a sua instituição é cliente:</p>
+<ol>
+<li><strong>Siga a fonte oficial:</strong> acompanhe a página de status e confirme se o contato de segurança cadastrado na Blackboard está atualizado e é lido no recesso. É por ele que um aviso direto pode chegar.</li>
+<li><strong>Comunique por um canal próprio:</strong> publique no site e no e-mail institucional o que está parado, como ficam os prazos e quando sairá a próxima informação.</li>
+<li><strong>Alerte sobre golpes:</strong> a universidade belga KU Leuven já avisou que nem ela nem a Blackboard pedirão troca de senha ou dados pessoais por link. Faça o mesmo com o seu público.</li>
+<li><strong>Mapeie dados e integrações:</strong> liste quais dados pessoais estão na plataforma e quais sistemas conversam com ela, como login único, sistema acadêmico e videoconferência.</li>
+<li><strong>Prepare a troca das chaves:</strong> identifique senhas de serviço, chaves de API e certificados usados nessas integrações. Por precaução, avalie suspendê-los ou trocá-los antes de religar a conexão.</li>
+<li><strong>Guarde os registros:</strong> preserve os logs de login e das integrações nos seus sistemas, sobretudo os das últimas semanas, e procure acessos fora do padrão.</li>
+<li><strong>Envolva o encarregado e o jurídico:</strong> pela regra da ANPD, quando o incidente pode causar risco ou dano relevante, a instituição que responde pelos dados tem três dias úteis para comunicar a autoridade e os titulares. O prazo conta de quando ela sabe que dados pessoais foram afetados e é dobrado para agentes de pequeno porte.</li>
+</ol>
+<p>Para as demais empresas, o exercício é parecido. Escolha os três serviços em nuvem que mais fariam falta e responda, para cada um:</p>
+<ul>
+<li>por quanto tempo conseguimos trabalhar sem ele, e de que forma;</li>
+<li>temos uma cópia recente dos nossos dados fora do fornecedor;</li>
+<li>quem recebe os avisos de segurança dele, inclusive em feriados;</li>
+<li>o contrato define prazo para nos avisar de um incidente;</li>
+<li>sabemos cortar rapidamente as integrações com os nossos sistemas.</li>
+</ul>
+<p>Se alguma resposta for “não sei”, comece por ela. Uma página com contatos, alternativas de trabalho e responsáveis já ajuda muito mais do que um plano extenso que ninguém leu.</p>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>Em <a href="/solucoes/grc-lgpd-iso-27001">GRC, LGPD e ISO 27001</a>, a Cronix ajuda a avaliar fornecedores, revisar responsabilidades e montar planos de resposta e continuidade. Com <a href="/solucoes/identidade-e-antifraude">identidade e antifraude</a>, apoiamos o controle de quem e de quais sistemas acessam o seu ambiente. Já <a href="/solucoes/seguranca-de-email-e-conscientizacao">e-mail e conscientização</a> reduz o risco dos golpes que costumam aparecer depois de um incidente conhecido.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://status.blackboard.com/incidents/c35ypdd8l8zq" rel="noopener" target="_blank">Blackboard: página de status do incidente (consultada na madrugada de 27/12/2026)</a></li>
+<li><a href="https://casrai.org/news/blackboard-impacted-customers-subset-offline-27-december-2026" rel="noopener" target="_blank">CASRAI: clientes afetados, previsão e alerta da KU Leuven (26/12/2026)</a></li>
+<li><a href="https://hol.org/blog/blackboard-lms-offline-security-incident" rel="noopener" target="_blank">HOL: alcance da parada e número de instituições (26/12/2026)</a></li>
+<li><a href="https://guiadeti.com.br/noticias/blackboard-fora-do-ar-incidente-seguranca/" rel="noopener" target="_blank">Guia de TI: horários de Brasília e situação no Brasil</a></li>
+<li><a href="https://tvsimbrasil.com.br/brasil/tecnologia/noticia/2026/12/27/blackboard-fora-do-ar-afeta-universidades-brasil" rel="noopener" target="_blank">TV Sim Brasil: reflexos em universidades brasileiras (27/12/2026)</a></li>
+<li><a href="https://www.normasbrasil.com.br/norma/?id=458235" rel="noopener" target="_blank">Resolução CD/ANPD nº 15/2024: comunicação de incidentes de segurança</a></li>
+</ul>
+<div class="call"><b>Sua empresa saberia o que fazer se um fornecedor parasse hoje?</b>A Cronix ajuda a mapear dependências, acessos de terceiros e prioridades de resposta. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+`},
+{
   slug: 'papercut-ng-mf-explorado-correcao-28-dezembro',
   data: '2026-12-26',
   t: 'PaperCut: servidores de impressão são atacados e a correção só sai na segunda-feira, dia 28',
