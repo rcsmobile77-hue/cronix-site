@@ -189,17 +189,18 @@ for (const a of ART) {
   const items = [['Início', '/'], ['Radar de Ameaças', '/blog'], [a.card, path]];
   const toc = [...a.body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((m) => `<a href="#${m[1]}">${strip(m[2])}</a>`).join('');
   const extra = [
-    ld({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: a.t, description: a.desc, datePublished: a.data, dateModified: a.data, inLanguage: 'pt-BR', mainEntityOfPage: SITE + path, image: SITE + '/img/og-cronix.png', author: { '@type': 'Organization', name: 'Equipe Cronix Security', url: SITE + '/' }, publisher: ORG }),
+    ld({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: a.t, description: a.desc, datePublished: a.data, dateModified: a.mod || a.data, inLanguage: 'pt-BR', mainEntityOfPage: SITE + path, image: SITE + '/img/og-cronix.png', author: { '@type': 'Organization', name: 'Equipe Cronix Security', url: SITE + '/' }, publisher: ORG }),
     ld(crumbLD(items)),
     `<meta property="article:published_time" content="${a.data}">`,
-  ].join('\n');
+    a.mod ? `<meta property="article:modified_time" content="${a.mod}">` : '',
+  ].filter(Boolean).join('\n');
   const html = head({ title: `${a.t} | Cronix Security`, desc: a.desc, path, type: 'article', extra }) + nav('blog') + `
 <main>
 <header class="ph" style="padding-bottom:40px"><div class="w" style="grid-template-columns:minmax(0,860px)">
 <div>${crumb(items)}<span class="tag">Radar de Ameaças · ${a.tema}</span>
 <h1 style="font-size:clamp(34px,4.6vw,54px)">${a.t}</h1>
 <p class="lead">${a.resumo}</p>
-<div class="meta"><span>Por <b>Equipe Cronix Security</b></span><span>${dataBR(a.data)}</span><span>${a.min} min de leitura</span></div></div>
+<div class="meta"><span>Por <b>Equipe Cronix Security</b></span><span>${dataBR(a.data)}</span>${a.mod ? `<span>Atualizado em ${dataBR(a.mod)}</span>` : ''}<span>${a.min} min de leitura</span></div></div>
 </div></header>
 <section style="padding-top:24px"><div class="w art">
 <article class="prose">${a.body}</article>
@@ -332,7 +333,7 @@ ${form('', 'Prefere conversar direto com um especialista?')}
 }
 
 /* sitemap */
-const urls = [['/', '1.0', 'weekly'], ['/solucoes', '0.9', 'monthly'], ...SOL.map((s) => [`/solucoes/${s.slug}`, '0.8', 'monthly']), ['/diagnostico', '0.9', 'monthly'], ['/blog', '0.8', 'weekly'], ...ART.map((a) => [`/blog/${a.slug}`, '0.7', 'monthly', a.data])];
+const urls = [['/', '1.0', 'weekly'], ['/solucoes', '0.9', 'monthly'], ...SOL.map((s) => [`/solucoes/${s.slug}`, '0.8', 'monthly']), ['/diagnostico', '0.9', 'monthly'], ['/blog', '0.8', 'weekly'], ...ART.map((a) => [`/blog/${a.slug}`, '0.7', 'monthly', a.mod || a.data])];
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, p, f, lm = HOJE]) => `  <url><loc>${SITE}${u === '/' ? '/' : u}</loc><lastmod>${lm}</lastmod><changefreq>${f}</changefreq><priority>${p}</priority></url>`).join('\n')}
