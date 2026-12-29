@@ -127,26 +127,28 @@ export const RADAR = [
 {
   slug: 'papercut-ng-mf-explorado-correcao-28-dezembro',
   data: '2026-12-26',
-  t: 'PaperCut: servidores de impressão são atacados e a correção só sai na segunda-feira, dia 28',
+  mod: '2026-12-29', // atualizado com o boletim de 29/12
+  t: 'PaperCut: correção para falhas exploradas em servidores de impressão já está disponível',
   card: 'PaperCut sob ataque', cor: 'c-li', tema: 'Alerta de vulnerabilidade', min: 5,
-  desc: 'Falhas sem correção no PaperCut NG e MF já são exploradas. A atualização sai dia 28, às 20h. Veja como isolar o servidor e o que revisar até lá.',
-  resumo: 'O PaperCut NG e MF, usado para controlar impressões, tem falhas exploradas em servidores acessíveis pela internet. As versões corrigidas estão previstas para segunda-feira, 28 de dezembro, às 20h de Brasília. Até lá, a orientação é tirar o servidor da internet e procurar sinais de invasão.',
+  desc: 'PaperCut NG e MF receberam a correção para falhas usadas em ataques. Veja qual versão instalar, o que conferir antes e como procurar sinais de invasão.',
+  resumo: 'O PaperCut NG e MF, usado para controlar impressões, tem falhas exploradas em servidores acessíveis pela internet. As versões corrigidas, 26.0.8 e 25.0.15, saíram em 28 de dezembro. A orientação é atualizar o quanto antes e procurar sinais de invasão, mesmo depois da atualização.',
   sol: ['gestao-de-vulnerabilidades', 'soc-24x7-mdr', 'firewall-nova-geracao'],
   body: `
-<p>O servidor que controla as impressões raramente entra na lista de sistemas críticos, mas neste fim de semana ele merece atenção. A PaperCut avisou em 24 de dezembro que criminosos estão explorando falhas ainda sem correção no <strong>PaperCut NG e no PaperCut MF</strong>, programas de gestão de impressão usados por empresas, escolas e universidades. As versões corrigidas estão previstas para <strong>segunda-feira, 28 de dezembro, às 20h no horário de Brasília</strong>. Até lá, a proteção depende de tirar o servidor do alcance da internet.</p>
-<div class="call"><b>Resumo rápido</b>Se a sua empresa usa PaperCut NG ou MF, bloqueie hoje o acesso ao servidor pela internet, inclusive o que passa por proxy reverso. Procure sinais de invasão e deixe uma pessoa escalada para atualizar na noite do dia 28. As versões 26.0.7 e 25.0.14, as mais recentes até agora, também são vulneráveis. Quem usa a 24 ou anterior precisa migrar para a 26.</div>
+<p><em>Atualizado em 29 de dezembro de 2026: a correção foi publicada. Este artigo saiu no dia 26, antes do lançamento, e foi revisto com base no boletim do fabricante.</em></p>
+<p>O servidor que controla as impressões raramente entra na lista de sistemas críticos, mas agora ele merece atenção. A PaperCut avisou em 24 de dezembro que criminosos estavam explorando falhas ainda sem correção no <strong>PaperCut NG e no PaperCut MF</strong>, programas de gestão de impressão usados por empresas, escolas e universidades. As versões corrigidas, <strong>26.0.8 e 25.0.15</strong>, saíram em 28 de dezembro, às 20h no horário de Brasília.</p>
+<div class="call"><b>Resumo rápido</b>Se a sua empresa usa PaperCut NG ou MF, instale a 26.0.8 ou, se for continuar na versão 25, a 25.0.15. Quem usa a 24 ou anterior precisa migrar para a 26.0.8. Se o acesso pela internet já foi bloqueado, mantenha o bloqueio até atualizar, conferir a versão e procurar sinais de invasão.</div>
 
 <h2 id="o-que-aconteceu">O que aconteceu</h2>
-<p>Segundo o fabricante, há ataques direcionados contra servidores expostos à internet. Eles combinam mais de uma falha, em várias etapas, e teriam sido desenvolvidos com apoio de inteligência artificial. A PaperCut recebeu relatos de grupos de inteligência em segurança e da Anthropic, e acredita que a data foi escolhida por causa das equipes reduzidas nas festas.</p>
-<p>Os identificadores CVE e os detalhes técnicos ainda não foram divulgados. A empresa promete publicá-los junto com a correção. Também não se sabe quem são os atacantes nem quantos servidores foram invadidos, e não encontramos, nas fontes consultadas, menção a vítimas no Brasil.</p>
+<p>Segundo o fabricante, houve um número pequeno de ataques direcionados contra servidores expostos à internet. Eles combinaram até quatro falhas, em várias etapas, para executar código no servidor, e teriam sido desenvolvidos com apoio de inteligência artificial. A PaperCut recebeu relatos de grupos de inteligência em segurança e da Anthropic, e acredita que a data foi escolhida por causa das equipes reduzidas nas festas.</p>
+<p>O boletim lista sete falhas. As duas mais graves têm nota 9,2: a <strong>CVE-2026-160619</strong>, que afeta o MF e pode permitir a execução de código sem login em certas condições, e a <strong>CVE-2026-160620</strong>, em que alguém registra um usuário com nome parecido com o de um administrador para ganhar os mesmos direitos. As demais são CVE-2026-160616, CVE-2026-160617, CVE-2026-160618, CVE-2026-160621 e CVE-2026-150054. A PaperCut diz que não confirmou o uso de todas elas em ataques.</p>
 <p>O histórico recomenda cautela. Em agosto, outras duas falhas do produto, a CVE-2026-81578 e a CVE-2026-82078, entraram no catálogo de vulnerabilidades exploradas da agência americana CISA. A empresa GreyNoise contou depois ao menos 440 instalações comprometidas em 48 países. Não há confirmação de que as duas campanhas tenham relação.</p>
 
 <h2 id="quem-e-afetado">Quem é afetado</h2>
 <div class="tbl"><table>
 <tr><th>Produto ou versão</th><th>Situação</th><th>O que fazer</th></tr>
-<tr><td style="white-space:nowrap">NG e MF 26</td><td>Vulnerável, inclusive a 26.0.7</td><td>Isolar agora e instalar a 26.0.8</td></tr>
-<tr><td style="white-space:nowrap">NG e MF 25</td><td>Vulnerável, inclusive a 25.0.14</td><td>Isolar agora e instalar a 25.0.15</td></tr>
-<tr><td style="white-space:nowrap">NG e MF 24 ou anterior</td><td>Não receberá correção</td><td>Isolar, migrar para a 26 e instalar a 26.0.8</td></tr>
+<tr><td style="white-space:nowrap">NG e MF 26</td><td>Vulnerável até a 26.0.7</td><td>Instalar a 26.0.8, mesmo que tenha seguido o boletim de 10 de dezembro</td></tr>
+<tr><td style="white-space:nowrap">NG e MF 25</td><td>Vulnerável até a 25.0.14</td><td>Instalar a 25.0.15 ou migrar para a 26.0.8 (em Linux e macOS, prefira a 26.0.8)</td></tr>
+<tr><td style="white-space:nowrap">NG e MF 24 ou anterior</td><td>Não receberá correção</td><td>Conferir os requisitos e migrar para a 26.0.8</td></tr>
 <tr><td>Hive, Pocket, Mobility Print e Print Deploy</td><td>Não afetados, segundo o fabricante</td><td>Confirmar se não há um servidor NG ou MF junto</td></tr>
 </table></div>
 <p>Servidores usados só na rede interna correm risco menor, mas não estão livres: um computador já invadido pode alcançá-los. Eles também precisam da atualização. Se a impressão é terceirizada, <strong>pergunte ao fornecedor</strong> qual sistema ele usa e se há acesso remoto aberto. O PaperCut pode estar instalado sem que a sua equipe saiba.</p>
@@ -154,12 +156,12 @@ export const RADAR = [
 <h2 id="o-que-fazer">O que fazer agora</h2>
 <ol>
 <li><strong>Localize os servidores:</strong> inclua filiais, máquinas antigas e ambientes mantidos por parceiros. Anote a versão de cada um.</li>
-<li><strong>Bloqueie o acesso pela internet:</strong> revise regras de firewall, redirecionamento de portas, balanceadores e proxies reversos. As portas mais comuns do produto são a 9191 e a 9192, mas trocar a porta não resolve. Desativar recursos também não.</li>
-<li><strong>Use VPN para administrar:</strong> se o acesso remoto for indispensável, limite-o a pessoas autorizadas. Na rede interna, restrinja quem alcança o servidor.</li>
-<li><strong>Procure sinais de invasão:</strong> administradores desconhecidos, contas criadas e apagadas, mudanças de configuração, ações de digitalização estranhas, arquivos inesperados na pasta <code>server/lib-ext</code>, <code>server.log</code> ausente ou cortado, reinícios sem explicação e conexões de saída para endereços desconhecidos.</li>
+<li><strong>Mantenha o acesso pela internet bloqueado:</strong> inclua regras de firewall, redirecionamento de portas, balanceadores e proxies reversos. Comece a atualização pelos servidores que estão ou já estiveram expostos.</li>
+<li><strong>Procure sinais de invasão:</strong> administradores desconhecidos, contas criadas e apagadas, mudanças de configuração, ações de digitalização estranhas, arquivos inesperados na pasta <code>server/lib-ext</code>, <code>server.log</code> ausente ou cortado, reinícios sem explicação e conexões de saída para endereços desconhecidos, entre eles o 89.124.117.240. Faça isso em todas as instalações, inclusive nas internas e nas já atualizadas.</li>
 <li><strong>Guarde registros e backups:</strong> copie os logs para outro local e confirme que existe um backup recente, fora do próprio servidor.</li>
-<li><strong>Prepare a atualização:</strong> escale alguém para a noite do dia 28. Quem está na versão 24 ou anterior pode adiantar a migração para a 26, com o servidor isolado.</li>
-<li><strong>Atualize logo que a versão sair:</strong> o fabricante alerta que robôs conseguem transformar uma correção em ataque em 24 a 48 horas. Baixe o pacote somente pelo canal oficial.</li>
+<li><strong>Leia a lista de verificação da versão:</strong> algumas funções mudam. Estações de liberação de impressão em computadores separados, por exemplo, param de conectar se os ajustes do boletim de 10 de dezembro não tiverem sido feitos.</li>
+<li><strong>Atualize tudo junto:</strong> instale a nova versão no servidor principal e nos Site Servers ao mesmo tempo, e também nos servidores de impressão secundários. Baixe o pacote somente pelo canal oficial e confira o número da versão na página About.</li>
+<li><strong>Se não der para atualizar agora:</strong> mantenha a internet bloqueada, limite o acesso interno a pessoas e equipamentos confiáveis e deixe alguém acompanhando os alertas. É uma medida temporária.</li>
 </ol>
 <p>Se encontrar algum desses sinais, <strong>não basta atualizar</strong>, porque a correção não remove acessos já criados. A orientação é acionar a resposta a incidentes, preservar as evidências, refazer o servidor do zero e restaurar um backup anterior à atividade suspeita. Troque também a senha da conta que o PaperCut usa para consultar o diretório da empresa.</p>
 <p>O bloqueio pode interromper funções usadas de fora do escritório. Avise os usuários e só reabra o que for necessário depois de atualizar e revisar o servidor. Vale aproveitar para decidir se ele precisa mesmo ficar visível na internet.</p>
@@ -169,6 +171,7 @@ export const RADAR = [
 
 <h2 id="fontes">Fontes</h2>
 <ul>
+<li><a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" rel="noopener" target="_blank">PaperCut: boletim de segurança com as versões corrigidas e as sete falhas (29/12/2026, horário da Austrália)</a></li>
 <li><a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" rel="noopener" target="_blank">PaperCut: aviso antecipado da atualização (detalhes consultados por meio das reportagens abaixo; dia 29 no horário da Austrália)</a></li>
 <li><a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/" rel="noopener" target="_blank">BleepingComputer: ataques a servidores PaperCut NG e MF (24/12/2026)</a></li>
 <li><a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" rel="noopener" target="_blank">The Hacker News: sinais de invasão e campanha anterior (24/12/2026)</a></li>
