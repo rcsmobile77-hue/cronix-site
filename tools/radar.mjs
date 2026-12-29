@@ -3,6 +3,65 @@
 // O build ordena tudo por data; guias sem data usam a data de lançamento do blog.
 export const RADAR = [
 {
+  slug: 'glpi-genericobject-cve-2026-52728-explorada-atualizar',
+  data: '2026-12-29',
+  t: 'GLPI: duas falhas já exploradas entram na lista da CISA, e a primeira correção não basta',
+  card: 'GLPI explorado', cor: 'c-or', tema: 'Alerta de vulnerabilidade', min: 5,
+  desc: 'A CISA confirmou ataques a duas falhas do GLPI, uma no plugin GenericObject e outra de 2020. Veja quais versões instalar e o que verificar no servidor.',
+  resumo: 'O GLPI, usado por muitas equipes de TI para chamados e inventário, teve duas falhas incluídas hoje na lista de vulnerabilidades exploradas da CISA. Uma está no plugin GenericObject e a outra foi corrigida em 2020. Quem parou na versão 2.14.15 do plugin ainda precisa atualizar.',
+  sol: ['gestao-de-vulnerabilidades', 'soc-24x7-mdr', 'pentest'],
+  body: `
+<p>O GLPI, sistema de código aberto para chamados e inventário de TI, entrou no radar dos atacantes. Nesta terça-feira, 29 de dezembro, a agência americana de cibersegurança (CISA) incluiu <strong>duas falhas do GLPI</strong> no catálogo de vulnerabilidades com exploração confirmada. Uma está no plugin GenericObject. A outra fica no próprio GLPI e tem correção desde 2020. Há um detalhe importante: a versão do plugin que corrigiu a falha citada pela CISA ainda contém outros dois problemas graves, resolvidos só na seguinte.</p>
+<div class="call"><b>Resumo rápido</b>Se a sua empresa hospeda o próprio GLPI, verifique hoje a versão do sistema e a do plugin GenericObject. No GLPI 10, o plugin deve estar na versão <strong>2.14.16</strong>, não na 2.14.15. GLPI anterior ao 9.5.2 precisa ser atualizado com urgência. Enquanto isso, tire o sistema da internet aberta e procure sinais de invasão.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>A primeira falha é a CVE-2026-52728, com nota 8,9 na escala CVSS. O GenericObject permite criar tipos de ativos personalizados no inventário. Ao gerar arquivos de tradução, o plugin gravava o nome do tipo sem tratá-lo corretamente, o que permitia inserir código e executá-lo no servidor.</p>
+<p>Sozinha, ela exige um usuário com permissão para alterar tipos de objeto. Mas a CISA informa que os ataques a combinam com uma segunda falha, de autorização, para <strong>executar código sem login</strong>. A agência não diz qual é essa segunda falha.</p>
+<p>A outra é a CVE-2020-15175, com nota 7,4. Uma requisição preparada apaga o arquivo <code>.htaccess</code> que protege a pasta <code>files</code> do GLPI. Com isso, registros e sessões de usuários podem ficar legíveis para qualquer pessoa, e o invasor pode aproveitar a sessão de um administrador.</p>
+<p>Os órgãos federais dos EUA têm até 1º de janeiro para agir. A regra não vale para empresas brasileiras, mas o prazo curto ajuda a definir a prioridade. Não há, até agora, informação pública sobre os autores, as vítimas ou uso em ransomware.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<div class="tbl"><table>
+<tr><th>Falha</th><th>Onde está</th><th>Versões afetadas</th><th>O que instalar</th></tr>
+<tr><td style="white-space:nowrap">CVE-2026-52728</td><td>Plugin GenericObject no GLPI 10</td><td>2.12.0 a 2.14.14</td><td>2.14.16 (a falha foi corrigida na 2.14.15)</td></tr>
+<tr><td style="white-space:nowrap">Sem CVE conhecida</td><td>Plugin GenericObject no GLPI 10</td><td>2.14.15; por precaução, considere também as anteriores</td><td>2.14.16</td></tr>
+<tr><td style="white-space:nowrap">CVE-2020-15175</td><td>GLPI</td><td>0.70 até antes da 9.5.2</td><td>Uma versão com suporte</td></tr>
+</table></div>
+<p>A linha do meio merece atenção. Em 16 de novembro, o projeto publicou dois avisos sobre a versão 2.14.15: uma execução de código com nota 9,2 e uma injeção de SQL com nota 8,3, <strong>ambas sem necessidade de login</strong>. Nenhuma fonte oficial confirma que sejam a segunda falha usada nos ataques, mas já são motivo suficiente para não parar na 2.14.15.</p>
+<p>Outro ponto é o fim do suporte. O GLPI 10 deixou de receber correções com a chegada do GLPI 12. A versão 2.14.16 do plugin resolve o problema imediato, mas não substitui a migração.</p>
+<p>Quem usa a nuvem oficial GLPI Network Cloud recebeu as correções de junho pelo próprio fornecedor. Vale confirmar com ele se a 2.14.16 também foi aplicada.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<ol>
+<li><strong>Encontre todas as instalações:</strong> inclua servidores de teste, versões antigas mantidas só para consulta e ambientes operados por parceiros.</li>
+<li><strong>Confira as duas versões:</strong> a do GLPI e a do GenericObject, na tela de plugins. Atualizar o sistema não garante que o plugin foi atualizado.</li>
+<li><strong>Preserve as evidências:</strong> antes de mexer, copie os logs do servidor web, a pasta <code>files</code> e o banco de dados.</li>
+<li><strong>Atualize o plugin para a 2.14.16:</strong> se não for possível hoje, desative-o com <code>php bin/console plugin:deactivate genericobject</code>. Os tipos personalizados ficam indisponíveis até a reativação.</li>
+<li><strong>Restrinja o acesso:</strong> se o GLPI não precisa ficar aberto à internet, deixe-o disponível apenas pela rede interna ou por VPN.</li>
+<li><strong>Procure sinais de invasão:</strong> verifique se <code>files/.htaccess</code> ainda existe, busque chamadas a <code>pluginimage.send.php</code> nos logs e examine arquivos PHP recentes ou estranhos em <code>files/_plugins/genericobject</code>. O plugin gera arquivos legítimos ali, então compare antes de apagar. Não encontrar nada não prova que o servidor está limpo.</li>
+<li><strong>Se houver suspeita, troque as credenciais:</strong> isole o servidor, encerre as sessões e troque as senhas do banco, do LDAP ou Active Directory e do e-mail, além dos tokens de API.</li>
+<li><strong>Planeje a migração:</strong> as versões mais recentes que encontramos são a 11.0.14 e a 12.0.3, de 2 de dezembro, que corrigem outras cinco falhas de nota alta. No GLPI 11, os ativos personalizados são nativos, e o GenericObject serve apenas para migrar os dados.</li>
+</ol>
+<p>Por que tanta atenção a um sistema de chamados? Porque ele costuma reunir o inventário da empresa, nomes de usuários, anexos e, às vezes, senhas escritas em chamados. Também pode guardar credenciais de integração com outros sistemas. Para um invasor, é um mapa pronto do ambiente.</p>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>A <a href="/solucoes/gestao-de-vulnerabilidades">gestão de vulnerabilidades</a> da Cronix localiza sistemas esquecidos ou fora de suporte e prioriza o que já está sendo explorado. O <a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a> monitora comportamentos suspeitos em servidores e apoia a investigação. Com o <a href="/solucoes/pentest">pentest</a>, avaliamos até onde um invasor chegaria a partir de um sistema interno como o GLPI.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA: quatro falhas incluídas no catálogo de exploradas (29/12/2026)</a></li>
+<li><a href="https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5" rel="noopener" target="_blank">GenericObject: aviso da CVE-2026-52728</a></li>
+<li><a href="https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-5wjf-f35v-r98r" rel="noopener" target="_blank">GenericObject: execução de código sem login, corrigida na 2.14.16</a></li>
+<li><a href="https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-q5rg-ghpp-92cp" rel="noopener" target="_blank">GenericObject: injeção de SQL sem login, corrigida na 2.14.16</a></li>
+<li><a href="https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp" rel="noopener" target="_blank">GLPI: aviso da CVE-2020-15175</a></li>
+<li><a href="https://www.glpi-project.org/en/security-advisory-glpi-plugins-update/" rel="noopener" target="_blank">GLPI: atualização de segurança dos plugins e situação da nuvem</a></li>
+<li><a href="https://www.glpi-project.org/en/glpi-v12-03-v11-0-14/" rel="noopener" target="_blank">GLPI: versões 12.0.3 e 11.0.14 (02/12/2026)</a></li>
+<li><a href="https://www.glpi-project.org/en/glpi-10-end-of-support-is-coming-soon/" rel="noopener" target="_blank">GLPI: fim do suporte ao GLPI 10</a></li>
+<li><a href="https://www.it-connect.tech/glpi-cisa-flags-two-exploited-flaws-including-one-patched-in-2020/" rel="noopener" target="_blank">IT-Connect: análise das duas falhas e verificações (29/12/2026)</a></li>
+</ul>
+<div class="call"><b>Sabe qual versão do GLPI e dos plugins está no ar?</b>A Cronix ajuda a verificar versões, exposição e sinais de invasão. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+`},
+{
   slug: 'blackboard-fora-do-ar-incidente-seguranca-plano-fornecedor',
   data: '2026-12-27',
   t: 'Blackboard: incidente de segurança deixa plataforma de ensino fora do ar no mundo todo',
