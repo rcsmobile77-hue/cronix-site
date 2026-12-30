@@ -3,6 +3,66 @@
 // O build ordena tudo por data; guias sem data usam a data de lançamento do blog.
 export const RADAR = [
 {
+  slug: 'citrix-endpoint-management-invasao-nuvem-trocar-credenciais',
+  data: '2026-12-30',
+  t: 'Citrix Endpoint Management: invasão na nuvem expõe credenciais e pede troca de senhas e chaves',
+  card: 'Citrix: troque as chaves', cor: 'c-pu', tema: 'Incidente em fornecedor', min: 5,
+  desc: 'Um invasor copiou dados de clientes da nuvem do Citrix Endpoint Management. Veja quais senhas, chaves e certificados trocar e o que muda no XenMobile Server.',
+  resumo: 'A Citrix confirmou que um invasor copiou dados de clientes do serviço em nuvem que gerencia celulares e outros dispositivos corporativos. A orientação vale para todos os clientes da nuvem: trocar senhas, chaves e certificados guardados ali. Quem usa o XenMobile Server próprio precisa instalar uma correção.',
+  sol: ['identidade-e-antifraude', 'soc-24x7-mdr', 'gestao-de-vulnerabilidades'],
+  body: `
+<p>A Citrix confirmou na segunda-feira, 28 de dezembro, que um invasor entrou no ambiente em nuvem do <strong>Citrix Endpoint Management</strong> (CEM) e copiou dados de clientes. O CEM é a plataforma que muitas empresas usam para administrar celulares, tablets e computadores de funcionários. Por isso, ele costuma guardar senhas de diretório, chaves e certificados que abrem portas em outros sistemas. A Citrix já refez o ambiente, mas uma parte importante do trabalho cabe a cada cliente.</p>
+<div class="call"><b>Resumo rápido</b>Se a sua empresa usa o CEM em nuvem, troque as senhas, chaves e certificados configurados nele, <strong>mesmo sem ter recebido aviso</strong>. Comece pela conta de serviço que consulta o Active Directory. Se usa o XenMobile Server instalado em servidor próprio, o caso é outro: instale a correção, porque já há ataques a servidores desprotegidos.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>Segundo a Citrix, a invasão ocorreu em 24 de dezembro. O atacante explorou a CVE-2026-90436, uma falha no Apache Axis 1.4, componente antigo que fazia parte do serviço. A partir de um servidor, chegou a credenciais internas, bancos de dados de clientes e cópias de segurança.</p>
+<p>A falha não era desconhecida. Ela foi divulgada em 6 de novembro e entrou no dia 18 do mesmo mês na lista de vulnerabilidades exploradas da agência americana CISA, com nota 9,8. Permite executar código sem login. Como o Axis 1.x não recebe mais suporte, o projeto não prevê uma versão corrigida.</p>
+<p>A Citrix diz ter cortado o acesso do invasor, reconstruído o serviço em servidores novos e trocado as credenciais que ela mesma administra. Informa também que não encontrou indícios de acesso a outros produtos. A empresa <strong>não divulgou quantos clientes foram afetados</strong> nem atribuiu o ataque a um grupo conhecido.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<div class="tbl"><table>
+<tr><th>O que a empresa usa</th><th>Situação</th><th>O que fazer</th></tr>
+<tr><td>CEM em nuvem</td><td>Dados de parte dos clientes foram copiados. A falha já foi corrigida pela Citrix</td><td>Trocar todas as credenciais configuradas no serviço</td></tr>
+<tr><td>XenMobile Server 10.15</td><td>Fora do roubo de dados, mas há ataques a servidores sem proteção</td><td>Instalar o Rolling Patch 15 Hotfix ou versão 10.15 posterior</td></tr>
+<tr><td>XenMobile Server 10.16</td><td>Mesma situação</td><td>Instalar o Rolling Patch 10 Hotfix ou versão 10.16 posterior</td></tr>
+</table></div>
+<p>Um cuidado com o XenMobile: confira se o <strong>Hotfix</strong> está instalado, e não apenas o Rolling Patch 15 ou 10. É o Hotfix que aparece no boletim como versão corrigida.</p>
+<p>Na nuvem, os dados expostos variam por cliente. Podem incluir nomes, e-mails, números de celular, detalhes dos aparelhos (até histórico de localização), configurações de diretório e de gateway, além de credenciais, tokens, certificados e chaves. A Citrix considera expostos inclusive os valores que estavam criptografados.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<p>Para clientes do CEM em nuvem:</p>
+<ol>
+<li><strong>Troque primeiro as credenciais de diretório:</strong> a senha da conta de serviço usada na consulta ao Active Directory (LDAP) e as credenciais do Microsoft Entra ID configuradas no CEM. Se a mesma senha existe em outro sistema, troque lá também.</li>
+<li><strong>Reduza o poder dessa conta:</strong> uma conta de consulta não deveria ser administradora do domínio. Aproveite para rever as permissões.</li>
+<li><strong>Renove tokens e chaves de API:</strong> inclua os tokens da Apple para compra de aplicativos (VPP) e registro de aparelhos (DEP).</li>
+<li><strong>Renove os certificados, com atenção ao da Apple:</strong> o certificado de notificações (APNs) deve ser renovado com o mesmo ID Apple e o mesmo nome de organização. Com outro ID, será preciso registrar os aparelhos de novo.</li>
+<li><strong>Troque senhas distribuídas aos aparelhos:</strong> Wi-Fi e VPN são os casos mais comuns. Planeje a mudança para não desconectar equipes em campo.</li>
+<li><strong>Procure atividade estranha desde 24 de dezembro:</strong> aparelhos ou contas que ninguém reconhece, mudanças de configuração e logins da conta de serviço a partir de endereços incomuns.</li>
+<li><strong>Avise os funcionários:</strong> nomes, e-mails e celulares podem ser usados em golpes. Oriente a desconfiar de mensagens que peçam senha ou novo registro do aparelho.</li>
+<li><strong>Envolva o encarregado de dados e o jurídico:</strong> se o incidente puder causar risco ou dano relevante aos titulares, a LGPD exige comunicação à ANPD e às pessoas afetadas. O prazo geral é de três dias úteis a partir de quando a empresa sabe que dados pessoais foram atingidos.</li>
+</ol>
+<p>Para quem mantém o XenMobile Server, a ordem é instalar o Hotfix, limitar o acesso à interface de administração e revisar os logs em busca de requisições SOAP inesperadas. As assinaturas atualizadas do firewall de aplicação do NetScaler ajudam a bloquear ataques, mas não substituem a correção.</p>
+
+<h2 id="licao">A lição para quem não usa Citrix</h2>
+<p>O mesmo componente antigo já foi explorado em ataques ao Atlassian Confluence Data Center e ao N-able N-central. Vale perguntar aos seus fornecedores se algum produto ainda usa o <strong>Apache Axis 1.x</strong> e procurar por ele em sistemas próprios feitos em Java.</p>
+<p>Também vale fazer uma lista simples: quais serviços em nuvem guardam uma senha ou chave da sua empresa, quem é o responsável por ela e quanto tempo levaria para trocá-la. Em um incidente como este, a resposta depende dessa lista.</p>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>Em <a href="/solucoes/identidade-e-antifraude">identidade e antifraude</a>, a Cronix apoia a revisão de contas de serviço e privilégios. O <a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a> investiga acessos fora do padrão, inclusive o uso de credenciais expostas. E a <a href="/solucoes/gestao-de-vulnerabilidades">gestão de vulnerabilidades</a> ajuda a localizar servidores desatualizados e a priorizar falhas que já estão sendo exploradas.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://community.citrix.com/techzone-blogs/110_security-updates/notice-of-security-incident-citrix-endpoint-management-cloud-service-r1675/" rel="noopener" target="_blank">Citrix: aviso do incidente no Citrix Endpoint Management (28/12/2026)</a></li>
+<li><a href="https://support.citrix.com/external/article/CTX697472" rel="noopener" target="_blank">Citrix: boletim CTX697472, correção do XenMobile Server (28/12/2026)</a></li>
+<li><a href="https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html" rel="noopener" target="_blank">The Hacker News: dados copiados, credenciais a trocar e histórico da falha (29/12/2026)</a></li>
+<li><a href="https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/" rel="noopener" target="_blank">SecurityWeek: invasão por falha conhecida em componente Apache (29/12/2026)</a></li>
+<li><a href="https://cyberscoop.com/citrix-endpoint-management-cloud-breach-cve-2026-90436-apache-axis/" rel="noopener" target="_blank">CyberScoop: Citrix confirma invasão e cópia de dados (29/12/2026)</a></li>
+<li><a href="https://labs.beazley.security/advisories/BSL-A1278" rel="noopener" target="_blank">Beazley Security: recomendações e sinais a verificar</a></li>
+<li><a href="https://www.normasbrasil.com.br/norma/?id=458235" rel="noopener" target="_blank">Resolução CD/ANPD nº 15/2024: comunicação de incidentes de segurança</a></li>
+</ul>
+<div class="call"><b>Quais fornecedores guardam senhas da sua empresa?</b>A Cronix ajuda a mapear a exposição e a definir o que corrigir primeiro. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+`},
+{
   slug: 'glpi-genericobject-cve-2026-52728-explorada-atualizar',
   data: '2026-12-29',
   t: 'GLPI: duas falhas já exploradas entram na lista da CISA, e a primeira correção não basta',

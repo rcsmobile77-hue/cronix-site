@@ -1,27 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.cronixsecurity.com.br/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes/resposta-a-incidentes</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes/pericia-digital-e-fraudes</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes/homologacao-de-fornecedores</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes/grc-lgpd-iso-27001</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes/soc-24x7-mdr</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes/endpoint-xdr-gerenciado</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes/recuperacao-de-ransomware-cryptalic</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes/seguranca-de-email-e-conscientizacao</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes/pentest</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes/gestao-de-vulnerabilidades</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes/paladins-seguranca-de-codigo</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes/iam-pam-iga</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes/firewall-nova-geracao</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes/sase-zero-trust</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes/seguranca-em-nuvem-cnapp</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes/seguranca-de-ia</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/solucoes/identidade-e-antifraude</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/diagnostico</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/privacidade</loc><lastmod>2026-12-29</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://www.cronixsecurity.com.br/blog</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes/resposta-a-incidentes</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes/pericia-digital-e-fraudes</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes/homologacao-de-fornecedores</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes/grc-lgpd-iso-27001</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes/soc-24x7-mdr</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes/endpoint-xdr-gerenciado</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes/recuperacao-de-ransomware-cryptalic</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes/seguranca-de-email-e-conscientizacao</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes/pentest</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes/gestao-de-vulnerabilidades</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes/paladins-seguranca-de-codigo</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes/iam-pam-iga</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes/firewall-nova-geracao</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes/sase-zero-trust</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes/seguranca-em-nuvem-cnapp</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes/seguranca-de-ia</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/solucoes/identidade-e-antifraude</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/diagnostico</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/privacidade</loc><lastmod>2026-12-30</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/blog</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cronixsecurity.com.br/blog/citrix-endpoint-management-invasao-nuvem-trocar-credenciais</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.cronixsecurity.com.br/blog/glpi-genericobject-cve-2026-52728-explorada-atualizar</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.cronixsecurity.com.br/blog/blackboard-fora-do-ar-incidente-seguranca-plano-fornecedor</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.cronixsecurity.com.br/blog/papercut-ng-mf-explorado-correcao-28-dezembro</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
