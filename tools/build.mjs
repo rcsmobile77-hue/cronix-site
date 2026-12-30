@@ -1,6 +1,6 @@
 // Gera /solucoes, /blog e sitemap.xml a partir de tools/solucoes.mjs e tools/artigos.mjs.
 // Uso: node tools/build.mjs   (rodar na raiz do repositório e commitar o resultado)
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { SOL, CATS } from './solucoes.mjs';
 import { ART as GUIAS } from './artigos.mjs';
 import { RADAR } from './radar.mjs';
@@ -53,48 +53,59 @@ ${extra}
 const nav = (cur) => `<nav><div class="w">
 <a class="logo" href="/"><img src="/img/logo-h-dark.png" alt="Cronix Cyber Security" width="194" height="34"></a>
 <button class="mtog" type="button" aria-expanded="false" aria-label="Abrir menu">Menu</button>
-<div class="menu"><a href="/solucoes"${cur === 'sol' ? ' aria-current="page"' : ''}>Soluções</a><a href="/solucoes/pentest">Pentest</a><a href="/solucoes/${PAL.PAL_SLUG}" class="pnew">Paladins</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Cryptalic</a><a href="/blog"${cur === 'blog' ? ' aria-current="page"' : ''}>Blog</a><a href="/diagnostico"${cur === 'diag' ? ' aria-current="page"' : ''} class="hl">Diagnóstico grátis</a><a href="#contato">Contato</a></div>
+<div class="menu"><a href="/solucoes"${cur === 'sol' ? ' aria-current="page"' : ''}>Soluções</a><a href="/solucoes/pentest">Pentest</a><a href="/solucoes/${PAL.PAL_SLUG}" class="pnew">Paladins</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Cryptalic</a><a href="/blog"${cur === 'blog' ? ' aria-current="page"' : ''}>Blog</a><a href="/diagnostico"${cur === 'diag' ? ' aria-current="page"' : ''} class="hl">Diagnóstico grátis</a><a href="/solucoes/resposta-a-incidentes"${cur === 'inc' ? ' aria-current="page"' : ''} class="inc">Sofri um incidente</a></div>
 <a class="btn o" href="#contato">Fale Conosco</a>
 </div></nav>`;
 
-const footer = `<footer><div class="w">
-<div><a href="/"><img class="flogo" src="/img/logo-v-color.png" alt="Cronix Cyber Security" width="560" height="364" loading="lazy"></a></div>
-<div><h4>Soluções</h4>${SOL.slice(0, 6).map((s) => `<a href="/solucoes/${s.slug}">${s.t}</a>`).join('')}</div>
-<div><h4>&nbsp;</h4>${SOL.slice(6).map((s) => `<a href="/solucoes/${s.slug}">${s.t}</a>`).join('')}</div>
-<div><h4><a href="/blog" style="color:inherit;font:inherit;margin:0">Blog</a></h4>${ART.slice(0, 4).map((a) => `<a href="/blog/${a.slug}">${a.card}</a>`).join('')}<a href="/blog"><b>Todos os artigos do blog</b></a><a href="/diagnostico">Diagnóstico grátis</a></div>
-<div><h4>Escritórios</h4><p><b>Américas · EUA</b><br>66 W Flagler St, 9th Floor, Suite 900, Miami, FL 33130</p><p><b>Europa · Portugal</b><br>Avenida da Liberdade 706, 1 Esq., Braga</p></div>
+// Páginas em que os números do SOC (24/7, <15min) fazem sentido.
+const COM_SOC = new Set(['soc-24x7-mdr', 'endpoint-xdr-gerenciado', 'firewall-nova-geracao', 'sase-zero-trust', 'seguranca-em-nuvem-cnapp', 'recuperacao-de-ransomware-cryptalic']);
+const necs = (base) => `<div class="necs">${Object.entries(CATS).map(([c, x]) => `<a href="${base}#${x.id}"><strong>${c}</strong><span>${x.c}</span></a>`).join('')}</div>`;
+
+const rodape = `<footer><div class="w">
+${Object.entries(CATS).map(([c, x]) => `<div><h4><a href="/solucoes#${x.id}">${c}</a></h4>${SOL.filter((s) => s.cat === c).slice(0, 3).map((s) => `<a href="/solucoes/${s.slug}">${s.t}</a>`).join('')}<a href="/solucoes#${x.id}"><b>Ver todas</b></a></div>`).join('\n')}
+<div class="l2"><a href="/"><img class="flogo" src="/img/logo-v-color.png" alt="Cronix Cyber Security" width="560" height="364" loading="lazy"></a></div>
+<div class="l2"><h4>Conteúdo</h4><a href="/blog">Blog · Radar de Ameaças</a><a href="/diagnostico">Diagnóstico grátis</a><a href="/privacidade">Política de privacidade</a></div>
+<div class="l2 dup"><h4>Artigos recentes</h4>${ART.slice(0, 3).map((a) => `<a href="/blog/${a.slug}">${a.card}</a>`).join('')}</div>
+<div class="l2"><h4>Escritórios</h4><p><b>Américas · EUA</b><br>66 W Flagler St, 9th Floor, Suite 900, Miami, FL 33130</p><p><b>Europa · Portugal</b><br>Avenida da Liberdade 706, 1 Esq., Braga</p></div>
 <div class="bt"><span>© 2026 Cronix Security. Todos os direitos reservados.</span><span>Monitoramento e resposta 24×7 · Managed Security Services</span></div>
-</div></footer>
+</div></footer>`;
+const footer = `${rodape}
 <script src="/js/site.js" defer></script>
 </body>
 </html>
 `;
 
-const form = (interesse, titulo = 'Conte o seu desafio. Um especialista comercial responde em até 24h.') => `<section class="ct" id="contato"><div class="w"><div class="cols">
-<div class="rv"><span class="tag">Fale Conosco</span><h2 style="margin-top:16px">${titulo}</h2>
-<p class="lead">Preencha o formulário e o nosso time comercial entra em contato para entender o seu ambiente e montar uma proposta sob medida. Sem compromisso.</p>
-<ul><li>Diagnóstico gratuito da sua maturidade em segurança</li><li>Proposta personalizada para o seu ambiente</li><li>Demonstração das soluções, do Paladins e do Cryptalic</li><li>Plano de ação com ganhos rápidos</li></ul></div>
-<form id="f" class="rv" novalidate>
+const campos = (interesse, grupo) => `<form id="f" class="rv" novalidate>
 <h3 style="font-size:24px">Fale Conosco</h3>
-<div class="two"><label>Nome completo*<input id="fn" required autocomplete="name"></label><label>E-mail corporativo*<input id="fe" type="email" required autocomplete="email"></label></div>
-<div class="two"><label>Telefone ou WhatsApp*<input id="ft" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000"></label><label>Empresa*<input id="fc" required autocomplete="organization"></label></div>
-<div class="two"><label>Cargo<input id="fr" autocomplete="organization-title"></label><label>Nº de colaboradores<select id="fs"><option value="">Selecione</option><option>Até 50</option><option>51 a 200</option><option>201 a 1.000</option><option>1.001 a 5.000</option><option>Mais de 5.000</option></select></label></div>
-<label>Soluções de interesse<select id="fi"><option value="">Selecione</option>${SOL.map((s) => `<option${s.t === interesse ? ' selected' : ''}>${s.t}</option>`).join('')}</select></label>
-<label>Como prefere o contato?<select id="fp"><option>Ligação</option><option>WhatsApp</option><option>E-mail</option><option>Reunião online</option></select></label>
-<label>Mensagem<textarea id="fm" placeholder="Conte um pouco sobre o seu ambiente ou necessidade"></textarea></label>
-<label class="ck"><input type="checkbox" id="fl" required> Autorizo a Cronix Security a entrar em contato e tratar meus dados conforme a LGPD.*</label>
+<label>Você é<select id="fq"><option>Empresa</option><option>Advogado ou escritório jurídico</option><option>Corretora ou seguradora</option><option>Pessoa física</option></select></label>
+<div class="two"><label>Nome completo*<input id="fn" required autocomplete="name"></label><label>E-mail*<input id="fe" type="email" required autocomplete="email"></label></div>
+<div class="two"><label>Telefone ou WhatsApp*<input id="ft" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000"></label><label><span id="fcl">Empresa*</span><input id="fc" required autocomplete="organization"></label></div>
+<div class="two" id="femp"><label>Cargo<input id="fr" autocomplete="organization-title"></label><label>Nº de colaboradores<select id="fs"><option value="">Selecione</option><option>Até 50</option><option>51 a 200</option><option>201 a 1.000</option><option>1.001 a 5.000</option><option>Mais de 5.000</option></select></label></div>
+<label>O que você precisa resolver?<select id="fg"><option value="">Selecione</option>${Object.keys(CATS).map((c) => `<option${c === grupo ? ' selected' : ''}>${c}</option>`).join('')}<option>Ainda não sei</option></select></label>
+<input type="hidden" id="fi" value="${esc(interesse)}">
+<div class="two"><label>É urgente?<select id="fu"><option>Não, quero planejar</option><option>Sim, nos próximos dias</option><option>Sim, está acontecendo agora</option></select></label>
+<label>Como prefere o contato?<select id="fp"><option>Ligação</option><option>WhatsApp</option><option>E-mail</option><option>Reunião online</option></select></label></div>
+<label>Mensagem<textarea id="fm" placeholder="Conte um pouco sobre o seu caso ou ambiente"></textarea></label>
+<p class="fav">Não envie provas, senhas nem dados sigilosos por aqui. Combinamos um canal seguro depois.</p>
+<label class="ck"><input type="checkbox" id="fl" required> <span>Autorizo a Cronix Security a entrar em contato e tratar meus dados conforme a <a href="/privacidade">política de privacidade</a>.*</span></label>
 <input id="fw" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <p id="err" role="alert"></p>
 <button class="btn o" type="submit">Quero ser contatado</button>
 <div id="ok" role="status"></div>
-</form>
+</form>`;
+
+const form = (interesse, titulo = 'Conte o seu desafio. Um especialista comercial responde em até 24h.', grupo = '') => `<section class="ct" id="contato"><div class="w"><div class="cols">
+<div class="rv"><span class="tag">Fale Conosco</span><h2 style="margin-top:16px">${titulo}</h2>
+<p class="lead">Preencha o formulário e o nosso time comercial entra em contato para entender o seu ambiente e montar uma proposta sob medida. Sem compromisso.</p>
+<ul><li>Diagnóstico gratuito da sua maturidade em segurança</li><li>Proposta personalizada para o seu ambiente</li><li>Demonstração das soluções, do Paladins e do Cryptalic</li><li>Plano de ação com ganhos rápidos</li></ul></div>
+${campos(interesse, grupo)}
 </div></div></section>`;
 
-const vlogo = (v) => (V[v] ? `<div><img src="/vend/${V[v]}.svg" alt="${VN[v] || v}" loading="lazy"><span>${VN[v] || v}</span></div>` : `<div><span class="own">Time Cronix</span><span>Especialistas certificados (OSCP, CEH, CISSP)</span></div>`);
+const vlogo = (v) => (v === 'Segura' ? '<div><span class="own">Segura</span><span>Acessos privilegiados (PAM)</span></div>' : V[v] ? `<div><img src="/vend/${V[v]}.svg" alt="${VN[v] || v}" loading="lazy"><span>${VN[v] || v}</span></div>` : `<div><span class="own">Time Cronix</span><span>Especialistas certificados (OSCP, CEH, CISSP)</span></div>`);
 const artBy = Object.fromEntries(ART.map((a) => [a.slug, a]));
 const solBy = Object.fromEntries(SOL.map((s) => [s.slug, s]));
 const artCard = (a) => `<a class="post" href="/blog/${a.slug}"><div class="cv ${a.cor}"><b>${a.card}</b></div><div class="bd"><small><b>${a.tema}</b> · ${a.data.split('-').reverse().join('/')} · ${a.min} min</small><strong>${a.t}</strong><span>${a.resumo}</span><em>Ler artigo →</em></div></a>`;
-const solCard = (s) => `<a class="lk" href="/solucoes/${s.slug}"><small>${s.cat}</small><strong>${s.t}</strong><span>${strip(s.lead).split('. ')[0]}.</span><div class="vs">${s.vend.map((v) => `<i>${VN[v] || v}</i>`).join('')}</div><em>Ver solução →</em></a>`;
+const solCard = (s) => `<a class="lk" href="/solucoes/${s.slug}">${s.novo ? '<i class="nv">Novo</i>' : ''}<small>${s.cat}</small><strong>${s.t}</strong><span>${strip(s.lead).split('. ')[0]}.</span><div class="vs">${s.vend.map((v) => `<i>${VN[v] || v}</i>`).join('')}</div><em>Ver solução →</em></a>`;
 
 const out = (p, html) => { mkdirSync(p.split('/').slice(0, -1).join('/') || '.', { recursive: true }); writeFileSync(p, html); };
 
@@ -108,29 +119,34 @@ for (const s of SOL) {
     ld(crumbLD(items)),
     ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }),
   ].join('\n');
-  const html = head({ title: `${s.seo} | Cronix Security`, desc: s.desc, path, extra }) + nav('sol') + `
+  const html = head({ title: `${s.seo} | Cronix Security`, desc: s.desc, path, extra }) + nav(s.slug === 'resposta-a-incidentes' ? 'inc' : 'sol') + `
 <main>
 <header class="ph"><div class="w">
 <div>
 ${crumb(items)}
-<span class="tag">${pal ? 'Novo · ' : ''}${s.cat}</span>
+<span class="tag">${pal || s.novo ? 'Novo · ' : ''}${s.cat}</span>
 <h1>${s.h1}</h1>
 <p class="lead">${s.lead}</p>
-<div class="cta"><a class="btn o" href="#contato">Falar com um especialista</a><a class="btn g" href="${s.cta2 ? s.cta2[0] : '#como-funciona'}">${s.cta2 ? s.cta2[1] : 'Como funciona'}</a></div>
+<div class="cta"><a class="btn o" href="#contato">${s.cta1 || 'Falar com um especialista'}</a><a class="btn g" href="${s.cta2 ? s.cta2[0] : '#como-funciona'}">${s.cta2 ? s.cta2[1] : 'Como funciona'}</a></div>
 </div>
-${pal ? `<aside class="palside">${PAL.ciclo()}${PAL.mini}</aside>` : `<aside class="box"><h2>O que está incluído</h2><ul class="chk">${s.box.map((b) => `<li>${b}</li>`).join('')}</ul>
-<div class="mini"><div><b>24/7</b><span>SOC ativo</span></div><div><b>&lt;15min</b><span>Resposta a críticos</span></div><div><b>200+</b><span>Clientes</span></div></div></aside>`}
+${pal ? `<aside class="palside">${PAL.ciclo()}${PAL.mini}</aside>` : `<aside class="box"><h2>${s.entrada ? s.entrada.t : 'O que está incluído'}</h2><ul class="chk">${(s.entrada ? s.entrada.itens : s.box).map((b) => `<li>${b}</li>`).join('')}</ul>
+${COM_SOC.has(s.slug) ? `<div class="mini"><div><b>24/7</b><span>SOC ativo</span></div><div><b>&lt;15min</b><span>Resposta a críticos</span></div><div><b>200+</b><span>Clientes</span></div></div>` : ''}</aside>`}
 </div></header>
 
-<section class="alt"><div class="w">
+<section class="${s.servs ? '' : 'alt'}"><div class="w">
 <div class="rv"><span class="tag">O desafio</span><h2 style="margin-top:16px">Por que isso importa agora</h2></div>
 <div class="pains rv">${s.dores.map(([a, b]) => `<div><h3>${a}</h3><p>${b}</p></div>`).join('')}</div>
 </div></section>
 ${pal ? PAL.resumo : ''}
+${s.servs ? `<section class="alt" id="servicos"><div class="w">
+<div class="rv"><span class="tag">Serviços</span><h2 style="margin-top:16px">${s.servsT}</h2></div>
+<div class="duo rv">${s.servs.map(([n, h, q, li, como, id]) => `<div id="${id}"><small>${n}</small><h3>${h}</h3><p>${q}</p><ul class="chk">${li.map((x) => `<li>${x}</li>`).join('')}</ul><p class="como"><b>Como contratar:</b> ${como.charAt(0).toLowerCase() + como.slice(1)}</p></div>`).join('')}</div>
+</div></section>` : ''}
 
 <section><div class="w">
 <div class="rv"><span class="tag">A solução Cronix</span><h2 style="margin-top:16px">${s.solT || `${s.t}, do jeito Cronix`}</h2><p class="lead">${s.solLead ? s.solLead : s.vend[0] === 'Time Cronix' ? 'Executado pelo time de especialistas da Cronix, com gerente de conta dedicado e acompanhamento até o fim.' : 'Tecnologia dos líderes de mercado operada por especialistas, com gerente de conta dedicado e relatório executivo todo mês.'}</p></div>
 <div class="feat rv">${s.inclui.map(([a, b]) => `<div><b>${a}</b><p>${b}</p></div>`).join('')}</div>
+${s.contratar ? `<p class="como solo"><b>Como contratar:</b> ${s.contratar.charAt(0).toLowerCase() + s.contratar.slice(1)}.</p>` : ''}
 </div></section>
 ${pal ? PAL.grafo : ''}
 
@@ -149,11 +165,11 @@ ${pal ? PAL.tecnico : ''}
 <section class="alt"><div class="w">
 <div class="rv"><span class="tag">Continue lendo</span><h2 style="margin-top:16px">Do Radar de Ameaças</h2></div>
 <div class="posts rv">${s.rel.map((r) => artCard(artBy[r])).join('')}</div>
-<div class="rv" style="margin-top:48px"><h3>Outras soluções de ${s.cat.toLowerCase()} e relacionadas</h3>
+<div class="rv" style="margin-top:48px"><h3>Veja também</h3>
 <div class="links">${SOL.filter((x) => x !== s && (x.cat === s.cat || s.rel.some((r) => artBy[r].sol.includes(x.slug)))).slice(0, 3).map(solCard).join('')}</div></div>
 </div></section>
 </main>
-${form(s.t)}
+${form(s.t, s.novo && s.slug === 'resposta-a-incidentes' ? 'Conte o que está acontecendo.' : undefined, s.cat)}
 ` + footer;
   out(`solucoes/${s.slug}.html`, html);
 }
@@ -164,18 +180,19 @@ ${form(s.t)}
   const PAL_BANNER = `<a class="palban rv" href="/solucoes/${ps.slug}"><img src="/vend/paladins.svg" alt="" width="88" height="97"><div><span class="tag">Novo no portfólio · Segurança de código</span><strong>Paladins: correções de segurança chegam como pull request, validadas e prontas para revisar.</strong><span>Verificação contínua dos repositórios, correção automática, revisão de código por IA e pentest autorizado com grafo de ataque.</span></div><em>Conhecer o Paladins →</em></a>`;
   const path = '/solucoes';
   const items = [['Início', '/'], ['Soluções', path]];
-  const desc = 'Soluções de cibersegurança gerenciada da Cronix Security: SOC 24/7 e MDR, pentest, segurança em nuvem, Zero Trust, identidade, recuperação de ransomware, e-mail e LGPD/ISO 27001.';
+  const desc = 'Soluções e serviços de cibersegurança da Cronix Security: SOC 24/7, resposta a incidentes, perícia digital, homologação de fornecedores, pentest, IAM/PAM, nuvem, LGPD e ISO 27001.';
   const extra = [ld(crumbLD(items)), ld({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: SOL.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/solucoes/${s.slug}`, name: s.t })) })].join('\n');
   const html = head({ title: 'Soluções de cibersegurança gerenciada | Cronix Security', desc, path, extra }) + nav('sol') + `
 <main>
 <header class="ph"><div class="w" style="grid-template-columns:1fr">
-<div>${crumb(items)}<span class="tag">Soluções por categoria</span><h1>Uma defesa inteira, <em>organizada por camada.</em></h1>
-<p class="lead">Operamos as melhores tecnologias do mercado e escolhemos a certa para o seu ambiente. Escolha a solução para ver como funciona, o que está incluído e as perguntas mais comuns.</p>
+<div>${crumb(items)}<span class="tag">Soluções e serviços</span><h1>O que você precisa <em>resolver?</em></h1>
+<p class="lead">Escolha a sua situação. Mostramos os serviços e as tecnologias que resolvem, como funcionam e como contratar.</p>
+${necs('')}
 <div class="cta"><a class="btn o" href="/diagnostico">Diagnóstico gratuito</a><a class="btn g" href="/blog">Radar de Ameaças</a></div></div>
 </div></header>
 <section style="padding-top:0"><div class="w">
 ${PAL_BANNER}
-${Object.keys(CATS).map((c) => `<div class="cgroup rv"><h2>${c}</h2><p>${CATS[c]}</p><div class="links">${SOL.filter((s) => s.cat === c).map(solCard).join('')}</div></div>`).join('\n')}
+${Object.keys(CATS).map((c) => `<div class="cgroup rv" id="${CATS[c].id}"><h2>${c}</h2><p>${CATS[c].d}</p><div class="links">${SOL.filter((s) => s.cat === c).map(solCard).join('')}</div></div>`).join('\n')}
 </div></section>
 </main>
 ${form('', 'Não sabe por onde começar? Fazemos um diagnóstico gratuito.')}
@@ -215,7 +232,7 @@ for (const a of ART) {
 <div class="rv" style="margin-top:56px"><h3>Mais do Radar de Ameaças</h3><div class="posts">${ART.filter((x) => x !== a).slice(0, 3).map(artCard).join('')}</div></div>
 </div></section>
 </main>
-${form(solBy[a.sol[0]].t)}
+${form(solBy[a.sol[0]].t, undefined, solBy[a.sol[0]].cat)}
 ` + footer;
   out(`blog/${a.slug}.html`, html);
 }
@@ -332,8 +349,66 @@ ${form('', 'Prefere conversar direto com um especialista?')}
   out('diagnostico.html', html);
 }
 
+/* política de privacidade */
+{
+  const path = '/privacidade';
+  const items = [['Início', '/'], ['Política de privacidade', path]];
+  const desc = 'Como a Cronix Security coleta, usa, compartilha e protege os dados pessoais recebidos pelo site, e como exercer os seus direitos previstos na LGPD.';
+  const html = head({ title: 'Política de privacidade | Cronix Security', desc, path, extra: ld(crumbLD(items)) }) + nav('') + `
+<main>
+<header class="ph" style="padding-bottom:32px"><div class="w" style="grid-template-columns:minmax(0,860px)"><div>${crumb(items)}<h1 style="font-size:clamp(34px,4.6vw,54px)">Política de privacidade</h1>
+<p class="lead">O que fazemos com os dados que você nos envia por este site, e como falar conosco sobre eles.</p><div class="meta"><span>Atualizada em ${dataBR('2026-12-29')}</span></div></div></div></header>
+<section style="padding-top:16px"><div class="w"><article class="prose" style="max-width:760px">
+<h2>Quem é o responsável</h2>
+<p>O controlador dos dados é a CRONIX DIGITAL SOLUTIONS LTDA (Cronix Security), CNPJ 59.412.709/0001-47, com sede na Rua Hilda Del Nero Bisquolo, 102, Salas 1304, 1306 e 1310, Jardim Florida, Jundiaí, SP, CEP 13208-703. O canal para assuntos de privacidade é <a href="mailto:comercial@cronixsecurity.com.br">comercial@cronixsecurity.com.br</a>.</p>
+<h2>Quais dados recebemos</h2>
+<ul>
+<li><strong>Formulário Fale Conosco:</strong> nome, e-mail, telefone, perfil, empresa, cargo, número de colaboradores, assunto, urgência, forma de contato e a mensagem que você escrever.</li>
+<li><strong>Diagnóstico de exposição:</strong> o domínio consultado e, se você pedir o relatório completo, os seus dados de contato.</li>
+<li><strong>Navegação:</strong> estatísticas de acesso às páginas, a página de origem e os registros técnicos da hospedagem.</li>
+</ul>
+<p>Não envie provas, senhas, documentos ou dados sensíveis pelo formulário. Quando o caso exigir esse material, combinamos um canal seguro.</p>
+<h2>Para que usamos</h2>
+<ul>
+<li>Responder ao seu contato, entender a sua necessidade e enviar propostas, com base no seu consentimento e em procedimentos anteriores a um contrato.</li>
+<li>Gerar e entregar o relatório do diagnóstico que você pediu.</li>
+<li>Medir o uso do site e protegê-lo contra abuso, com base no nosso legítimo interesse.</li>
+</ul>
+<p>Não vendemos os seus dados.</p>
+<h2>Com quem compartilhamos</h2>
+<p>Usamos fornecedores que tratam dados em nosso nome: a Vercel, para hospedagem e estatísticas do site; o Pipedrive, para a gestão dos contatos comerciais; e a Resend, para o envio de e-mails. No diagnóstico, consultamos serviços públicos de DNS e a base do Have I Been Pwned a partir do domínio informado. Parte desses fornecedores pode tratar dados fora do Brasil. Também podemos compartilhar dados quando a lei ou uma ordem de autoridade exigir.</p>
+<h2>Por quanto tempo guardamos</h2>
+<p>Mantemos os dados enquanto forem necessários para o atendimento, a relação comercial e o cumprimento de obrigações legais. Depois disso, são eliminados ou anonimizados. Você pode pedir a eliminação antes, nos casos previstos em lei.</p>
+<h2>Os seus direitos</h2>
+<p>Você pode pedir a confirmação do tratamento, o acesso, a correção, a portabilidade, a anonimização ou a eliminação dos seus dados, saber com quem foram compartilhados, retirar o consentimento e se opor a um tratamento. Escreva para o canal acima. Podemos pedir informações para confirmar a sua identidade. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+<h2>Segurança e mudanças</h2>
+<p>Usamos conexão criptografada e restringimos o acesso aos dados a quem precisa deles para o atendimento. Se esta política mudar, publicamos a nova versão nesta página, com a data de atualização.</p>
+</article></div></section>
+</main>
+` + footer;
+  out('privacidade.html', html);
+}
+
+/* trechos compartilhados com a home: tudo entre <!--x--> e <!--/x--> no index.html é gerado aqui */
+{
+  const cards = SOL.map((s) => ({ c: s.cat, t: s.t, u: s.slug, ...(s.novo ? { n: 1, d: `${strip(s.lead).split('. ')[0]}.`, b: s.servs ? s.servs.flatMap((x) => x[3].slice(0, 2)) : s.inclui.slice(0, 4).map((x) => x[0]), v: s.vend } : {}) }));
+  const partes = {
+    necs: necs('/solucoes'),
+    form: campos('', ''),
+    rodape,
+    cards: `<script>window.CX=${JSON.stringify({ g: Object.keys(CATS), s: cards }).replace(/</g, '\\u003c')}</script>`,
+  };
+  let h = readFileSync('index.html', 'utf8');
+  for (const [k, v] of Object.entries(partes)) {
+    const re = new RegExp(`<!--${k}-->[\\s\\S]*?<!--/${k}-->`);
+    if (!re.test(h)) throw new Error(`index.html sem o marcador ${k}`);
+    h = h.replace(re, () => `<!--${k}-->${v}<!--/${k}-->`);
+  }
+  writeFileSync('index.html', h);
+}
+
 /* sitemap */
-const urls = [['/', '1.0', 'weekly'], ['/solucoes', '0.9', 'monthly'], ...SOL.map((s) => [`/solucoes/${s.slug}`, '0.8', 'monthly']), ['/diagnostico', '0.9', 'monthly'], ['/blog', '0.8', 'weekly'], ...ART.map((a) => [`/blog/${a.slug}`, '0.7', 'monthly', a.mod || a.data])];
+const urls = [['/', '1.0', 'weekly'], ['/solucoes', '0.9', 'monthly'], ...SOL.map((s) => [`/solucoes/${s.slug}`, '0.8', 'monthly']), ['/diagnostico', '0.9', 'monthly'], ['/privacidade', '0.3', 'yearly'], ['/blog', '0.8', 'weekly'], ...ART.map((a) => [`/blog/${a.slug}`, '0.7', 'monthly', a.mod || a.data])];
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, p, f, lm = HOJE]) => `  <url><loc>${SITE}${u === '/' ? '/' : u}</loc><lastmod>${lm}</lastmod><changefreq>${f}</changefreq><priority>${p}</priority></url>`).join('\n')}
