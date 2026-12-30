@@ -183,15 +183,22 @@ form.dgbf input{flex:1;min-width:0;border:0;background:transparent;color:#fff;fo
 
 /* radar fabricantes */
 .rd{background:var(--bg2)}
-.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:40px}
-.nw{border:1px solid var(--ln);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
-.nw .v{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.nw .v img{height:26px;width:auto;max-width:70%}
-.nw .v span{font-size:13px;color:var(--mut);white-space:nowrap}
-.nw .p{font-size:13px;font-weight:800;color:var(--pul)}
-.nw h4{margin:0;font:800 17px/1.3 var(--d);color:var(--or)}
-.nw p{font-size:14.5px;color:var(--mut)}
-.nw a{margin-top:auto;font-size:14px;font-weight:800;color:#fff;text-underline-offset:4px}
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.nw{position:relative;border:1px solid var(--ln);border-radius:22px;padding:26px;display:flex;flex-direction:column;background:var(--bg);transition:border-color .2s,transform .2s}
+.nw:hover{border-color:rgba(255,115,30,.5);transform:translateY(-3px)}
+.nw .v{display:flex;justify-content:space-between;align-items:center;gap:16px;height:44px;margin-bottom:22px}
+.nw .v img{display:block;width:var(--lw);height:auto;flex:none}
+.nw .v span{font-size:13px;font-weight:500;line-height:1;color:var(--mut);white-space:nowrap;border:1px solid var(--ln);border-radius:999px;padding:7px 11px}
+.nw .p{font-size:14px;font-weight:800;line-height:1.35;color:var(--pul)}
+.nw h3{margin:6px 0 10px;font-size:20px;line-height:1.25;text-wrap:balance}
+.nw p{font-size:15.5px;line-height:1.55;color:var(--mut);margin-bottom:22px}
+.nw a{margin-top:auto;padding-top:16px;border-top:1px solid var(--ln);font-size:14.5px;font-weight:800;color:#fff;text-decoration:none;display:flex;justify-content:space-between}
+.nw a::after{content:"↗";color:var(--or)}
+.nw a::before{content:"";position:absolute;inset:0;border-radius:22px;order:1}
+.nw:hover a{color:#FFB26B}
+.nwt{display:none;margin-top:18px}
+@media(max-width:1000px){.news{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.news{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:32px}.nw{padding:22px}.nw .v{margin-bottom:16px}.news:not(.all) .nw:nth-child(n+5){display:none}.nwt{display:inline-flex;width:100%;justify-content:center}.news.all+.nwt{display:none}}
 .note{margin-top:18px;font-size:13px;color:#8E83A3}
 
 /* por que */
@@ -448,9 +455,10 @@ label.ck a{color:#FFB26B}
 </div></div></section>
 
 <section class="rd" id="radar"><div class="w">
-<div class="rv"><span class="tag">Radar dos fabricantes · 2026</span><h2 style="margin-top:16px">O que há de novo em cada tecnologia que operamos.</h2>
+<div class="rv"><span class="tag">Radar dos fabricantes · 2026</span><h2 style="margin-top:16px;text-wrap:balance">O que há de novo em cada tecnologia que operamos.</h2>
 <p class="lead">Trabalhamos com os líderes globais e acompanhamos cada lançamento. Este é o resumo do ano, com o link para o anúncio oficial.</p></div>
 <div class="news" id="news"></div>
+<button type="button" class="btn g nwt" id="nwt">Ver todos os fabricantes</button>
 <p class="note">Resumo feito a partir dos anúncios oficiais de cada fabricante em 2026.</p>
 </div></section>
 
@@ -572,7 +580,12 @@ const N=[
 {v:'VU',d:'2026',p:'Identidade digital',h:'Autenticação contínua contra fraude e deepfake',t:'Online Persona: autenticação contextual por biometria, localização e comportamento, em módulos que se integram aos sistemas existentes.',u:'https://startupi.com.br/vu-security-aposta-identidade-digital/'},
 {v:'Cryptalic',d:'2026',p:'Keyless Recovery',h:'Defesa contra ransomware para a era da IA',t:'Detecção sem agente e recuperação dos dados sem a chave do atacante, com criptografia pós-quântica.',u:'https://www.cryptalic.com/'}
 ];
-document.getElementById('news').innerHTML=N.map(n=>`<article class="pnew"><div class="v"><img src="vend/${L[n.v]}.svg" alt="${n.v}"><span>${n.d}</span></div><span class="p">${n.p}</span><h4>${n.h}</h4><p>${n.t}</p><a href="${n.u}">Ver anúncio ↗</a></article>`).join('');
+// Mais recentes primeiro; itens só com o ano ficam no fim. LW: largura de cada logo para todos terem o mesmo peso visual.
+const M=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],mes=n=>M.indexOf(n.d.slice(0,3));
+const LW={'SentinelOne':156,'TrendAI':148,'Check Point':152,'Palo Alto Networks':150,'Zscaler':140,'Orca Security':104,'Cryptalic':150,'Vicarius':118,'VU':92,'Proofpoint':142,'Beephish':132,'Netwrix':122};
+const nws=document.getElementById('news');
+nws.innerHTML=N.sort((a,b)=>mes(b)-mes(a)).map(n=>`<article class="nw"><div class="v"><img src="vend/${L[n.v]}.svg" alt="${n.v}" style="--lw:${LW[n.v]}px"><span>${n.d}</span></div><span class="p">${n.p}</span><h3>${n.h}</h3><p>${n.t}</p><a href="${n.u}" target="_blank" rel="noopener" aria-label="Ver anúncio: ${n.h} (${n.v})">Ver anúncio</a></article>`).join('');
+document.getElementById('nwt').addEventListener('click',()=>{nws.classList.add('all');nws.children[4].querySelector('a').focus({preventScroll:true})});
 
 document.getElementById('diff').innerHTML=[['Threat hunting proativo','Não esperamos o alerta: caçamos indicadores de comprometimento antes do dano.'],['Resposta em minutos','Menos de 15 minutos, em média, para incidentes críticos.'],['Inteligência de ameaças','Feeds globais integrados ao SOC para antecipar campanhas contra o seu setor.'],['Parceria estratégica','Gerente de conta dedicado e métricas claras de evolução da maturidade.'],['Multivendor de verdade','Operamos as melhores tecnologias do mercado e escolhemos a certa para você.'],['Presença global','Sedes nas Américas e na Europa, atendimento em português.']].map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('');
 document.getElementById('onb').innerHTML=[['Semana 1','Diagnóstico','Avaliação gratuita da maturidade e da superfície de ataque.'],['Semana 2','Plano','Roadmap priorizado por risco, com ganhos rápidos.'],['Semanas 3 a 6','Implantação','Integração das tecnologias e dos playbooks ao SOC.'],['Contínuo','Operação 24/7','Monitoramento, resposta e relatórios mensais.']].map(([a,b,c])=>`<div class="rv"><b>${a}</b><h3>${b}</h3><p>${c}</p></div>`).join('');
