@@ -1,19 +1,18 @@
+import { SERV } from './servicos.mjs';
+
 // Conteúdo das páginas de soluções. "t" deve bater com o nome usado no formulário da home.
+// Os 5 grupos seguem o problema do cliente. "id" é a âncora em /solucoes#id e no menu do formulário.
 export const CATS = {
-  'Detecção e resposta': 'Monitoramento contínuo e resposta rápida a ameaças, com analistas humanos e automação.',
-  'Ofensiva e exposição': 'Encontrar as brechas antes dos atacantes, com testes manuais e gestão contínua de vulnerabilidades.',
-  'Segurança de código': 'Código e aplicações protegidos do repositório à produção, com correções prontas para revisar e pentest com grafo de ataque.',
-  'Rede e Zero Trust': 'Perímetro, filiais e usuários remotos conectados com segurança e sem confiança implícita.',
-  'Cloud e IA': 'Proteção de AWS, Azure, GCP e OCI e controle do uso de IA generativa e de agentes.',
-  'Identidade': 'Credenciais e acessos protegidos com autenticação forte e contínua.',
-  'Ransomware e resiliência': 'Detectar o ransomware cedo e recuperar os dados sem pagar resgate.',
-  'Fator humano': 'Bloquear o golpe na caixa de entrada e preparar as pessoas para reconhecê-lo.',
-  'Governança e compliance': 'LGPD, ISO 27001 e gestão de riscos com evidências prontas para auditoria.',
+  'Sofri um ataque ou uma fraude': { id: 'ataque-ou-fraude', d: 'Conter o ataque, entender o que aconteceu e preservar as provas.', c: 'Conter, investigar e preservar as provas.' },
+  'Preciso provar que sou seguro': { id: 'provar-seguranca', d: 'Homologação de grandes clientes, LGPD, ISO 27001 e evidências prontas para auditoria.', c: 'Clientes, auditorias e LGPD.' },
+  'Minha operação não pode parar': { id: 'operacao', d: 'Monitoramento contínuo, proteção de máquinas e e-mail e recuperação quando algo dá errado.', c: 'Vigiar, proteger e recuperar.' },
+  'Quero achar as falhas antes': { id: 'achar-falhas', d: 'Encontrar e corrigir as brechas em sistemas, redes e código antes dos atacantes.', c: 'Testar sistemas, redes e código.' },
+  'Controlar acessos, rede e nuvem': { id: 'acessos-rede-nuvem', d: 'A pessoa certa, no acesso certo, no escritório, em casa, na nuvem e no uso de IA.', c: 'A pessoa certa, no acesso certo.' },
 };
 
-export const SOL = [
+const BASE = [
 {
-  slug: 'soc-24x7-mdr', cat: 'Detecção e resposta', t: 'SOC 24/7 e MDR',
+  slug: 'soc-24x7-mdr', cat: 'Minha operação não pode parar', t: 'SOC 24/7 e MDR',
   seo: 'SOC 24/7 e MDR gerenciado | Monitoramento e resposta a incidentes',
   desc: 'SOC 24/7 e MDR da Cronix Security: monitoramento, threat hunting e resposta a incidentes em menos de 15 minutos, com SIEM, XDR e analistas especialistas.',
   h1: 'SOC 24/7 e MDR: <em>sua empresa vigiada a noite toda.</em>',
@@ -43,7 +42,7 @@ export const SOL = [
   rel: ['o-que-e-soc-mdr', 'ransomware-o-que-fazer-nas-primeiras-horas'],
 },
 {
-  slug: 'endpoint-xdr-gerenciado', cat: 'Detecção e resposta', t: 'Endpoint e XDR gerenciado',
+  slug: 'endpoint-xdr-gerenciado', cat: 'Minha operação não pode parar', t: 'Endpoint e XDR gerenciado',
   seo: 'EDR e XDR gerenciado | Proteção de endpoints contra ransomware',
   desc: 'EDR e XDR gerenciado pela Cronix Security: proteção de estações, servidores e workloads com IA, rollback de ransomware e operação pelo nosso SOC 24/7.',
   h1: 'Endpoint e XDR gerenciado: <em>cada máquina vira um sensor.</em>',
@@ -73,7 +72,7 @@ export const SOL = [
   rel: ['ransomware-o-que-fazer-nas-primeiras-horas', 'o-que-e-soc-mdr'],
 },
 {
-  slug: 'pentest', cat: 'Ofensiva e exposição', t: 'Pentest e Red Team',
+  slug: 'pentest', cat: 'Quero achar as falhas antes', t: 'Pentest e Red Team',
   seo: 'Pentest (teste de intrusão) e Red Team | Web, API, rede, cloud e mobile',
   desc: 'Pentest manual com especialistas certificados (OSCP, CEH): web, API, mobile, rede, cloud, Wi-Fi, IA e engenharia social. Relatório executivo e técnico com reteste gratuito.',
   h1: 'Pentest e Red Team: <em>invadimos você antes que alguém invada.</em>',
@@ -104,7 +103,7 @@ export const SOL = [
   rel: ['o-que-e-pentest', 'iso-27001-2022-passo-a-passo'],
 },
 {
-  slug: 'gestao-de-vulnerabilidades', cat: 'Ofensiva e exposição', t: 'Gestão de vulnerabilidades',
+  slug: 'gestao-de-vulnerabilidades', cat: 'Quero achar as falhas antes', t: 'Gestão de vulnerabilidades',
   seo: 'Gestão de vulnerabilidades e patch management gerenciado',
   desc: 'Gestão de vulnerabilidades contínua: inventário de ativos, priorização por exploração real e correção automatizada de patches, operada pela Cronix Security.',
   h1: 'Gestão de vulnerabilidades: <em>menos planilha, mais correção.</em>',
@@ -133,7 +132,7 @@ export const SOL = [
   rel: ['o-que-e-pentest', 'ransomware-o-que-fazer-nas-primeiras-horas'],
 },
 {
-  slug: 'paladins-seguranca-de-codigo', cat: 'Segurança de código', t: 'Paladins: segurança de código', destaque: 1,
+  slug: 'paladins-seguranca-de-codigo', cat: 'Quero achar as falhas antes', t: 'Paladins: segurança de código', destaque: 1,
   seo: 'Paladins: segurança de código automatizada, com correção por pull request e pentest com grafo de ataque',
   desc: 'Paladins com a Cronix Security: acompanha seus repositórios no GitHub, GitLab e Bitbucket, corrige vulnerabilidades com pull requests validados e faz pentest autorizado com grafo de ataque.',
   h1: 'Paladins: segurança de código, <em>automatizada de ponta a ponta.</em>',
@@ -169,7 +168,7 @@ export const SOL = [
   rel: ['o-que-e-pentest', 'alerta-falhas-exploradas-firewalls-iis-fortimanager-dezembro-2026'],
 },
 {
-  slug: 'firewall-nova-geracao', cat: 'Rede e Zero Trust', t: 'Firewall de nova geração',
+  slug: 'firewall-nova-geracao', cat: 'Controlar acessos, rede e nuvem', t: 'Firewall de nova geração',
   seo: 'Firewall de nova geração (NGFW) gerenciado | Check Point e Palo Alto',
   desc: 'Firewall de nova geração gerenciado: NGFW e IPS, segmentação de rede e orquestração de políticas com Check Point e Palo Alto Networks, operados pela Cronix.',
   h1: 'Firewall de nova geração: <em>o perímetro, sob controle.</em>',
@@ -198,7 +197,7 @@ export const SOL = [
   rel: ['zero-trust-e-sase', 'ransomware-o-que-fazer-nas-primeiras-horas'],
 },
 {
-  slug: 'sase-zero-trust', cat: 'Rede e Zero Trust', t: 'SASE e acesso Zero Trust',
+  slug: 'sase-zero-trust', cat: 'Controlar acessos, rede e nuvem', t: 'SASE e acesso Zero Trust',
   seo: 'SASE e ZTNA: acesso Zero Trust sem VPN | Zscaler, Palo Alto, Check Point',
   desc: 'SASE e acesso Zero Trust (ZTNA): usuários, filiais e aplicações conectados com segurança, sem VPN. Secure Web Gateway, CASB e controle do uso de IA generativa.',
   h1: 'SASE e Zero Trust: <em>acesso seguro de qualquer lugar, sem VPN.</em>',
@@ -227,7 +226,7 @@ export const SOL = [
   rel: ['zero-trust-e-sase', 'shadow-ai-riscos-da-ia-nao-autorizada'],
 },
 {
-  slug: 'seguranca-em-nuvem-cnapp', cat: 'Cloud e IA', t: 'Segurança em nuvem (CNAPP)',
+  slug: 'seguranca-em-nuvem-cnapp', cat: 'Controlar acessos, rede e nuvem', t: 'Segurança em nuvem (CNAPP)',
   seo: 'Segurança em nuvem (CNAPP, CSPM, CWPP) para AWS, Azure, GCP e OCI',
   desc: 'Segurança em nuvem com CNAPP: CSPM, CWPP e CIEM para AWS, Azure, GCP e OCI. Detecção de configurações inseguras, dados expostos e proteção de workloads.',
   h1: 'Segurança em nuvem: <em>visibilidade total de AWS, Azure, GCP e OCI.</em>',
@@ -256,7 +255,7 @@ export const SOL = [
   rel: ['lgpd-seguranca-da-informacao', 'shadow-ai-riscos-da-ia-nao-autorizada'],
 },
 {
-  slug: 'seguranca-de-ia', cat: 'Cloud e IA', t: 'Segurança de IA e agentes',
+  slug: 'seguranca-de-ia', cat: 'Controlar acessos, rede e nuvem', t: 'Segurança de IA e agentes',
   seo: 'Segurança de IA generativa e agentes | Shadow AI, governança e AI red teaming',
   desc: 'Segurança de IA: inventário de shadow AI e agentes, governança do uso de IA generativa, proteção de aplicações e agentes em runtime e AI red teaming.',
   h1: 'Segurança de IA e agentes: <em>use IA sem abrir a porta.</em>',
@@ -285,7 +284,7 @@ export const SOL = [
   rel: ['shadow-ai-riscos-da-ia-nao-autorizada', 'lgpd-seguranca-da-informacao'],
 },
 {
-  slug: 'identidade-e-antifraude', cat: 'Identidade', t: 'Identidade e antifraude',
+  slug: 'identidade-e-antifraude', cat: 'Controlar acessos, rede e nuvem', t: 'Identidade e antifraude',
   seo: 'Identidade digital e antifraude | MFA adaptativo, biometria e deepfake',
   desc: 'Identidade e antifraude: MFA adaptativo, biometria e verificação de identidade, detecção de fraude e deepfake e controle de acesso privilegiado.',
   h1: 'Identidade e antifraude: <em>a pessoa certa, no acesso certo.</em>',
@@ -315,7 +314,7 @@ export const SOL = [
   rel: ['phishing-e-golpe-do-falso-fornecedor', 'zero-trust-e-sase'],
 },
 {
-  slug: 'recuperacao-de-ransomware-cryptalic', cat: 'Ransomware e resiliência', t: 'Recuperação de ransomware',
+  slug: 'recuperacao-de-ransomware-cryptalic', cat: 'Minha operação não pode parar', t: 'Recuperação de ransomware',
   seo: 'Recuperação de ransomware sem a chave com Cryptalic | Keyless Recovery',
   desc: 'Cryptalic com a Cronix Security: detecção precoce de ransomware e Keyless Recovery, que reconstrói os dados sem pagar resgate e sem a chave do atacante.',
   h1: 'Ransomware cifrou tudo? <em>Recupere sem a chave.</em>',
@@ -345,7 +344,7 @@ export const SOL = [
   rel: ['ransomware-o-que-fazer-nas-primeiras-horas', 'o-que-e-soc-mdr'],
 },
 {
-  slug: 'seguranca-de-email-e-conscientizacao', cat: 'Fator humano', t: 'E-mail e conscientização',
+  slug: 'seguranca-de-email-e-conscientizacao', cat: 'Minha operação não pode parar', t: 'E-mail e conscientização',
   seo: 'Proteção de e-mail contra phishing e BEC e treinamento de conscientização',
   desc: 'Proteção de e-mail contra phishing, BEC e fraude do falso fornecedor, simulações de phishing realistas e treinamento de conscientização em segurança.',
   h1: 'E-mail e conscientização: <em>o golpe para na caixa de entrada.</em>',
@@ -374,11 +373,11 @@ export const SOL = [
   rel: ['phishing-e-golpe-do-falso-fornecedor', 'ransomware-o-que-fazer-nas-primeiras-horas'],
 },
 {
-  slug: 'grc-lgpd-iso-27001', cat: 'Governança e compliance', t: 'GRC, LGPD e ISO 27001',
+  slug: 'grc-lgpd-iso-27001', cat: 'Preciso provar que sou seguro', t: 'GRC, LGPD e ISO 27001',
   seo: 'Consultoria LGPD e ISO 27001 | Governança, riscos e compliance (GRC)',
-  desc: 'Consultoria de GRC: adequação à LGPD, implantação da ISO 27001, gestão e quantificação de riscos e auditorias de segurança, com evidências prontas para auditoria.',
-  h1: 'GRC, LGPD e ISO 27001: <em>conformidade com evidência.</em>',
-  lead: 'Consultoria para implantar governança, gerir riscos e manter a conformidade com a LGPD e a ISO 27001. Sem documento de gaveta: políticas que funcionam e evidências prontas para auditoria.',
+  desc: 'Consultoria de GRC para PMEs e empresas de tecnologia: adequação à LGPD, ISO 27001, gestão de riscos e auditorias, com evidências prontas. Projeto e mensalidade.',
+  h1: 'Conformidade com evidência, <em>não com gaveta.</em>',
+  lead: 'Consultoria para implantar governança, gerir riscos e manter a conformidade com a LGPD e a ISO 27001. Para PMEs e empresas de tecnologia que precisam de políticas que funcionam e de provas prontas quando o cliente ou o auditor pedir.',
   box: ['Adequação à LGPD', 'Implantação da ISO 27001', 'Gestão e quantificação de riscos', 'Auditorias de segurança', 'Apoio ao encarregado (DPO)'],
   dores: [
     ['Cobrança de clientes e reguladores', 'Grandes clientes, a ANPD e setores regulados exigem provas de que a segurança é levada a sério.'],
@@ -392,11 +391,15 @@ export const SOL = [
     ['Gestão de riscos', 'Registro, tratamento e quantificação dos riscos de segurança.'],
     ['Políticas e procedimentos', 'Documentos sob medida, aplicáveis à realidade da empresa.'],
     ['Auditorias', 'Auditorias internas e apoio durante a auditoria de certificação.'],
+    ['Rotina mensal de conformidade', 'Revisão de riscos, atualização de políticas, registro de incidentes e pedidos de titulares acompanhados todo mês.'],
+    ['Exigências de clientes', 'O que contratos e questionários de segurança pedem entra no mesmo plano, sem trabalho repetido.'],
     ['Auditoria contínua de acessos', 'Quem acessou e alterou o quê, em servidores, arquivos e Microsoft 365, com relatórios prontos para LGPD e ISO 27001.'],
   ],
   passos: [['Diagnóstico', 'Onde você está e o que falta.'], ['Plano', 'Roadmap priorizado por risco e prazo.'], ['Implantação', 'Políticas, controles e evidências.'], ['Auditoria', 'Preparação e acompanhamento.']],
+  contratar: 'Projeto de adequação e mensalidade para manter tudo em dia',
   vend: ['Time Cronix', 'Netwrix'],
   faq: [
+    ['Minha empresa é pequena. Preciso de tudo isso?', 'Não. A ANPD prevê regras simplificadas para agentes de pequeno porte, como a dispensa de indicar encarregado desde que exista um canal com os titulares. Montamos um plano proporcional ao tamanho e ao risco da sua empresa.'],
     ['A LGPD exige medidas de segurança?', 'Sim. O artigo 46 da LGPD determina que os agentes de tratamento adotem medidas de segurança, técnicas e administrativas, para proteger os dados pessoais de acessos não autorizados e de incidentes.'],
     ['Quanto tempo leva para obter a ISO 27001?', 'Depende do tamanho e da maturidade da empresa. Fazemos um diagnóstico inicial e apresentamos um cronograma realista para a implantação e a auditoria de certificação.'],
     ['A Cronix emite a certificação ISO 27001?', 'Não. A certificação é emitida por um organismo certificador acreditado. A Cronix prepara a empresa, implanta o sistema de gestão e acompanha a auditoria.'],
@@ -405,3 +408,6 @@ export const SOL = [
   rel: ['lgpd-seguranca-da-informacao', 'iso-27001-2022-passo-a-passo'],
 },
 ];
+
+// Ordem do catálogo: por grupo e, dentro de cada grupo, serviços novos primeiro.
+export const SOL = Object.keys(CATS).flatMap((c) => [...SERV, ...BASE].filter((s) => s.cat === c));

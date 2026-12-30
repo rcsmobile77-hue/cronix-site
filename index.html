@@ -56,7 +56,7 @@ nav .w{display:flex;align-items:center;gap:24px;height:72px}
 .menu a{text-decoration:none;color:var(--mut)}.menu a:hover{color:#fff}
 nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .mtog{display:none;margin-left:auto;background:none;border:1px solid var(--ln);color:#fff;border-radius:12px;min-height:44px;padding:0 14px;font:800 15px var(--d);cursor:pointer}
-@media(max-width:980px){.mtog{display:inline-flex;align-items:center}.menu{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;margin:0;background:#12001F;border-bottom:1px solid var(--ln);padding:8px clamp(16px,4vw,40px) 16px}.menu a{padding:12px 0;border-bottom:1px solid var(--ln);font-size:17px}nav.open .menu{display:flex}nav .btn{margin-left:0}}
+@media(max-width:1180px){.mtog{display:inline-flex;align-items:center}.menu{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;margin:0;background:#12001F;border-bottom:1px solid var(--ln);padding:8px clamp(16px,4vw,40px) 16px}.menu a{padding:12px 0;border-bottom:1px solid var(--ln);font-size:17px}nav.open .menu{display:flex}nav .btn{margin-left:0}}
 @media(max-width:420px){nav .btn{display:none}}
 
 /* hero */
@@ -263,7 +263,6 @@ footer .bt{grid-column:1/-1;border-top:1px solid #E6E0EF;padding-top:20px;displa
 
 /* Paladins (destaque) */
 .menu a{white-space:nowrap}
-@media(min-width:981px) and (max-width:1180px){.menu{gap:14px;font-size:14px}}
 .menu a.pnew::after{content:"Novo";margin-left:6px;font-size:10.5px;font-weight:900;letter-spacing:.02em;text-transform:uppercase;background:var(--or);color:#fff;border-radius:999px;padding:2px 7px;vertical-align:2px}
 .ann{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:14.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,115,30,.45);border-radius:999px;padding:6px 14px 6px 6px;margin-bottom:18px;transition:border-color .2s}
 .ann:hover{border-color:var(--or)}
@@ -293,6 +292,29 @@ footer .bt{grid-column:1/-1;border-top:1px solid #E6E0EF;padding-top:20px;displa
 .ciclo .nd span{display:block;font-size:12px;color:var(--mut)}
 .ciclo .nd.hu{border:1.5px dashed var(--pul);background:var(--bg)}
 @media(max-width:480px){.ciclo .nd{padding:6px 8px}.ciclo .nd b{font-size:12.5px}.ciclo .nd span{font-size:10.5px}}
+/* cinco grupos, rodapé e formulário (iguais aos de css/site.css) */
+.necs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:36px}
+.necs a{display:flex;flex-direction:column;gap:12px;text-decoration:none;background:var(--bg3);border:1px solid var(--ln);border-radius:20px;padding:22px;min-height:176px;transition:border-color .2s}
+.necs a:hover{border-color:var(--or)}
+.necs a:first-child{background:var(--or);border-color:var(--or);color:#19002C}
+.necs strong{font:900 20px/1.15 var(--d)}
+.necs span{font-size:14.5px;line-height:1.4;color:var(--mut);margin-top:auto}
+.necs a:first-child span{color:#19002C}
+@media(max-width:1000px){.necs{grid-template-columns:repeat(2,minmax(0,1fr))}.necs a{min-height:0}.necs a:first-child{grid-column:1/-1}}
+@media(max-width:520px){.necs{grid-template-columns:minmax(0,1fr)}}
+.menu a.inc{color:#fff;font-weight:800}
+@media(min-width:1181px) and (max-width:1360px){.menu{gap:15px;font-size:14px}nav .w{gap:14px}}
+nav .btn{white-space:nowrap;flex:none}form .btn{justify-content:center}
+footer .w{grid-template-columns:repeat(5,minmax(0,1fr))}
+footer h4 a{color:inherit;font:inherit;margin:0}
+footer .l2{border-top:1px solid #E6E0EF;padding-top:24px}
+footer .dup{grid-column:span 2}
+@media(max-width:980px){footer .w{grid-template-columns:repeat(2,minmax(0,1fr))}footer .dup{grid-column:auto}}
+@media(max-width:480px){footer .w{grid-template-columns:minmax(0,1fr)}}
+label.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--or)}
+label.ck a{color:#FFB26B}
+.fav{margin:0;font-size:14px;color:var(--pul)}
+
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -302,7 +324,7 @@ footer .bt{grid-column:1/-1;border-top:1px solid #E6E0EF;padding-top:20px;displa
 <nav><div class="w">
 <a class="logo" href="#top"><img src="img/logo-h-dark.png" alt="Cronix Cyber Security" width="194" height="34"></a>
 <button class="mtog" type="button" aria-expanded="false" aria-label="Abrir menu">Menu</button>
-<div class="menu"><a href="/solucoes">Soluções</a><a href="#pentest">Pentest</a><a href="/solucoes/paladins-seguranca-de-codigo" class="pnew">Paladins</a><a href="#cryptalic">Cryptalic</a><a href="#radar">Fabricantes</a><a href="/blog">Blog</a><a href="/diagnostico" class="hl">Diagnóstico grátis</a><a href="#contato">Contato</a></div>
+<div class="menu"><a href="/solucoes">Soluções</a><a href="#pentest">Pentest</a><a href="/solucoes/paladins-seguranca-de-codigo" class="pnew">Paladins</a><a href="#cryptalic">Cryptalic</a><a href="#radar">Fabricantes</a><a href="/blog">Blog</a><a href="/diagnostico" class="hl">Diagnóstico grátis</a><a href="/solucoes/resposta-a-incidentes" class="inc">Sofri um incidente</a></div>
 <a class="btn o" href="#contato">Fale Conosco</a>
 </div></nav>
 
@@ -370,8 +392,12 @@ footer .bt{grid-column:1/-1;border-top:1px solid #E6E0EF;padding-top:20px;displa
 <form class="dgbf" action="/diagnostico" method="get"><label for="dgbd" class="sr">Domínio da sua empresa</label><input id="dgbd" name="d" placeholder="suaempresa.com.br" autocapitalize="none" spellcheck="false" required><button class="btn o" type="submit">Analisar</button></form>
 </div></section>
 
+<section class="nec"><div class="w"><div class="rv"><h2>O que você precisa resolver?</h2><p class="lead">Escolha a sua situação e veja os serviços e as tecnologias que resolvem.</p></div>
+<!--necs--><div class="necs"><a href="/solucoes#ataque-ou-fraude"><strong>Sofri um ataque ou uma fraude</strong><span>Conter, investigar e preservar as provas.</span></a><a href="/solucoes#provar-seguranca"><strong>Preciso provar que sou seguro</strong><span>Clientes, auditorias e LGPD.</span></a><a href="/solucoes#operacao"><strong>Minha operação não pode parar</strong><span>Vigiar, proteger e recuperar.</span></a><a href="/solucoes#achar-falhas"><strong>Quero achar as falhas antes</strong><span>Testar sistemas, redes e código.</span></a><a href="/solucoes#acessos-rede-nuvem"><strong>Controlar acessos, rede e nuvem</strong><span>A pessoa certa, no acesso certo.</span></a></div><!--/necs-->
+</div></section>
+
 <section class="sol" id="solucoes"><div class="w">
-<div class="head rv"><div><span class="tag">Soluções por categoria</span><h2 style="margin-top:16px">Uma defesa inteira,<br>organizada por camada.</h2></div>
+<div class="head rv"><div><span class="tag">Soluções e serviços</span><h2 style="margin-top:16px">Uma defesa inteira,<br>do alerta à prova.</h2></div>
 <div class="con"><header><i></i><i></i><i></i><span style="margin-left:6px">cronix-soc · feed ao vivo (simulação)</span></header><ul id="feed"></ul></div></div>
 <div class="filters" role="group" aria-label="Filtrar categorias" id="filters"></div>
 <div class="grid" id="grid"></div>
@@ -451,31 +477,40 @@ footer .bt{grid-column:1/-1;border-top:1px solid #E6E0EF;padding-top:20px;displa
 <p class="lead">Preencha o formulário e o nosso time comercial entra em contato para entender o seu ambiente e montar uma proposta sob medida. Sem compromisso.</p>
 <ul><li>Diagnóstico gratuito da sua maturidade em segurança</li><li>Proposta personalizada para o seu ambiente</li><li>Demonstração das soluções, do Paladins e do Cryptalic</li><li>Plano de ação com ganhos rápidos</li></ul>
 <div class="how"><b>Como funciona</b><ol><li>Você envia o formulário</li><li>O comercial liga ou escreve em até 24h úteis</li><li>Reunião de descoberta de 30 minutos</li><li>Proposta e plano de ação</li></ol></div></div>
-<form id="f" class="rv" novalidate>
+<!--form--><form id="f" class="rv" novalidate>
 <h3 style="font-size:24px">Fale Conosco</h3>
-<div class="two"><label>Nome completo*<input id="fn" required autocomplete="name"></label><label>E-mail corporativo*<input id="fe" type="email" required autocomplete="email"></label></div>
-<div class="two"><label>Telefone ou WhatsApp*<input id="ft" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000"></label><label>Empresa*<input id="fc" required autocomplete="organization"></label></div>
-<div class="two"><label>Cargo<input id="fr" autocomplete="organization-title"></label><label>Nº de colaboradores<select id="fs"><option value="">Selecione</option><option>Até 50</option><option>51 a 200</option><option>201 a 1.000</option><option>1.001 a 5.000</option><option>Mais de 5.000</option></select></label></div>
-<label>Soluções de interesse<select id="fi"></select></label>
-<label>Como prefere o contato?<select id="fp"><option>Ligação</option><option>WhatsApp</option><option>E-mail</option><option>Reunião online</option></select></label>
-<label>Mensagem<textarea id="fm" placeholder="Conte um pouco sobre o seu ambiente ou necessidade"></textarea></label>
-<label class="chk"><input type="checkbox" id="fl" required> Autorizo a Cronix Security a entrar em contato e tratar meus dados conforme a LGPD.*</label>
+<label>Você é<select id="fq"><option>Empresa</option><option>Advogado ou escritório jurídico</option><option>Corretora ou seguradora</option><option>Pessoa física</option></select></label>
+<div class="two"><label>Nome completo*<input id="fn" required autocomplete="name"></label><label>E-mail*<input id="fe" type="email" required autocomplete="email"></label></div>
+<div class="two"><label>Telefone ou WhatsApp*<input id="ft" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000"></label><label><span id="fcl">Empresa*</span><input id="fc" required autocomplete="organization"></label></div>
+<div class="two" id="femp"><label>Cargo<input id="fr" autocomplete="organization-title"></label><label>Nº de colaboradores<select id="fs"><option value="">Selecione</option><option>Até 50</option><option>51 a 200</option><option>201 a 1.000</option><option>1.001 a 5.000</option><option>Mais de 5.000</option></select></label></div>
+<label>O que você precisa resolver?<select id="fg"><option value="">Selecione</option><option>Sofri um ataque ou uma fraude</option><option>Preciso provar que sou seguro</option><option>Minha operação não pode parar</option><option>Quero achar as falhas antes</option><option>Controlar acessos, rede e nuvem</option><option>Ainda não sei</option></select></label>
+<input type="hidden" id="fi" value="">
+<div class="two"><label>É urgente?<select id="fu"><option>Não, quero planejar</option><option>Sim, nos próximos dias</option><option>Sim, está acontecendo agora</option></select></label>
+<label>Como prefere o contato?<select id="fp"><option>Ligação</option><option>WhatsApp</option><option>E-mail</option><option>Reunião online</option></select></label></div>
+<label>Mensagem<textarea id="fm" placeholder="Conte um pouco sobre o seu caso ou ambiente"></textarea></label>
+<p class="fav">Não envie provas, senhas nem dados sigilosos por aqui. Combinamos um canal seguro depois.</p>
+<label class="ck"><input type="checkbox" id="fl" required> <span>Autorizo a Cronix Security a entrar em contato e tratar meus dados conforme a <a href="/privacidade">política de privacidade</a>.*</span></label>
 <input id="fw" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <p id="err" role="alert"></p>
 <button class="btn o" type="submit">Quero ser contatado</button>
 <div id="ok" role="status"></div>
-
-</form>
+</form><!--/form-->
 </div></div></section>
 
-<footer><div class="w">
-<div><img class="flogo" src="img/logo-v-color.png" alt="Cronix Cyber Security" width="560" height="364"></div>
-<div><h4>Soluções</h4><a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a><a href="/solucoes/pentest">Pentest</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Cryptalic</a><a href="/solucoes/seguranca-em-nuvem-cnapp">Segurança em nuvem</a><a href="/solucoes/grc-lgpd-iso-27001">LGPD e ISO 27001</a><a href="/solucoes">Todas as soluções</a></div>
-<div><h4>Conteúdo</h4><a href="/blog">Blog · Radar de Ameaças</a><a href="/diagnostico">Diagnóstico grátis</a><a href="#contato">Fale Conosco</a></div>
-<div><h4>Américas · EUA</h4><p>66 W Flagler St, 9th Floor, Suite 900, Miami, FL 33130</p></div>
-<div><h4>Europa · Portugal</h4><p>Avenida da Liberdade 706, 1 Esq., Braga</p></div>
+<!--rodape--><footer><div class="w">
+<div><h4><a href="/solucoes#ataque-ou-fraude">Sofri um ataque ou uma fraude</a></h4><a href="/solucoes/resposta-a-incidentes">Resposta a incidentes</a><a href="/solucoes/pericia-digital-e-fraudes">Perícia digital e fraudes</a><a href="/solucoes#ataque-ou-fraude"><b>Ver todas</b></a></div>
+<div><h4><a href="/solucoes#provar-seguranca">Preciso provar que sou seguro</a></h4><a href="/solucoes/homologacao-de-fornecedores">Homologação e evidências de segurança</a><a href="/solucoes/grc-lgpd-iso-27001">GRC, LGPD e ISO 27001</a><a href="/solucoes#provar-seguranca"><b>Ver todas</b></a></div>
+<div><h4><a href="/solucoes#operacao">Minha operação não pode parar</a></h4><a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a><a href="/solucoes/endpoint-xdr-gerenciado">Endpoint e XDR gerenciado</a><a href="/solucoes/recuperacao-de-ransomware-cryptalic">Recuperação de ransomware</a><a href="/solucoes#operacao"><b>Ver todas</b></a></div>
+<div><h4><a href="/solucoes#achar-falhas">Quero achar as falhas antes</a></h4><a href="/solucoes/pentest">Pentest e Red Team</a><a href="/solucoes/gestao-de-vulnerabilidades">Gestão de vulnerabilidades</a><a href="/solucoes/paladins-seguranca-de-codigo">Paladins: segurança de código</a><a href="/solucoes#achar-falhas"><b>Ver todas</b></a></div>
+<div><h4><a href="/solucoes#acessos-rede-nuvem">Controlar acessos, rede e nuvem</a></h4><a href="/solucoes/iam-pam-iga">IAM, PAM e IGA</a><a href="/solucoes/firewall-nova-geracao">Firewall de nova geração</a><a href="/solucoes/sase-zero-trust">SASE e acesso Zero Trust</a><a href="/solucoes#acessos-rede-nuvem"><b>Ver todas</b></a></div>
+<div class="l2"><a href="/"><img class="flogo" src="/img/logo-v-color.png" alt="Cronix Cyber Security" width="560" height="364" loading="lazy"></a></div>
+<div class="l2"><h4>Conteúdo</h4><a href="/blog">Blog · Radar de Ameaças</a><a href="/diagnostico">Diagnóstico grátis</a><a href="/privacidade">Política de privacidade</a></div>
+<div class="l2 dup"><h4>Artigos recentes</h4><a href="/blog/glpi-genericobject-cve-2026-52728-explorada-atualizar">GLPI explorado</a><a href="/blog/blackboard-fora-do-ar-incidente-seguranca-plano-fornecedor">Blackboard fora do ar</a><a href="/blog/papercut-ng-mf-explorado-correcao-28-dezembro">PaperCut sob ataque</a></div>
+<div class="l2"><h4>Escritórios</h4><p><b>Américas · EUA</b><br>66 W Flagler St, 9th Floor, Suite 900, Miami, FL 33130</p><p><b>Europa · Portugal</b><br>Avenida da Liberdade 706, 1 Esq., Braga</p></div>
 <div class="bt"><span>© 2026 Cronix Security. Todos os direitos reservados.</span><span>Monitoramento e resposta 24×7 · Managed Security Services</span></div>
-</div></footer>
+</div></footer><!--/rodape-->
+<!--cards--><script>window.CX={"g":["Sofri um ataque ou uma fraude","Preciso provar que sou seguro","Minha operação não pode parar","Quero achar as falhas antes","Controlar acessos, rede e nuvem"],"s":[{"c":"Sofri um ataque ou uma fraude","t":"Resposta a incidentes","u":"resposta-a-incidentes","n":1,"d":"Ransomware, invasão, vazamento ou conta comprometida.","b":["Plano de resposta e contatos de acionamento","Contenção, investigação e recuperação","Linha do tempo e causa técnica do incidente","Organização das evidências e dos custos técnicos"],"v":["Time Cronix","SentinelOne","TrendAI"]},{"c":"Sofri um ataque ou uma fraude","t":"Perícia digital e fraudes","u":"pericia-digital-e-fraudes","n":1,"d":"Coletamos, preservamos e analisamos evidências digitais para processos, investigações internas e casos de fraude.","b":["Assistência técnica à parte e formulação de quesitos","Parecer técnico e análise do laudo do perito","Reconstrução do golpe, passo a passo","Análise de e-mails, contas e acessos"],"v":["Time Cronix"]},{"c":"Preciso provar que sou seguro","t":"Homologação e evidências de segurança","u":"homologacao-de-fornecedores","n":1,"d":"O contrato está quase fechado, mas a área de segurança do cliente mandou um questionário.","b":["Análise do questionário e das exigências do contrato","Políticas e controles que faltam","Repositório organizado de políticas e provas","Coleta e revisão periódica das evidências"],"v":["Time Cronix","Vicarius","Netwrix","Orca Security"]},{"c":"Preciso provar que sou seguro","t":"GRC, LGPD e ISO 27001","u":"grc-lgpd-iso-27001"},{"c":"Minha operação não pode parar","t":"SOC 24/7 e MDR","u":"soc-24x7-mdr"},{"c":"Minha operação não pode parar","t":"Endpoint e XDR gerenciado","u":"endpoint-xdr-gerenciado"},{"c":"Minha operação não pode parar","t":"Recuperação de ransomware","u":"recuperacao-de-ransomware-cryptalic"},{"c":"Minha operação não pode parar","t":"E-mail e conscientização","u":"seguranca-de-email-e-conscientizacao"},{"c":"Quero achar as falhas antes","t":"Pentest e Red Team","u":"pentest"},{"c":"Quero achar as falhas antes","t":"Gestão de vulnerabilidades","u":"gestao-de-vulnerabilidades"},{"c":"Quero achar as falhas antes","t":"Paladins: segurança de código","u":"paladins-seguranca-de-codigo"},{"c":"Controlar acessos, rede e nuvem","t":"IAM, PAM e IGA","u":"iam-pam-iga","n":1,"d":"Quem tem acesso a quê, por que tem e até quando.","b":["IAM: identidades e acessos","PAM: acessos privilegiados","IGA: governança de acessos","Active Directory e Entra ID"],"v":["Time Cronix","Netwrix","Segura","VU"]},{"c":"Controlar acessos, rede e nuvem","t":"Firewall de nova geração","u":"firewall-nova-geracao"},{"c":"Controlar acessos, rede e nuvem","t":"SASE e acesso Zero Trust","u":"sase-zero-trust"},{"c":"Controlar acessos, rede e nuvem","t":"Segurança em nuvem (CNAPP)","u":"seguranca-em-nuvem-cnapp"},{"c":"Controlar acessos, rede e nuvem","t":"Segurança de IA e agentes","u":"seguranca-de-ia"},{"c":"Controlar acessos, rede e nuvem","t":"Identidade e antifraude","u":"identidade-e-antifraude"}]}</script><!--/cards-->
+<script src="/js/site.js" defer></script>
 
 <script>
 {
@@ -491,7 +526,7 @@ doc:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13l2 2 4-4"/>',
 code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>'
 };
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
-const S=[
+const S0=[
 {c:'Detecção e resposta',i:'eye',t:'SOC 24/7 e MDR',d:'Centro de operações com analistas monitorando, investigando e contendo ameaças em tempo real, com SIEM, XDR e automação.',b:['Monitoramento e triagem 24×7','Resposta a incidentes e contenção remota','Threat hunting proativo','Threat intelligence do seu setor'],v:['SentinelOne','TrendAI']},
 {c:'Detecção e resposta',i:'target',t:'Endpoint e XDR gerenciado',d:'Proteção de estações, servidores e workloads com IA que bloqueia, isola e reverte ataques automaticamente.',b:['EDR e XDR com rollback de ransomware','Investigação assistida por IA','Hiperautomação de playbooks','Relatórios executivos mensais'],v:['SentinelOne','TrendAI']},
 {c:'Ofensiva e exposição',i:'target',t:'Pentest e Red Team',d:'Simulamos ataques reais contra aplicações, redes, nuvem e pessoas para encontrar brechas antes dos invasores.',b:['Web, API, mobile, rede, cloud e Wi-Fi','Engenharia social e Red Team','Testes em aplicações de IA e LLM','Relatório executivo, técnico e reteste'],v:['Time Cronix']},
@@ -506,14 +541,15 @@ const S=[
 {c:'Fator humano',i:'mail',t:'E-mail e conscientização',d:'A maior parte dos ataques começa numa caixa de entrada. Bloqueamos o golpe e treinamos as pessoas para reconhecê-lo.',b:['Proteção de e-mail contra phishing e BEC','Simulações de phishing realistas','Trilhas de treinamento','Métricas de risco humano'],v:['Proofpoint','Beephish']},
 {c:'Governança e compliance',i:'doc',t:'GRC, LGPD e ISO 27001',d:'Consultoria para implantar governança, gerir riscos e manter a conformidade, com evidências prontas para auditoria.',b:['Adequação à LGPD','Implantação da ISO 27001','Gestão e quantificação de riscos','Auditorias de segurança'],v:['Time Cronix','Netwrix']}
 ];
-const U={"SOC 24/7 e MDR": "soc-24x7-mdr", "Endpoint e XDR gerenciado": "endpoint-xdr-gerenciado", "Pentest e Red Team": "pentest", "Gestão de vulnerabilidades": "gestao-de-vulnerabilidades", "Firewall de nova geração": "firewall-nova-geracao", "SASE e acesso Zero Trust": "sase-zero-trust", "Segurança em nuvem (CNAPP)": "seguranca-em-nuvem-cnapp", "Segurança de IA e agentes": "seguranca-de-ia", "Identidade e antifraude": "identidade-e-antifraude", "Recuperação de ransomware": "recuperacao-de-ransomware-cryptalic", "E-mail e conscientização": "seguranca-de-email-e-conscientizacao", "GRC, LGPD e ISO 27001": "grc-lgpd-iso-27001", "Paladins: segurança de código": "paladins-seguranca-de-codigo"};
-const cats=['Todas',...new Set(S.map(s=>s.c))];
+// Grupo, ordem, link e serviços novos vêm do catálogo (window.CX, gerado por tools/build.mjs).
+const base=Object.fromEntries(S0.map(s=>[s.t,s])),icN={'resposta-a-incidentes':'target','pericia-digital-e-fraudes':'eye','homologacao-de-fornecedores':'doc','iam-pam-iga':'id'};
+const S=CX.s.map(x=>({i:icN[x.u]||'doc',...base[x.t],...x}));
+const cats=['Todas',...CX.g];
 const F=document.getElementById('filters'),G=document.getElementById('grid');
 F.innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${!i}" data-c="${c}">${c}</button>`).join('');
-const draw=c=>{G.innerHTML=S.filter(s=>c==='Todas'||s.c===c).map(s=>`<article class="card"><div class="top"><div class="ico">${ico(s.i)}</div><span class="cat">${s.c}</span></div><h3><a href="/solucoes/${U[s.t]}" style="text-decoration:none">${s.t}</a></h3><p>${s.d}</p><ul>${s.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="vend">${s.v.map(v=>`<span class="${v==='Cryptalic'||v==='Paladins'?'c':''}">${v}</span>`).join('')}</div><a class="more" href="/solucoes/${U[s.t]}">Saiba mais sobre ${s.t} →</a></article>`).join('')};
+const draw=c=>{G.innerHTML=S.filter(s=>c==='Todas'||s.c===c).map(s=>`<article class="card"><div class="top"><div class="ico">${ico(s.i)}</div><span class="cat">${s.c}</span></div><h3><a href="/solucoes/${s.u}" style="text-decoration:none">${s.t}</a></h3><p>${s.d}</p><ul>${s.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="vend">${s.v.map(v=>`<span class="${v==='Cryptalic'||v==='Paladins'?'c':''}">${v}</span>`).join('')}</div><a class="more" href="/solucoes/${s.u}">Saiba mais sobre ${s.t} →</a></article>`).join('')};
 draw('Todas');
 F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.c)});
-document.getElementById('fi').innerHTML='<option value="">Selecione</option>'+S.map(s=>`<option>${s.t}</option>`).join('');
 
 const L={'SentinelOne':'sentinelone','TrendAI':'trendmicro','Check Point':'checkpoint','Palo Alto Networks':'paloalto','Zscaler':'zscaler','Orca Security':'orca','Cryptalic':'cryptalic','Vicarius':'vicarius','VU':'vu','Proofpoint':'proofpoint','Beephish':'beephish','Netwrix':'netwrix'};
 const V=Object.keys(L);
@@ -555,12 +591,7 @@ const vb=document.getElementById('vb'),vp=document.getElementById('vp'),vs=docum
 const tick=()=>{p=p>=100?0:p+4;vb.style.setProperty('--p',p+'%');vp.textContent=p+'%';vs.textContent=p>=100?'íntegro ✓':'recuperando…'};
 if(still){p=96;tick()}else setInterval(tick,260);
 
-/* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-{const nv=document.querySelector('nav'),tg=nv.querySelector('.mtog');tg.addEventListener('click',()=>{const o=nv.classList.toggle('open');tg.setAttribute('aria-expanded',o)});nv.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>nv.classList.remove('open')))}
-
-const fm=document.getElementById('f');fm.addEventListener('submit',e=>{e.preventDefault();const er=document.getElementById('err'),ok=document.getElementById('ok');const bad=[...fm.querySelectorAll('[required]')].find(x=>x.type==='checkbox'?!x.checked:!x.value.trim()||!x.checkValidity());if(bad){er.textContent=bad.type==='checkbox'?'Para enviarmos o contato, marque a autorização da LGPD.':'Preencha os campos obrigatórios (*) com dados válidos.';bad.focus();return}er.textContent='';const b=fm.querySelector('button');b.disabled=true;const g=i=>document.getElementById(i).value.trim();const d={nome:g('fn'),email:g('fe'),telefone:g('ft'),empresa:g('fc'),cargo:g('fr'),colaboradores:g('fs'),interesse:g('fi'),preferencia:g('fp'),mensagem:g('fm'),origem:location.pathname,website:document.getElementById('fw').value,lgpd:true};fetch('/api/contato',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(r=>{if(!r.ok)throw 0;window.va('event',{name:'Lead',interesse:d.interesse||'-'});const n=d.nome.split(' ')[0];ok.textContent=`Obrigado, ${n}! Seu contato foi registrado e o time comercial da Cronix vai falar com você em até 24h úteis.`;ok.style.display='block'}).catch(()=>{er.textContent='Não conseguimos enviar agora. Tente novamente em instantes.';b.disabled=false})});
+/* menu, animação de entrada e formulário: js/site.js */
 }
 </script>
 </body>
