@@ -3,6 +3,67 @@
 // O build ordena tudo por data; guias sem data usam a data de lançamento do blog.
 export const RADAR = [
 {
+  slug: 'vcenter-cve-2026-149566-explorada-atualizar-de-novo',
+  data: '2026-12-31',
+  t: 'vCenter: nova falha explorada exige atualizar de novo, mesmo para quem corrigiu em novembro',
+  card: 'vCenter: atualize de novo', cor: 'c-or', tema: 'Alerta de vulnerabilidade', min: 4,
+  desc: 'A CVE-2026-149566 entrou na lista de falhas exploradas da CISA. O vCenter 8.0 U3m não basta: veja as versões corrigidas e o que revisar nos acessos.',
+  resumo: 'A CISA confirmou a exploração de mais uma falha no VMware vCenter. As versões que corrigiram os problemas de novembro continuam vulneráveis a esta. A correção saiu em 17 de dezembro, e não há medida paliativa.',
+  sol: ['gestao-de-vulnerabilidades', 'soc-24x7-mdr', 'identidade-e-antifraude'],
+  body: `
+<p>Quem atualizou o VMware vCenter nas últimas semanas pode ter que atualizar outra vez. Na quarta-feira, 30 de dezembro, a agência americana de cibersegurança (CISA) incluiu a <strong>CVE-2026-149566</strong> no catálogo de vulnerabilidades exploradas em ataques reais. O vCenter é o painel que administra os servidores virtuais da empresa, e as versões recomendadas para as falhas de novembro, <a href="/blog/vmware-vcenter-cve-2026-123903-explorada-atualizar">que tratamos aqui em 16 de dezembro</a>, não corrigem este novo problema.</p>
+<div class="call"><b>Resumo rápido</b>Atualize o vCenter para <strong>8.0 U3n, 9.0.2.0400 ou 9.1.2.0100</strong>. Se o seu está na 8.0 U3m, na 9.0.2.0300 ou na 9.1.2, ele ainda está vulnerável. O ataque exige uma conta de administrador do vCenter, então revise também quem tem esse acesso.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>A falha está na função que o vCenter usa para enviar e-mails, como avisos de alarme. Segundo a Broadcom, dona da VMware, alguém com acesso à rede e direitos de administrador no vCenter consegue injetar comandos por ali. Na prática, a pessoa deixa de estar limitada ao painel e passa a executar comandos no sistema do próprio servidor.</p>
+<p>A correção saiu em 17 de dezembro, no boletim VMSA-2026-0012. No dia seguinte, a Broadcom acrescentou a versão corrigida para o ramo 9.0. A inclusão no catálogo da CISA indica que há evidência de exploração. Segundo a imprensa especializada, as agências federais americanas têm até 2 de janeiro para corrigir. Até agora, não foram divulgados os autores, as vítimas nem sinais técnicos para identificar o ataque.</p>
+
+<h2 id="por-que-nota-menor">Por que a nota 7,2 não deve tranquilizar</h2>
+<p>A nota é menor que a das falhas anteriores do vCenter, de 9,8, porque o invasor já precisa ser administrador. Só que essa condição pode ser atendida de várias formas: uma senha roubada, uma conta esquecida ou outra falha que dispense o login. As CVE-2026-123890 e CVE-2026-123903, corrigidas em novembro, permitiam justamente contornar a autenticação e também foram exploradas.</p>
+<p>Não há confirmação de que os ataques atuais combinem essas falhas. Mesmo assim, a sequência importa para quem demorou a instalar as correções de novembro: um acesso obtido naquele período pode continuar ativo.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<div class="tbl"><table>
+<tr><th>Produto</th><th>Ainda vulnerável</th><th>Versão corrigida</th></tr>
+<tr><td>vCenter 8.0</td><td>8.0 U3m e anteriores</td><td style="white-space:nowrap">8.0 U3n</td></tr>
+<tr><td>vCenter 9.0.x</td><td>9.0.2.0300 e anteriores</td><td style="white-space:nowrap">9.0.2.0400</td></tr>
+<tr><td>vCenter 9.1.x</td><td>9.1.2 e anteriores</td><td style="white-space:nowrap">9.1.2.0100</td></tr>
+<tr><td>VMware Cloud Foundation 5.x</td><td>Inclusive a 5.2.5, que traz o vCenter 8.0 U3m</td><td>Correção avulsa do vCenter para a 8.0 U3n</td></tr>
+<tr><td>Telco Cloud Platform e Telco Cloud Infrastructure</td><td>Conforme a versão</td><td>Seguir o artigo KB467817 da Broadcom</td></tr>
+</table></div>
+<p>O vCenter 7.0 não aparece na tabela do boletim e saiu do suporte geral em outubro de 2025. O mais prudente é tratá-lo como vulnerável, isolar o acesso e planejar a migração.</p>
+<p>A mesma atualização corrige outras duas falhas do vCenter: a CVE-2026-149565, no backup por compartilhamento de rede (SMB), e a CVE-2026-149567, que permite a alguém sem login fazer o servidor enviar requisições a certos serviços internos. As fontes consultadas não apontam exploração dessas duas.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<ol>
+<li><strong>Confira a versão exata:</strong> não basta saber que é "8.0 U3". Na 8.0 U3n, o número de build é 26005925. Inclua ambientes de teste, filiais e recuperação de desastres.</li>
+<li><strong>Faça backup e atualize:</strong> não há medida paliativa indicada pela Broadcom. Com equipe reduzida no feriado, defina antes quem executa e quem responde se algo falhar.</li>
+<li><strong>Teste o backup depois:</strong> na 8.0 U3n, backups por SMB falham se o caminho da pasta tiver ponto e vírgula. Se for o seu caso, troque o caminho.</li>
+<li><strong>Restrinja o acesso:</strong> o vCenter não deve ficar aberto à internet nem à rede dos usuários. Libere as interfaces de administração só para máquinas dedicadas a isso.</li>
+<li><strong>Revise os administradores:</strong> remova contas sem dono, troque senhas compartilhadas e exija autenticação em dois fatores.</li>
+<li><strong>Procure atividade estranha:</strong> administradores novos, mudanças nas configurações de e-mail do vCenter e comandos iniciados pelos serviços dele. Se encontrar algo, preserve os logs antes de mexer no servidor.</li>
+<li><strong>Verifique os servidores ESXi:</strong> o boletim também corrige uma falha de nota 9,3 no ESX. Para o ESXi 8.0, a versão corrigida é a 8.0 U3m. Não existe uma U3n para ele.</li>
+</ol>
+
+<h2 id="outras-inclusoes">Também entraram na lista</h2>
+<p>No mesmo dia, a CISA incluiu falhas do <strong>Trellix HX</strong>, usado para proteger e investigar computadores, e do <strong>PaperCut NG e MF</strong>. No Trellix, a recomendação é confirmar se o console recebeu a correção automática e, se houver um HX-DMZ, seguir as instruções próprias dele. Sobre o PaperCut, veja o <a href="/blog/papercut-ng-mf-explorado-correcao-28-dezembro">nosso artigo com as versões corrigidas</a>.</p>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>A <a href="/solucoes/gestao-de-vulnerabilidades">gestão de vulnerabilidades</a> da Cronix localiza cada vCenter e ESXi, compara as versões e acompanha a correção até o fim. O <a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a> investiga acessos administrativos fora do padrão, inclusive em feriados. E o trabalho de <a href="/solucoes/identidade-e-antifraude">identidade e antifraude</a> ajuda a reduzir o número de contas com poder de administrador.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937" rel="noopener" target="_blank">Broadcom: boletim VMSA-2026-0012.1 (17/12/2026, atualizado em 18/12)</a></li>
+<li><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u3n-release-notes.html" rel="noopener" target="_blank">Broadcom: notas da versão do vCenter 8.0 U3n</a></li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA: inclusão de oito vulnerabilidades no catálogo de exploradas (30/12/2026)</a></li>
+<li><a href="https://www.secure.com/news/vcenter-sendmail-vulnerability" rel="noopener" target="_blank">Secure.com: por que a atualização 8.0 U3m não resolve (31/12/2026)</a></li>
+<li><a href="https://pasqualepillitteri.it/en/news/50491/vmware-vcenter-cve-2026-149566-exploited-patch" rel="noopener" target="_blank">Pasquale Pillitteri: versões vulneráveis e situação do vCenter 7.0 (30/12/2026)</a></li>
+<li><a href="https://blog.julienhokini.com/en/vmsa-2026-0012-vcenter-8-0-u3n-esxi-fix/" rel="noopener" target="_blank">Julien Hokini: builds corrigidos do vCenter e do ESXi</a></li>
+<li><a href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/" rel="noopener" target="_blank">Trellix: atualização de segurança dos appliances HX</a></li>
+</ul>
+<div class="call"><b>Seu vCenter está na versão certa?</b>A Cronix verifica a sua virtualização e mostra o que corrigir primeiro. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+`},
+{
   slug: 'citrix-endpoint-management-invasao-nuvem-trocar-credenciais',
   data: '2026-12-30',
   t: 'Citrix Endpoint Management: invasão na nuvem expõe credenciais e pede troca de senhas e chaves',
