@@ -3,6 +3,75 @@
 // O build ordena tudo por data; guias sem data usam a data de lançamento do blog.
 export const RADAR = [
 {
+  slug: 'halopsa-halo2shell-cve-2026-160777-fornecedor-de-ti',
+  data: '2027-01-01',
+  t: 'HaloPSA: falha explorada em sistema de chamados pede uma pergunta ao seu fornecedor de TI',
+  card: 'HaloPSA e fornecedores', cor: 'c-pu', tema: 'Alerta de vulnerabilidade', min: 4,
+  desc: 'A CVE-2026-160777 no HaloPSA, usado por prestadores de TI, é explorada sem login. Veja as versões corrigidas, o que checar e o que perguntar ao fornecedor.',
+  resumo: 'O HaloPSA organiza chamados e contratos de empresas que prestam suporte de TI. Uma falha que dispensa login já é usada contra servidores próprios sem correção. Mesmo quem não usa o sistema deve perguntar ao seu prestador se ele usa, se corrigiu e se procurou sinais de invasão.',
+  sol: ['gestao-de-vulnerabilidades', 'soc-24x7-mdr', 'identidade-e-antifraude'],
+  body: `
+<p>O sistema de chamados do seu fornecedor de TI pode guardar mais do que pedidos de suporte: contatos, informações do ambiente e chaves de integração com outras ferramentas. Por isso, uma falha no <strong>HaloPSA</strong>, plataforma usada por prestadores de serviços e equipes de TI, interessa também a quem nunca ouviu falar dele. Na quinta-feira, 31 de dezembro, a agência americana de cibersegurança (CISA) incluiu a <strong>CVE-2026-160777</strong> no catálogo de vulnerabilidades exploradas em ataques reais.</p>
+<div class="call"><b>Resumo rápido</b>Quem mantém o HaloPSA em servidor próprio deve tirá-lo do ar, guardar os registros e instalar a versão <strong>2.250.115 (estável) ou 2.264.9 (beta)</strong>. Depois, precisa procurar sinais de invasão, porque a atualização não remove quem já entrou. Se o suporte de TI da sua empresa é terceirizado, pergunte hoje ao prestador se ele usa o sistema.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>Em 27 de dezembro, um pesquisador publicou a falha com um código de ataque pronto, apelidado de Halo2Shell, antes que houvesse correção. A fabricante, Halo Service Solutions, tirou do ar os ambientes que hospeda para os clientes, aplicou a correção e os religou no dia 28.</p>
+<p>Na mesma data começaram os ataques. A empresa de segurança Huntress registrou 223 requisições de exploração, vindas de três endereços, contra uma organização. O ataque foi contido, e ela não encontrou indício de programas executados nem de conexões remotas abertas. A Halo também confirmou exploração em servidores próprios que ainda não tinham sido corrigidos.</p>
+<p>O problema está na função que recebe chamados. O sistema pode tratar um pedido anônimo como se fosse uma importação confiável do Slack. Com isso, alguém sem usuário nem senha consegue executar comandos no banco de dados, criar um acesso de administrador e redefinir senhas. O código publicado vai além e pode chegar ao controle completo do servidor Windows.</p>
+<p>Não encontramos, nas fontes consultadas, menção a vítimas no Brasil.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<div class="tbl"><table>
+<tr><th>Situação</th><th>Risco</th><th>O que fazer</th></tr>
+<tr><td>HaloPSA em servidor próprio, versão estável anterior à 2.250.115</td><td>Vulnerável à <span style="white-space:nowrap">CVE-2026-160777</span></td><td>Tirar do ar, atualizar e investigar</td></tr>
+<tr><td>HaloPSA em servidor próprio, versão beta anterior à 2.264.9</td><td>Vulnerável à <span style="white-space:nowrap">CVE-2026-160777</span></td><td>Tirar do ar, atualizar e investigar</td></tr>
+<tr><td>HaloPSA hospedado pela Halo</td><td>Já corrigido; a fabricante diz não ter achado evidência de invasão</td><td>Revisar acessos e integrações</td></tr>
+<tr><td>Outro produto Halo em servidor próprio</td><td>Não confirmado; os registros da falha citam só o HaloPSA</td><td>Comparar a versão e consultar a Halo</td></tr>
+<tr><td>Suporte de TI terceirizado</td><td>Depende do que o prestador usa</td><td>Fazer as perguntas abaixo</td></tr>
+</table></div>
+<p>Servidores de teste e de treinamento também contam, principalmente se tiverem cópia dos dados reais.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<p>Se a sua empresa administra um HaloPSA, siga esta ordem:</p>
+<ol>
+<li><strong>Tire o servidor do ar:</strong> mantenha-o inacessível pela internet até concluir a correção.</li>
+<li><strong>Guarde as evidências antes de atualizar:</strong> copie os logs do IIS e as pastas SentItems e faça backup do banco. A atualização pode sobrescrever esses rastros.</li>
+<li><strong>Instale a versão corrigida:</strong> 2.250.115 na linha estável ou 2.264.9 na beta. Confira o número depois.</li>
+<li><strong>Procure sinais de invasão:</strong> nos logs, busque <code>/Attachments/SentItems/</code> nos endereços acessados e <code>Halo2Shell</code> na identificação do navegador. No sistema, procure aplicações de API que ninguém reconhece e senhas de administrador redefinidas. A página da Halo traz a lista completa.</li>
+<li><strong>Não se apoie só no resultado limpo:</strong> esses nomes são fáceis de trocar, e a ferramenta pode apagar parte dos próprios rastros.</li>
+<li><strong>Se achar algo, isole o servidor:</strong> preserve os registros, fale com o suporte da Halo e troque as senhas e chaves guardadas no sistema, a partir de um computador limpo.</li>
+<li><strong>Reduza a exposição:</strong> exija login no portal, na base de conhecimento e nas aprovações, ative MFA para os atendentes e remova integrações sem uso.</li>
+</ol>
+
+<h2 id="perguntas-ao-fornecedor">O que perguntar ao seu fornecedor de TI</h2>
+<p>Um e-mail curto resolve. Peça resposta por escrito:</p>
+<ul>
+<li>Vocês usam o HaloPSA? Em servidor próprio ou hospedado pela fabricante?</li>
+<li>Se for próprio, em que dia e hora a correção foi instalada? O sistema ficou acessível pela internet antes disso?</li>
+<li>Os sinais de invasão foram verificados? Qual foi o resultado?</li>
+<li>Que dados, senhas ou chaves da nossa empresa estão guardados ali?</li>
+</ul>
+<p>Se o prestador confirmar uma invasão, troque as credenciais que ele tem do seu ambiente e revise os acessos remotos dele. Havendo dados pessoais envolvidos, chame o encarregado e o jurídico para avaliar as obrigações da LGPD. O caso lembra o <a href="/blog/ivanti-itsm-credenciais-roubadas-microsoft-365-storm-3429">incidente do Ivanti ITSM</a>, em que chaves guardadas no fornecedor foram usadas contra os clientes.</p>
+
+<h2 id="sonicwall">Atualização sobre o SonicWall SMA 1000</h2>
+<p>Em 20 de dezembro, <a href="/blog/fortiweb-cve-2026-142383-contas-admin-sobrevivem-correcao">citamos aqui</a> a CVE-2026-152654, que afeta esse equipamento de acesso remoto. No dia 28, a CISA a incluiu na lista de exploradas. Se você usa os modelos 6210, 7210 ou 8200v na linha 12.4, instale a 12.4.3-04052 ou superior e revise contas, chaves SSH e configurações.</p>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>A <a href="/solucoes/gestao-de-vulnerabilidades">gestão de vulnerabilidades</a> da Cronix localiza sistemas expostos e acompanha a correção até o fim. O <a href="/solucoes/soc-24x7-mdr">SOC 24/7 e MDR</a> investiga comportamentos fora do padrão, inclusive nos acessos de terceiros. Em <a href="/solucoes/identidade-e-antifraude">identidade e antifraude</a>, ajudamos a limitar o que cada fornecedor alcança. Se já houver sinal de invasão, conte com a <a href="/solucoes/resposta-a-incidentes">resposta a incidentes</a>.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://www.usehalo.com/checking-for-a-halo2shell-exploit" rel="noopener" target="_blank">Halo: como verificar sinais do Halo2Shell e versões corrigidas</a></li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog" rel="noopener" target="_blank">CISA: inclusão da CVE-2026-160777 no catálogo de exploradas (31/12/2026)</a></li>
+<li><a href="https://www.huntress.com/blog/halo2shell-halopsa" rel="noopener" target="_blank">Huntress: análise dos ataques e cronologia</a></li>
+<li><a href="https://www.vulncheck.com/advisories/halopsa-2.250.115-and-beta-2.264.9-unauthenticated-authentication-bypass-via-slack-import-in-api-tickets" rel="noopener" target="_blank">VulnCheck: registro técnico da falha</a></li>
+<li><a href="https://digital.nhs.uk/cyber-alerts/2026/cc-4931" rel="noopener" target="_blank">NHS England Digital: alerta CC-4931 (29/12/2026)</a></li>
+<li><a href="https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/" rel="noopener" target="_blank">SecurityWeek: exploração um dia após a divulgação (29/12/2026)</a></li>
+<li><a href="https://www.sonicwall.com/support/notices/product-notice-sma-1000-series-12-4-3-firmware-affected-by-vulnerability/kA1VN000002vTyb0AE" rel="noopener" target="_blank">SonicWall: aviso sobre o SMA 1000 (17/12/2026)</a></li>
+</ul>
+<div class="call"><b>Sabe o que os seus fornecedores de TI conseguem acessar?</b>A Cronix ajuda a mapear acessos de terceiros e sistemas expostos. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+`},
+{
   slug: 'vcenter-cve-2026-149566-explorada-atualizar-de-novo',
   data: '2026-12-31',
   t: 'vCenter: nova falha explorada exige atualizar de novo, mesmo para quem corrigiu em novembro',
