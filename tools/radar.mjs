@@ -3,6 +3,73 @@
 // O build ordena tudo por data; guias sem data usam a data de lançamento do blog.
 export const RADAR = [
 {
+  slug: 'plaud-gravacoes-de-reunioes-acessadas-o-que-fazer',
+  data: '2027-01-02',
+  t: 'Plaud: invasor acessou gravações e resumos de reuniões; veja o que a sua empresa deve checar',
+  card: 'Reuniões gravadas expostas', cor: 'c-li', tema: 'Incidente em fornecedor', min: 5,
+  desc: 'A Plaud confirmou acesso indevido a gravações, transcrições e resumos de parte dos clientes. Veja como verificar contas, proteger reuniões e avaliar a LGPD.',
+  resumo: 'A Plaud, dona de um gravador que transcreve e resume reuniões com IA, confirmou que arquivos de parte dos clientes foram acessados na nuvem. O aviso chega por e-mail, em etapas. Descubra quem usa a ferramenta na empresa, inclusive em contas pessoais, e o que foi gravado.',
+  sol: ['seguranca-de-ia', 'grc-lgpd-iso-27001', 'identidade-e-antifraude'],
+  body: `
+<p>Uma reunião gravada pode reunir preços, salários, estratégia jurídica e dados de clientes em um único arquivo. Por isso, o incidente confirmado pela <strong>Plaud</strong>, fabricante de gravadores que transcrevem e resumem conversas com inteligência artificial, merece atenção mesmo de empresas que nunca compraram o produto: basta que alguém da equipe o use por conta própria. Em 31 de dezembro, a empresa informou que gravações, transcrições e resumos de parte dos clientes foram acessados sem autorização.</p>
+<div class="call"><b>Resumo rápido</b>Pergunte hoje quem usa Plaud no trabalho, também em <strong>contas pessoais</strong>. Procure o aviso enviado por <strong>no-reply@plaud.ai</strong>, inclusive no spam, e ative a verificação em duas etapas. Não ter recebido o e-mail ainda não significa que a conta ficou de fora, porque os avisos saem em etapas.</div>
+
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<p>Segundo o comunicado oficial, a Plaud identificou em 15 de dezembro uma possível atividade não autorizada em uma parte limitada do seu armazenamento na nuvem da AWS. A empresa diz que encerrou o acesso, avisou as autoridades e contratou especialistas independentes, que confirmaram que o problema foi contido. Em 31 de dezembro, concluiu que arquivos de um grupo de clientes haviam sido afetados.</p>
+<p>A Plaud afirma não ter, até agora, evidência de uso indevido dos dados. Também diz que os aparelhos continuam seguros e que o serviço pode ser usado normalmente.</p>
+<p>Algumas perguntas importantes seguem sem resposta pública: quantos clientes foram atingidos, como o invasor entrou e por quanto tempo teve acesso. A empresa promete mostrar no aplicativo, em breve, quais arquivos de cada cliente foram afetados.</p>
+<p>No Brasil, um jornalista do site Mundo Conectado relatou que a própria conta está entre as afetadas. Não encontramos números sobre usuários ou empresas brasileiras.</p>
+
+<h2 id="quem-e-afetado">Quem é afetado</h2>
+<div class="tbl"><table>
+<tr><th>Situação</th><th>Como saber</th><th>O que fazer</th></tr>
+<tr><td>Conta empresarial (Plaud Team)</td><td>A Plaud avisa o administrador ou o contato principal</td><td>Localizar o administrador e pedir a confirmação por escrito</td></tr>
+<tr><td>Conta pessoal usada no trabalho</td><td>O e-mail vai para o funcionário, não para a empresa</td><td>Perguntar à equipe e registrar as respostas</td></tr>
+<tr><td>Participante de reunião gravada por outra pessoa</td><td>O comunicado não trata desse caso</td><td>Perguntar a quem gravou, como fornecedores e consultores</td></tr>
+</table></div>
+<p>A segunda linha costuma ser o ponto cego. Ferramentas adotadas sem passar pela TI não aparecem no inventário, um problema que explicamos no guia sobre <a href="/blog/shadow-ai-riscos-da-ia-nao-autorizada">shadow AI</a>.</p>
+
+<h2 id="o-que-fazer">O que fazer agora</h2>
+<ol>
+<li><strong>Descubra quem usa:</strong> envie uma mensagem curta à equipe, sem tom de punição. Comece por diretoria, comercial, jurídico e RH, e inclua prestadores que participam das reuniões.</li>
+<li><strong>Procure o aviso oficial:</strong> confira a caixa de entrada e o spam. Para confirmar qualquer informação, digite <code>security.plaud.ai</code> no navegador em vez de clicar em links.</li>
+<li><strong>Liste o que foi gravado:</strong> anote reuniões, datas, participantes e assuntos. Faça isso antes de apagar qualquer arquivo, porque a lista será necessária para avaliar o impacto.</li>
+<li><strong>Trate o que foi falado como possivelmente exposto:</strong> se a conta foi afetada e alguém ditou senha, chave ou dado bancário em reunião, troque a credencial e avise os responsáveis.</li>
+<li><strong>Proteja as contas:</strong> ative a verificação em duas etapas, disponível também no plano gratuito.</li>
+<li><strong>Reduza o que fica na nuvem:</strong> em contas pessoais, é possível desligar a sincronização (Private Cloud Sync). Isso apaga as cópias da nuvem, então confirme antes se os arquivos necessários estão salvos. Em contas Team, ela não pode ser desligada.</li>
+<li><strong>Prepare a equipe para golpes:</strong> quem conhece o conteúdo de uma reunião consegue escrever mensagens convincentes. Confirme pedidos de pagamento por outro canal. A Plaud diz que nunca solicita senha, código de verificação ou dados completos de pagamento.</li>
+</ol>
+
+<h2 id="lgpd">E a LGPD?</h2>
+<p>A Plaud se descreve como operadora dos dados pessoais dos clientes. Nesse arranjo, a empresa que decidiu gravar a reunião tende a ser a controladora, e cabe a ela avaliar o incidente. Pela Resolução nº 15/2024 da ANPD, quando há risco ou dano relevante, o controlador deve comunicar a autoridade e os titulares em <strong>três dias úteis</strong>, contados de quando soube que o incidente afetou dados pessoais. Para agentes de pequeno porte, o prazo é em dobro.</p>
+<p>Nem todo caso exige comunicação. Pesam na análise dados sensíveis, financeiros ou protegidos por sigilo profissional, entre outros critérios. Chame o encarregado e o jurídico assim que houver confirmação e documente a decisão: o registro do incidente deve ser guardado por pelo menos cinco anos, mesmo quando não há comunicação.</p>
+
+<h2 id="regras-para-gravar">Regras simples para gravar reuniões com IA</h2>
+<p>O cuidado vale para qualquer ferramenta do tipo, inclusive as que já vêm nos aplicativos de videoconferência:</p>
+<ul>
+<li>Defina quais ferramentas são aprovadas e exija conta da empresa.</li>
+<li>Liste as reuniões que não devem ser gravadas, como as de demissão, saúde, processos judiciais e aquisições.</li>
+<li>Avise os participantes antes de gravar e ofereça uma alternativa.</li>
+<li>Estabeleça um prazo para apagar o áudio depois que a ata for conferida.</li>
+<li>Verifique no contrato em quanto tempo o fornecedor precisa avisar sobre incidentes.</li>
+</ul>
+
+<h2 id="como-a-cronix-ajuda">Como a Cronix ajuda</h2>
+<p>Em <a href="/solucoes/seguranca-de-ia">segurança de IA</a>, a Cronix ajuda a descobrir quais ferramentas a equipe usa e a definir o que pode ser enviado a elas. O trabalho de <a href="/solucoes/grc-lgpd-iso-27001">GRC, LGPD e ISO 27001</a> organiza a avaliação de fornecedores e a resposta a incidentes com dados pessoais. Em <a href="/solucoes/identidade-e-antifraude">identidade e antifraude</a>, reforçamos a proteção das contas. Se já houver sinal de uso indevido, conte com a <a href="/solucoes/resposta-a-incidentes">resposta a incidentes</a>.</p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://security.plaud.ai/notice" rel="noopener" target="_blank">Plaud: comunicado oficial sobre o incidente (31/12/2026)</a></li>
+<li><a href="https://support.plaud.ai/hc/en-us/articles/63429909571993-Private-Cloud-Sync" rel="noopener" target="_blank">Plaud: como funciona o Private Cloud Sync</a></li>
+<li><a href="https://9to5mac.com/2027/01/01/plaud-discloses-data-breach-says-recordings-transcriptions-and-ai-summaries-were-accessed/" rel="noopener" target="_blank">9to5Mac: e-mail enviado aos clientes (01/01/2027)</a></li>
+<li><a href="https://thenextweb.com/news/plaud-breach-recordings-transcripts-ai-summaries-accessed" rel="noopener" target="_blank">The Next Web: o que a empresa ainda não esclareceu (01/01/2027)</a></li>
+<li><a href="https://www.mundoconectado.com.br/seguranca/plaud-ataque-hacker-vazamento-gravacoes-conversas-privadas/" rel="noopener" target="_blank">Mundo Conectado: relato de usuário brasileiro afetado (01/01/2027)</a></li>
+<li><a href="https://www.centreforcybersecurity.com/blog/plaud-incident-ai-note-takers-at-work" rel="noopener" target="_blank">Centre for Cybersecurity: verificações para empresas</a></li>
+<li><a href="https://www.normasbrasil.com.br/norma/?id=458235" rel="noopener" target="_blank">Resolução CD/ANPD nº 15/2024: comunicação de incidentes</a></li>
+</ul>
+<div class="call"><b>Sabe quais ferramentas de IA estão ouvindo as suas reuniões?</b>A Cronix ajuda a mapear o uso e a criar regras que a equipe consegue seguir. <a href="#contato">Peça o diagnóstico gratuito</a>.</div>
+`},
+{
   slug: 'halopsa-halo2shell-cve-2026-160777-fornecedor-de-ti',
   data: '2027-01-01',
   t: 'HaloPSA: falha explorada em sistema de chamados pede uma pergunta ao seu fornecedor de TI',
